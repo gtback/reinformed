@@ -43,8 +43,10 @@ jobs:
         run: npm run types
 
       # Whitespace, markdownlint, REUSE, ESLint, Prettier and the personal-data scan.
+      # No --show-diff-on-failure: a fixer's diff would print whole lines unmasked into the
+      # public log, including anything the personal-data scan exists to catch.
       - name: pre-commit
-        run: uv tool run pre-commit run --all-files --show-diff-on-failure
+        run: uv tool run pre-commit run --all-files
 
       - name: Typecheck
         run: npx tsc --noEmit -p tsconfig.json && npx tsc --noEmit -p tsconfig.node.json

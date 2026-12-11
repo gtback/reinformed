@@ -59,10 +59,18 @@ export default defineConfig([
               message: "Pure modules must not depend on Cloudflare (ADR 0004).",
             },
             {
-              group: ["**/worker", "**/send", "**/relay", "**/verify"],
+              regex: "(^|/)(worker|send|relay|verify)(\\.[cm]?[jt]s)?$",
               message: "Pure modules must not import the Cloudflare-facing modules (ADR 0004).",
             },
           ],
+        },
+      ],
+      // Dynamic import() would get around the rule above.
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "ImportExpression",
+          message: "Pure modules use static imports only (ADR 0004).",
         },
       ],
     },
