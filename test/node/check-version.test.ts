@@ -7,6 +7,8 @@ import {
   compareSemver,
   lockMatches,
   needsBump,
+  unreleasedGrew,
+  unreleasedSection,
 } from "../../scripts/check-version.ts";
 
 describe("check-version", () => {
@@ -27,6 +29,22 @@ describe("check-version", () => {
   it("finds the changelog entry", () => {
     expect(changelogHas("# Changelog\n\n## [0.2.0] - 2026-12-11\n", "0.2.0")).toBe(true);
     expect(changelogHas("## [0.2.0] - 2026-12-11\n", "0.2.1")).toBe(false);
+  });
+
+  it("reads the Unreleased section", () => {
+    const changelog =
+      "# Changelog\n\n## [Unreleased]\n\n- Parse digests\n\n## [0.1.0] - 2026-12-11\n";
+    expect(unreleasedSection(changelog)).toBe("- Parse digests");
+    expect(unreleasedSection("## [Unreleased]\n\n## [0.1.0]\n")).toBe("");
+    expect(unreleasedSection("## [0.1.0]\n")).toBe("");
+  });
+
+  it("accepts an Unreleased addition instead of a bump", () => {
+    const before = "## [Unreleased]\n\n## [0.1.0]\n";
+    const after = "## [Unreleased]\n\n- Parse digests\n\n## [0.1.0]\n";
+    expect(unreleasedGrew(before, after)).toBe(true);
+    expect(unreleasedGrew(after, after)).toBe(false);
+    expect(unreleasedGrew(after, before)).toBe(false);
   });
 
   it("checks the lockfile's version lines", () => {

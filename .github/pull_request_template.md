@@ -8,7 +8,7 @@ Closes #
 ## Checks
 
 - [ ] `npm run check` passes
-- [ ] Version bumped and `CHANGELOG.md` updated, if this changes what ships
+- [ ] `CHANGELOG.md` updated (Unreleased, or a version bump; ADR 0008), if this changes what ships
 - [ ] Any new fixture was reviewed by hand, and contains no real data
 - [ ] Decisions the spec doesn't cover are recorded in a new ADR
 

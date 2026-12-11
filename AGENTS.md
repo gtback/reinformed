@@ -28,11 +28,16 @@ for a review of the finished work:
 
 1. Implement on the designated feature branch. One issue per PR; the PR body says
    `Closes #N`.
-2. If the PR changes what ships (`src/`, `wrangler.jsonc`, or runtime `dependencies`), bump
-   `version` in `package.json` and the two matching `"version"` lines at the top of
-   `package-lock.json`, by hand: **minor** for a feature or behavior change, **patch** for a
-   fix. Add a `CHANGELOG.md` entry. If `main` moved on, bump from its version. CI checks all
-   of this (`scripts/check-version.ts`).
+2. If the PR changes what ships (`src/`, `wrangler.jsonc`, or runtime `dependencies`):
+   - **Until the first functional release (end of milestone 2; ADR 0008):** don't bump the
+     version. Add a line in plain words under `## [Unreleased]` in `CHANGELOG.md`. The PR
+     that completes milestone 2 raises the version to 0.2.0 and renames that section.
+   - **After that:** bump `version` in `package.json` and the two matching `"version"` lines
+     at the top of `package-lock.json`, by hand: **minor** for a feature or behavior change,
+     **patch** for a fix. Add a `CHANGELOG.md` entry. If `main` moved on, bump from its
+     version.
+
+   CI checks that one or the other happened (`scripts/check-version.ts`).
 3. Verify locally: `npm run check` (pre-commit on every file, typecheck, tests). Add tests for
    every behavior change and every bug fix.
 4. Open a PR whose title is the commit subject (see `CONTRIBUTING.md`) and request a Copilot

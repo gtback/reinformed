@@ -13,6 +13,7 @@ changes is superseded by a new ADR, which links the old one; the old one's statu
 | [0005](0005-commit-messages.md) | Commit messages: scoped subjects and trailers | Accepted |
 | [0006](0006-reuse.md) | Licensing with REUSE | Accepted |
 | [0007](0007-new-conversation-and-original.md) | New conversation; keeping the original findable | Accepted |
+| [0008](0008-no-version-bumps-before-first-release.md) | No version bumps before the first functional release | Accepted |
 
 ## Template
 
