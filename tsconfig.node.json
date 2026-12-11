@@ -1,0 +1,23 @@
+// SPDX-FileCopyrightText: 2026 Greg Back <git@gregback.net>
+// SPDX-License-Identifier: MIT
+//
+// Node-side code: scripts, Node tests and tool configs. The Worker code is checked by
+// tsconfig.json against the Workers runtime types instead.
+{
+  "compilerOptions": {
+    "target": "es2024",
+    "lib": ["es2024"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["scripts", "test/node", "vitest.config.ts"]
+}

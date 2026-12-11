@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Greg Back <git@gregback.net>
+# SPDX-License-Identifier: MIT
+
+# Ordering: pre-commit/pre-commit-hooks first, then third-party repos alphabetically, then
+# local hooks. Local hooks use the tools pinned in package.json (run `npm ci` first).
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+        exclude: ^test/fixtures/
+      - id: trailing-whitespace
+        exclude: ^test/fixtures/
+      - id: check-merge-conflict
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.24.2
+    hooks:
+      - id: markdownlint-cli2
+        # Without this, nodeenv picks the newest release, which fails to
+        # install when that is an alpha.
+        language_version: lts
+        # CLAUDE.md is a single import line, by design.
+        exclude: ^CLAUDE\.md$
+  - repo: https://github.com/fsfe/reuse-tool
+    rev: v6.3.0
+    hooks:
+      - id: reuse-lint-file
+  - repo: local
+    hooks:
+      - id: eslint
+        name: eslint
+        entry: npx --no-install eslint --max-warnings=0
+        language: system
+        types_or: [ts, javascript]
+      - id: prettier
+        name: prettier
+        entry: npx --no-install prettier --check --ignore-unknown
+        language: system
+        types: [text]
+      - id: check-sensitive
+        name: personal data (scripts/check-sensitive.ts)
+        entry: npx --no-install tsx scripts/check-sensitive.ts
+        language: system
+        types: [text]

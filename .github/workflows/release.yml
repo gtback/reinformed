@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 Greg Back <git@gregback.net>
+# SPDX-License-Identifier: MIT
+
+name: Release
+
+# On push to main: rerun CI, then tag vX.Y.Z and publish a GitHub release if package.json's
+# version has no release yet. A merge without a version bump publishes nothing.
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Publish the release if it's new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if gh release view "v${version}" >/dev/null 2>&1; then
+            echo "Release v${version} already exists; nothing to publish."
+            exit 0
+          fi
+          # Notes: this version's CHANGELOG.md section, without its heading.
+          awk -v v="## [${version}]" '
+            index($0, v) == 1 { on = 1; next }
+            on && /^## \[/ { exit }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          gh release create "v${version}" --target "${GITHUB_SHA}" \
+            --title "v${version}" --notes-file notes.md

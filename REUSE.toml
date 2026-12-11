@@ -1,0 +1,26 @@
+version = 1
+SPDX-PackageName = "reinformed"
+SPDX-PackageSupplier = "Greg Back <git@gregback.net>"
+SPDX-PackageDownloadLocation = "https://github.com/gtback/reinformed"
+
+# Files that can't carry a comment header. Everything else has SPDX lines at the top.
+[[annotations]]
+path = [
+  "package.json",
+  "package-lock.json",
+  ".nvmrc",
+  "**/*.md",
+  ".github/**/*.md",
+  ".claude/settings.json",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Greg Back <git@gregback.net>"
+SPDX-License-Identifier = "MIT"
+
+# Test fixtures and snapshots: synthetic or redacted data, dedicated to the public domain so
+# they can be reused in bug reports and other parsers (ADR 0006).
+[[annotations]]
+path = ["test/fixtures/**", "test/**/__snapshots__/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Greg Back <git@gregback.net>"
+SPDX-License-Identifier = "CC0-1.0"

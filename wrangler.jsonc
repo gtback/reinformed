@@ -1,0 +1,16 @@
+// SPDX-FileCopyrightText: 2026 Greg Back <git@gregback.net>
+// SPDX-License-Identifier: MIT
+//
+// No account ID and no personal values here, ever: those come from Wrangler vars and
+// secrets set at deploy time. See docs/spec.md, "Configuration".
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "reinformed",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "PASSTHROUGH_UNKNOWN": "true",
+    "ATTACH_ORIGINAL": "true",
+    "DEBUG_FOOTER": "false",
+  },
+}
