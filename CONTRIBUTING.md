@@ -51,7 +51,8 @@ Files that can't hold a comment (JSON, Markdown, fixtures, snapshots) are covere
 
 ## Tooling
 
-- npm with a committed lockfile; Node 26 (`.nvmrc`). Install with `npm ci`.
+- npm with a committed lockfile; Node 26 (`.nvmrc`). Install with `npm ci`, then generate the
+  Workers runtime types with `npm run types` (they're gitignored).
 - TypeScript in strict mode; ESLint (`typescript-eslint` strict, type-checked); Prettier for
   code, JSON and YAML; markdownlint for Markdown.
 - Vitest with Cloudflare's Vitest plugin. Worker code is tested inside `workerd`

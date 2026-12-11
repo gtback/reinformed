@@ -17,7 +17,7 @@
     "format:check": "prettier --check .",
     "test": "npm run types && vitest run",
     "check:sensitive": "tsx scripts/check-sensitive.ts",
-    "check": "pre-commit run --all-files && npm run typecheck && npm test"
+    "check": "npm run types && pre-commit run --all-files && tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json && vitest run"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.11.3",
@@ -31,5 +31,9 @@
     "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2",
     "wrangler": "^4.173.1"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "workerd": false
   }
 }

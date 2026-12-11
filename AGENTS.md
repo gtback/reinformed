@@ -83,7 +83,11 @@ read them print structure and counts only.
   lockfile. To add or change a dependency, run npm 11 and commit the result:
   `npx -y npm@11 install <pkg> --ignore-scripts`.
 - TypeScript stays below 6.1 until `typescript-eslint` supports newer (Dependabot ignores it).
-- `worker-configuration.d.ts` is generated (`npm run types`) and gitignored.
+- `worker-configuration.d.ts` is generated (`npm run types`) and gitignored. ESLint and tsc
+  need it: run `npm run types` after `npm ci` and after changing `wrangler.jsonc`
+  (`npm run check`, `typecheck` and `test` do it for you).
+- `package.json`'s `allowScripts` denies the `esbuild` and `workerd` install scripts, which
+  npm 11 otherwise warns about; both work from their prebuilt binary packages without them.
 
 ## Repo rules
 

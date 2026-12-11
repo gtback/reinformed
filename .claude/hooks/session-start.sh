@@ -41,6 +41,8 @@ if [[ -n "${UV_NATIVE_TLS:-}" ]]; then
 fi
 
 npm ci --no-audit --no-fund 1>&2
+# Workers runtime types are generated, not committed; ESLint and tsc need them.
+npm run types 1>&2
 
 if ! command -v uv >/dev/null 2>&1; then
     python3 -m pip install --quiet uv 1>&2

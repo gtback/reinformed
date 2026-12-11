@@ -38,15 +38,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Workers runtime types are generated, not committed; ESLint and tsc need them.
+      - name: Generate Workers types
+        run: npm run types
+
       # Whitespace, markdownlint, REUSE, ESLint, Prettier and the personal-data scan.
       - name: pre-commit
         run: uv tool run pre-commit run --all-files --show-diff-on-failure
 
       - name: Typecheck
-        run: npm run typecheck
+        run: npx tsc --noEmit -p tsconfig.json && npx tsc --noEmit -p tsconfig.node.json
 
       - name: Test
-        run: npm test
+        run: npx vitest run
 
       - name: Version raised for shipped changes
         if: github.event_name == 'pull_request'
