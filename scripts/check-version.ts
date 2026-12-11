@@ -3,9 +3,11 @@
 
 /**
  * CI check for pull requests. When a PR changes what ships (anything in src/, wrangler.jsonc,
- * or the runtime `dependencies` in package.json), its version must be higher than the base
- * branch's, and CHANGELOG.md must have an entry for it. The two "version" lines at the top of
- * package-lock.json must always match package.json.
+ * or the runtime `dependencies` in package.json), it must either
+ *   - raise the version above the base branch's and add a CHANGELOG.md entry for it, or
+ *   - keep the version and add to CHANGELOG.md's "## [Unreleased]" section.
+ * Which one to use is policy (ADR 0008), not checked here. The two "version" lines at the top
+ * of package-lock.json must always match package.json.
  *
  * Usage: tsx scripts/check-version.ts <base-ref>   (for example origin/main)
  */
@@ -50,6 +52,36 @@ export function changelogHas(changelog: string, version: string): boolean {
   return changelog.split("\n").some((line) => line.startsWith(`## [${version}]`));
 }
 
+/** The body of the "## [Unreleased]" section, trimmed; empty when there is none. */
+export function unreleasedSection(changelog: string): string {
+  const lines = changelog.split("\n");
+  const start = lines.findIndex((line) => line.startsWith("## [Unreleased]"));
+  if (start === -1) return "";
+  const rest = lines.slice(start + 1);
+  const end = rest.findIndex((line) => line.startsWith("## ["));
+  return (end === -1 ? rest : rest.slice(0, end)).join("\n").trim();
+}
+
+/**
+ * True when the head's Unreleased section has a non-blank line the base's doesn't. Lines are
+ * compared as a multiset, so deleting or reordering existing entries doesn't count.
+ */
+export function unreleasedGrew(baseChangelog: string, headChangelog: string): boolean {
+  const remaining = new Map<string, number>();
+  for (const line of unreleasedSection(baseChangelog).split("\n")) {
+    const key = line.trim();
+    if (key) remaining.set(key, (remaining.get(key) ?? 0) + 1);
+  }
+  for (const line of unreleasedSection(headChangelog).split("\n")) {
+    const key = line.trim();
+    if (!key) continue;
+    const left = remaining.get(key) ?? 0;
+    if (left === 0) return true;
+    remaining.set(key, left - 1);
+  }
+  return false;
+}
+
 export function lockMatches(pkg: PackageJson, lock: PackageLock): boolean {
   return lock.version === pkg.version && lock.packages[""]?.version === pkg.version;
 }
@@ -58,11 +90,10 @@ function git(...args: string[]): string {
   return execFileSync("git", args, { encoding: "utf8" });
 }
 
-/** The base branch's package.json; a base without one (the first PR) counts as 0.0.0. */
-function readBasePackage(baseRef: string): PackageJson {
-  const listed = git("ls-tree", "--name-only", baseRef, "--", "package.json").trim();
-  if (listed === "") return { version: "0.0.0" };
-  return JSON.parse(git("show", `${baseRef}:package.json`)) as PackageJson;
+/** A file's text on the base branch, or undefined when the base doesn't have it. */
+function readBaseFile(baseRef: string, path: string): string | undefined {
+  const listed = git("ls-tree", "--name-only", baseRef, "--", path).trim();
+  return listed === "" ? undefined : git("show", `${baseRef}:${path}`);
 }
 
 function main(baseRef: string | undefined): number {
@@ -72,23 +103,31 @@ function main(baseRef: string | undefined): number {
   }
   const head = JSON.parse(readFileSync("package.json", "utf8")) as PackageJson;
   const lock = JSON.parse(readFileSync("package-lock.json", "utf8")) as PackageLock;
-  const base = readBasePackage(baseRef);
+  const baseText = readBaseFile(baseRef, "package.json");
+  // A base without package.json (the first PR) counts as 0.0.0.
+  const base = baseText ? (JSON.parse(baseText) as PackageJson) : { version: "0.0.0" };
+  const changelog = readFileSync("CHANGELOG.md", "utf8");
+  const baseChangelog = readBaseFile(baseRef, "CHANGELOG.md") ?? "";
   const changed = git("diff", "--name-only", `${baseRef}...HEAD`).split("\n").filter(Boolean);
   const errors: string[] = [];
 
   if (!lockMatches(head, lock)) {
     errors.push("package-lock.json's top-level version lines don't match package.json.");
   }
-  if (needsBump(changed, base, head)) {
-    if (compareSemver(head.version, base.version) <= 0) {
-      errors.push(
-        `This PR changes what ships, so raise the version above ${base.version} ` +
-          "(minor for features or behavior changes, patch for fixes).",
-      );
-    }
-    if (!changelogHas(readFileSync("CHANGELOG.md", "utf8"), head.version)) {
-      errors.push(`CHANGELOG.md has no "## [${head.version}]" entry.`);
-    }
+  const order = compareSemver(head.version, base.version);
+  const raised = order > 0;
+  if (order < 0) {
+    errors.push(`The version went down, from ${base.version} to ${head.version}.`);
+  }
+  if (raised && !changelogHas(changelog, head.version)) {
+    errors.push(`CHANGELOG.md has no "## [${head.version}]" entry.`);
+  }
+  if (needsBump(changed, base, head) && order === 0 && !unreleasedGrew(baseChangelog, changelog)) {
+    errors.push(
+      "This PR changes what ships. Either add a line under CHANGELOG.md's " +
+        `"## [Unreleased]" section, or raise the version above ${base.version} and add its ` +
+        "entry. ADR 0008 says which.",
+    );
   }
   for (const e of errors) console.error(e);
   if (errors.length === 0) console.log(`Version ${head.version}: ok.`);

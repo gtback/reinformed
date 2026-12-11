@@ -24,10 +24,17 @@ Conventions for humans and agents changing Reinformed. Agents also read `AGENTS.
 ## Versions and changelog
 
 SemVer in `package.json`. A PR that changes what ships (`src/`, `wrangler.jsonc`, runtime
-`dependencies`) raises the version (minor for features or behavior changes, patch for fixes)
-and adds an entry at the top of `CHANGELOG.md` in plain words. PRs that touch only docs,
-tests or CI don't. Merging a new version to `main` tags `vX.Y.Z` and publishes a GitHub
-release.
+`dependencies`) records it in `CHANGELOG.md` in plain words. PRs that touch only docs, tests
+or CI don't.
+
+- Until the first functional release (ADR 0008), the version stays at 0.1.0 and changes go
+  under `## [Unreleased]`.
+- After it, each such PR raises the version (minor for features or behavior changes, patch
+  for fixes) and adds an entry for that version.
+
+Releases run only on tags (ADR 0008). After a version bump merges, tag the merge commit
+`vX.Y.Z` and push the tag; the release workflow checks it against `package.json` and the
+changelog, reruns CI and publishes the GitHub release.
 
 ## Copyright and licensing
 
