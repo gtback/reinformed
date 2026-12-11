@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Greg Back <git@gregback.net>
+# SPDX-License-Identifier: MIT
+
+# Markdown is checked by markdownlint instead.
+*.md
+package-lock.json
+worker-configuration.d.ts
+test/fixtures/
+**/__snapshots__/
+LICENSES/
