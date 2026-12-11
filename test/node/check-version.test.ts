@@ -47,6 +47,16 @@ describe("check-version", () => {
     expect(unreleasedGrew(after, before)).toBe(false);
   });
 
+  it("doesn't count deleting or reordering existing Unreleased entries", () => {
+    const two = "## [Unreleased]\n\n- Parse digests\n- Render digests\n\n## [0.1.0]\n";
+    const oneDeleted = "## [Unreleased]\n\n- Parse digests\n\n## [0.1.0]\n";
+    const reordered = "## [Unreleased]\n\n- Render digests\n- Parse digests\n\n## [0.1.0]\n";
+    const duplicated = "## [Unreleased]\n\n- Parse digests\n- Parse digests\n\n## [0.1.0]\n";
+    expect(unreleasedGrew(two, oneDeleted)).toBe(false);
+    expect(unreleasedGrew(two, reordered)).toBe(false);
+    expect(unreleasedGrew(oneDeleted, duplicated)).toBe(true);
+  });
+
   it("checks the lockfile's version lines", () => {
     const pkg = { version: "0.2.0" };
     expect(lockMatches(pkg, { version: "0.2.0", packages: { "": { version: "0.2.0" } } })).toBe(

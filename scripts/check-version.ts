@@ -62,10 +62,24 @@ export function unreleasedSection(changelog: string): string {
   return (end === -1 ? rest : rest.slice(0, end)).join("\n").trim();
 }
 
-/** True when the head adds to the Unreleased section (it is non-empty and changed). */
+/**
+ * True when the head's Unreleased section has a non-blank line the base's doesn't. Lines are
+ * compared as a multiset, so deleting or reordering existing entries doesn't count.
+ */
 export function unreleasedGrew(baseChangelog: string, headChangelog: string): boolean {
-  const head = unreleasedSection(headChangelog);
-  return head !== "" && head !== unreleasedSection(baseChangelog);
+  const remaining = new Map<string, number>();
+  for (const line of unreleasedSection(baseChangelog).split("\n")) {
+    const key = line.trim();
+    if (key) remaining.set(key, (remaining.get(key) ?? 0) + 1);
+  }
+  for (const line of unreleasedSection(headChangelog).split("\n")) {
+    const key = line.trim();
+    if (!key) continue;
+    const left = remaining.get(key) ?? 0;
+    if (left === 0) return true;
+    remaining.set(key, left - 1);
+  }
+  return false;
 }
 
 export function lockMatches(pkg: PackageJson, lock: PackageLock): boolean {
@@ -100,11 +114,15 @@ function main(baseRef: string | undefined): number {
   if (!lockMatches(head, lock)) {
     errors.push("package-lock.json's top-level version lines don't match package.json.");
   }
-  const raised = compareSemver(head.version, base.version) > 0;
+  const order = compareSemver(head.version, base.version);
+  const raised = order > 0;
+  if (order < 0) {
+    errors.push(`The version went down, from ${base.version} to ${head.version}.`);
+  }
   if (raised && !changelogHas(changelog, head.version)) {
     errors.push(`CHANGELOG.md has no "## [${head.version}]" entry.`);
   }
-  if (needsBump(changed, base, head) && !raised && !unreleasedGrew(baseChangelog, changelog)) {
+  if (needsBump(changed, base, head) && order === 0 && !unreleasedGrew(baseChangelog, changelog)) {
     errors.push(
       "This PR changes what ships. Either add a line under CHANGELOG.md's " +
         `"## [Unreleased]" section, or raise the version above ${base.version} and add its ` +
