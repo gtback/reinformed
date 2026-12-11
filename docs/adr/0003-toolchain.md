@@ -1,6 +1,6 @@
 # 0003. Toolchain
 
-- Status: Accepted
+- Status: Accepted; the release trigger is superseded by 0008
 - Date: 2026-12-11
 
 ## Context

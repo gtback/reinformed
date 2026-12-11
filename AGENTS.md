@@ -37,7 +37,9 @@ for a review of the finished work:
      **patch** for a fix. Add a `CHANGELOG.md` entry. If `main` moved on, bump from its
      version.
 
-   CI checks that one or the other happened (`scripts/check-version.ts`).
+   CI checks that one or the other happened (`scripts/check-version.ts`). Merging never
+   publishes a release: releases run only when a `vX.Y.Z` tag is pushed. Tag a release only
+   when the maintainer asks.
 3. Verify locally: `npm run check` (pre-commit on every file, typecheck, tests). Add tests for
    every behavior change and every bug fix.
 4. Open a PR whose title is the commit subject (see `CONTRIBUTING.md`) and request a Copilot

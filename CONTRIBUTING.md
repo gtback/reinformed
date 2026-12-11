@@ -32,7 +32,9 @@ or CI don't.
 - After it, each such PR raises the version (minor for features or behavior changes, patch
   for fixes) and adds an entry for that version.
 
-Merging a new version to `main` tags `vX.Y.Z` and publishes a GitHub release.
+Releases run only on tags (ADR 0008). After a version bump merges, tag the merge commit
+`vX.Y.Z` and push the tag; the release workflow checks it against `package.json` and the
+changelog, reruns CI and publishes the GitHub release.
 
 ## Copyright and licensing
 
