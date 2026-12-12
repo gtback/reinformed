@@ -1,4 +1,4 @@
-# Reinformed specification
+# RE:Informed specification
 
 What Reinformed must do. Decisions that refine or change this are recorded in
 [`adr/`](adr/README.md); a change to this file comes with an ADR.

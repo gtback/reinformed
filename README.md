@@ -1,4 +1,4 @@
-# Reinformed
+# RE:Informed
 
 A self-hosted Cloudflare Worker that turns the daily mail-scan digest email into a clean,
 junk-free version: the mail scans, the packages, and nothing else.
@@ -11,7 +11,7 @@ receives. Progress is tracked in the [milestones](https://github.com/gtback/rein
 ## What it will do
 
 You set your mail account to auto-forward the daily USPS Informed Delivery digest to an
-address on your own Cloudflare domain. Reinformed receives it, checks that it is genuine,
+address on your own Cloudflare domain. RE:Informed receives it, checks that it is genuine,
 keeps the scanned images of today's mail and the package list, drops the advertising,
 tracking pixels and layout clutter, and sends the clean version back to you.
 
