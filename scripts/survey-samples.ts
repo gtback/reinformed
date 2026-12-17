@@ -41,7 +41,7 @@ export const CASES: Case[] = [
 export interface Part {
   type: string;
   encoding: string;
-  hasContentId: boolean;
+  contentId?: string;
   children: Part[];
   /** Decoded text, kept for text/html and text/plain only. */
   text?: string;
@@ -50,7 +50,9 @@ export interface Part {
 export interface Facts {
   shape: string;
   date: string | null;
+  /** Distinct image parts the HTML references by cid. */
   cidImages: number;
+  delivery: "cid" | "none";
   remoteImages: number;
   htmlBytes: number;
   words: { packages: boolean; noImage: boolean; rideAlong: boolean };
@@ -96,23 +98,59 @@ function decodeBody(body: string, encoding: string): string {
   return body;
 }
 
+// Header values are mapped to fixed categories before they can reach the report, so a custom
+// type or encoding in a sample can't leak through the MIME shape.
+const TYPES = new Set([
+  "multipart/alternative",
+  "multipart/related",
+  "multipart/mixed",
+  "multipart/report",
+  "text/plain",
+  "text/html",
+  "message/rfc822",
+  "application/octet-stream",
+  "application/pdf",
+]);
+const ENCODINGS = new Set(["7bit", "8bit", "binary", "base64", "quoted-printable"]);
+
+export function normalizeType(raw: string): string {
+  const t = raw.trim().toLowerCase();
+  if (TYPES.has(t)) return t;
+  if (/^image\/(jpeg|png|gif)$/.test(t)) return t;
+  const major = t.split("/")[0] ?? "";
+  return ["multipart", "text", "image", "application", "message"].includes(major)
+    ? `${major}/other`
+    : "other";
+}
+
+function normalizeEncoding(raw: string): string {
+  const e = raw.trim().toLowerCase();
+  return ENCODINGS.has(e) ? e : "other";
+}
+
+const escapeRegExp = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 export function parseMime(raw: string): { part: Part; headers: Map<string, string> } {
   const { head, body } = splitMessage(raw);
   const headers = parseHeaders(head);
   const ctype = headers.get("content-type") ?? "text/plain";
-  const type = (ctype.split(";")[0] ?? "text/plain").trim().toLowerCase();
-  const encoding = (headers.get("content-transfer-encoding") ?? "7bit").trim().toLowerCase();
-  const part: Part = { type, encoding, hasContentId: headers.has("content-id"), children: [] };
+  const type = normalizeType(ctype.split(";")[0] ?? "text/plain");
+  const encoding = normalizeEncoding(headers.get("content-transfer-encoding") ?? "7bit");
+  const cid = /<([^>]*)>/.exec(headers.get("content-id") ?? "")?.[1];
+  const part: Part = { type, encoding, children: [] };
+  if (cid !== undefined) part.contentId = cid;
   const boundary = param(ctype, "boundary");
   if (type.startsWith("multipart/") && boundary) {
-    const chunks = body.split(
-      new RegExp(
-        `(?:^|\\r?\\n)--${boundary.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:--)?[ \\t]*(?=\\r?\\n|$)`,
-      ),
+    const delimiter = new RegExp(
+      `(?:^|\\r?\\n)--${escapeRegExp(boundary)}(--)?[ \\t]*(?=\\r?\\n|$)`,
+      "g",
     );
-    for (const chunk of chunks.slice(1)) {
-      if (chunk.trim() === "" || chunk.startsWith("--")) continue;
-      part.children.push(parseMime(chunk.replace(/^\r?\n/, "")).part);
+    const marks = [...body.matchAll(delimiter)];
+    for (const [i, mark] of marks.entries()) {
+      if (mark[1] !== undefined) break; // closing delimiter: the rest is the epilogue
+      const start = mark.index + mark[0].length;
+      const end = marks[i + 1]?.index ?? body.length;
+      part.children.push(parseMime(body.slice(start, end).replace(/^\r?\n/, "")).part);
     }
   } else if (type === "text/html" || type === "text/plain") {
     part.text = decodeBody(body, encoding);
@@ -120,14 +158,16 @@ export function parseMime(raw: string): { part: Part; headers: Map<string, strin
   return { part, headers };
 }
 
+function isInlineImage(p: Part): boolean {
+  return p.type.startsWith("image/") && p.contentId !== undefined;
+}
+
 function describe(part: Part): string {
   const self = `${part.type}${part.type.startsWith("multipart/") ? "" : `(${part.encoding})`}`;
   if (part.children.length === 0) return self;
   // Inline images are left out, so the shape doesn't depend on the piece count (a day with
   // no mail has none). They are counted separately.
-  const kids = part.children
-    .filter((c) => !(c.type.startsWith("image/") && c.hasContentId))
-    .map(describe);
+  const kids = part.children.filter((c) => !isInlineImage(c)).map(describe);
   return kids.length === 0 ? self : `${self}[${kids.join(",")}]`;
 }
 
@@ -140,11 +180,17 @@ function find(part: Part, type: string): Part | undefined {
   return undefined;
 }
 
-function countImages(part: Part): number {
-  return (
-    (part.type.startsWith("image/") && part.hasContentId ? 1 : 0) +
-    part.children.reduce((n, c) => n + countImages(c), 0)
-  );
+function imageIds(part: Part): string[] {
+  return [
+    ...(isInlineImage(part) && part.contentId !== undefined ? [part.contentId] : []),
+    ...part.children.flatMap(imageIds),
+  ];
+}
+
+/** Distinct image parts that the HTML actually references as cid:. */
+function countCidImages(part: Part, html: string): number {
+  const referenced = new Set([...html.matchAll(/cid:([^"'\s)>]+)/gi)].map((m) => m[1] ?? ""));
+  return new Set(imageIds(part).filter((id) => referenced.has(id))).size;
 }
 
 // --- Facts -------------------------------------------------------------------------------
@@ -177,11 +223,13 @@ export function factsFor(raw: string): Facts {
   const html = find(part, "text/html")?.text ?? "";
   const plain = find(part, "text/plain")?.text ?? "";
   const visible = `${html.replace(/<[^>]*>/g, " ")} ${plain}`.toLowerCase();
+  const cidImages = countCidImages(part, html);
   const time = Date.parse(headers.get("date") ?? "");
   return {
     shape: describe(part),
     date: Number.isNaN(time) ? null : new Date(time).toISOString().slice(0, 10),
-    cidImages: countImages(part),
+    cidImages,
+    delivery: cidImages > 0 ? "cid" : "none",
     remoteImages: [...html.matchAll(/<img\b[^>]*\ssrc\s*=\s*["']?https?:/gi)].length,
     htmlBytes: html.length,
     words: {
@@ -203,8 +251,9 @@ export interface Sample {
 export interface Variant {
   id: string;
   shape: string;
+  delivery: Facts["delivery"];
   samples: Sample[];
-  /** Tokens at least MIN_SHARED samples in the variant share. */
+  /** Printable tokens: shared by at least MIN_SHARED samples and not identifier-like. */
   common: string[];
 }
 
@@ -217,38 +266,70 @@ function jaccard(a: Set<string>, b: Set<string>): number {
 
 const short = (s: string): string => createHash("sha1").update(s).digest("hex").slice(0, 8);
 
+/**
+ * Sharing a token across samples doesn't make it safe (a package that stays in the digest for
+ * days repeats its tracking number everywhere), so identifier-like values are never printed:
+ * long digit runs, and long mixed letter-and-digit runs with no separators.
+ */
+export function printable(token: string): boolean {
+  if (/\d{5,}/.test(token)) return false;
+  const value = token.replace(/^(class|id)=/, "");
+  return !(/^[A-Za-z0-9]{8,}$/.test(value) && /\d/.test(value) && /[A-Za-z]/.test(value));
+}
+
 export function group(samples: Sample[]): Variant[] {
   const df = new Map<string, number>();
   for (const s of samples) for (const t of s.facts.tokens) df.set(t, (df.get(t) ?? 0) + 1);
-  const shared = (s: Sample): Set<string> =>
-    new Set([...s.facts.tokens].filter((t) => (df.get(t) ?? 0) >= MIN_SHARED));
 
-  const groups: { shape: string; seed: Set<string>; samples: Sample[] }[] = [];
+  // Cluster on each sample's complete token set, so rare layouts stay distinct. MIN_SHARED
+  // limits only what gets printed.
+  const groups: { seed: Set<string>; samples: Sample[] }[] = [];
   for (const s of samples) {
-    const tokens = shared(s);
     const home = groups.find(
-      (g) => g.shape === s.facts.shape && jaccard(g.seed, tokens) >= SAME_VARIANT,
+      (g) =>
+        g.samples[0]?.facts.shape === s.facts.shape &&
+        g.samples[0].facts.delivery === s.facts.delivery &&
+        jaccard(g.seed, s.facts.tokens) >= SAME_VARIANT,
     );
     if (home) home.samples.push(s);
-    else groups.push({ shape: s.facts.shape, seed: tokens, samples: [s] });
+    else groups.push({ seed: s.facts.tokens, samples: [s] });
   }
   return groups
     .sort((a, b) => b.samples.length - a.samples.length)
     .map((g, i) => {
       const counts = new Map<string, number>();
-      for (const s of g.samples) for (const t of shared(s)) counts.set(t, (counts.get(t) ?? 0) + 1);
+      for (const s of g.samples)
+        for (const t of s.facts.tokens) counts.set(t, (counts.get(t) ?? 0) + 1);
       const common = [...counts]
-        .filter(([, n]) => n >= Math.min(MIN_SHARED, g.samples.length))
+        .filter(
+          ([t, n]) =>
+            n >= Math.min(MIN_SHARED, g.samples.length) &&
+            (df.get(t) ?? 0) >= MIN_SHARED &&
+            printable(t),
+        )
         .map(([t]) => t)
         .sort();
-      return { id: `V${String(i + 1)}`, shape: g.shape, samples: g.samples, common };
+      const first = g.samples[0];
+      return {
+        id: `V${String(i + 1)}`,
+        shape: first?.facts.shape ?? "",
+        delivery: first?.facts.delivery ?? "none",
+        samples: g.samples,
+        common,
+      };
     });
 }
 
-export function casesOf(f: Facts): Case[] {
+/**
+ * Candidate fixture cases from rough proxies; confirm each against the redacted fixtures.
+ * `remoteBaseline` is the fewest remote images any sample has (the template's own logos and
+ * pixels): a sample with more may carry remote scans, so it is left unclassified.
+ */
+export function casesOf(f: Facts, remoteBaseline = 0): Case[] {
   const out: Case[] = [];
-  if (f.cidImages === 0 && !f.words.packages) out.push("no mail");
-  if (f.cidImages === 0 && f.words.packages) out.push("packages only");
+  const noScans = f.cidImages === 0 && f.remoteImages <= remoteBaseline;
+  if (noScans && !f.words.packages) out.push("no mail");
+  if (noScans && f.words.packages) out.push("packages only");
   if (f.cidImages >= 10) out.push("10+ pieces");
   if (f.words.noImage) out.push("piece without image");
   if (f.words.rideAlong) out.push("ride-along");
@@ -262,7 +343,7 @@ const range = (dates: (string | null)[]): string => {
   return d.length === 0 ? "no dates" : `${d[0] ?? ""} to ${d[d.length - 1] ?? ""}`;
 };
 
-function representatives(samples: Sample[]): Sample[] {
+function representatives(samples: Sample[], baseline: number): Sample[] {
   const byDate = [...samples].sort((a, b) =>
     (a.facts.date ?? "").localeCompare(b.facts.date ?? ""),
   );
@@ -272,7 +353,7 @@ function representatives(samples: Sample[]): Sample[] {
     [...samples].sort((a, b) => b.facts.cidImages - a.facts.cidImages)[0],
   ];
   for (const c of CASES) {
-    const hit = samples.find((s) => casesOf(s.facts).includes(c));
+    const hit = samples.find((s) => casesOf(s.facts, baseline).includes(c));
     if (hit) picks.push(hit);
   }
   return [...new Set(picks.filter((p): p is Sample => p !== undefined))].slice(
@@ -283,6 +364,7 @@ function representatives(samples: Sample[]): Sample[] {
 
 export function report(samples: Sample[]): string {
   const variants = group(samples);
+  const baseline = Math.min(...samples.map((s) => s.facts.remoteImages));
   const lines: string[] = [];
   lines.push(
     `Samples: ${String(samples.length)}; variants: ${String(variants.length)}; dates: ${range(samples.map((s) => s.facts.date))}`,
@@ -296,7 +378,9 @@ export function report(samples: Sample[]): string {
       "",
       `**${v.id}**: ${String(v.samples.length)} samples, dates ${range(v.samples.map((s) => s.facts.date))}`,
     );
-    lines.push(`- MIME shape (${short(v.shape)}): \`${v.shape}\``);
+    lines.push(
+      `- MIME shape (${short(v.shape)}): \`${v.shape}\`; scans by cid: ${v.delivery === "cid" ? "yes" : "no"}`,
+    );
     lines.push(
       `- Scans: ${String(count((s) => s.facts.cidImages > 0))} samples with cid images (min ${String(Math.min(...images))}, max ${String(Math.max(...images))}); ${String(count((s) => s.facts.remoteImages > 0))} with remote \`<img>\` URLs`,
     );
@@ -305,31 +389,37 @@ export function report(samples: Sample[]): string {
     );
     const cases = new Map<Case, number[]>();
     for (const s of v.samples) {
-      for (const c of casesOf(s.facts)) {
+      for (const c of casesOf(s.facts, baseline)) {
         cases.set(c, [...(cases.get(c) ?? []), s.index]);
         covered.get(c)?.push(s.index);
       }
     }
     lines.push(
-      `- Cases covered: ${[...cases].map(([c, i]) => `${c} (${String(i.length)})`).join(", ") || "none"}`,
+      `- Candidate cases (proxies, confirm by hand): ${[...cases].map(([c, i]) => `${c} (${String(i.length)})`).join(", ") || "none"}`,
     );
     lines.push(
-      `- Representatives: ${representatives(v.samples)
+      `- Representatives: ${representatives(v.samples, baseline)
         .map((s) => `n${String(s.index)}`)
         .join(", ")}`,
     );
-    const named = v.common.filter((t) => /^(class|id)=/.test(t));
-    const tags = v.common.filter((t) => /^<[a-z0-9]+>$/.test(t));
-    lines.push(
-      `- Template tokens: ${String(v.common.length)} in all (${String(tags.length)} tags, ${String(named.length)} class/id values)`,
-    );
-    lines.push(`- Tags: ${tags.map((t) => `\`${t}\``).join(" ")}`);
-    lines.push(
-      `- Class and id values: ${named
-        .slice(0, 60)
-        .map((t) => `\`${t}\``)
-        .join(" ")}${named.length > 60 ? " ..." : ""}`,
-    );
+    const code = (ts: string[]): string => ts.map((t) => `\`${t}\``).join(" ") || "none";
+    const first = variants[0];
+    if (v === first || first === undefined) {
+      const tags = v.common.filter((t) => /^<[a-z0-9]+>$/.test(t));
+      const named = v.common.filter((t) => /^(class|id)=/.test(t));
+      lines.push(`- Tags: ${code(tags)}`);
+      lines.push(`- Class and id values (${String(named.length)}): ${code(named)}`);
+    } else {
+      const mine = new Set(v.common);
+      const base = new Set(first.common);
+      const kept = (t: string): boolean => /^(<[a-z0-9]+>|class=.*|id=.*)$/.test(t);
+      lines.push(
+        `- Tokens not in ${first.id}: ${code(v.common.filter((t) => !base.has(t) && kept(t)))}`,
+      );
+      lines.push(
+        `- ${first.id} tokens missing here: ${code(first.common.filter((t) => !mine.has(t) && kept(t)))}`,
+      );
+    }
   }
 
   lines.push("", "**Fixture cases no sample covers**");
