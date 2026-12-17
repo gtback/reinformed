@@ -25,7 +25,7 @@ function eml(opts: { date: string; images: number; extra?: string }): string {
   const imgs = Array.from(
     { length: opts.images },
     (_, i) =>
-      `--rel\r\nContent-Type: image/jpeg\r\nContent-Transfer-Encoding: base64\r\nContent-ID: <img${i}>\r\n\r\nAAAA\r\n`,
+      `--rel\r\nContent-Type: image/jpeg\r\nContent-Transfer-Encoding: base64\r\nContent-ID: <img${String(i)}>\r\n\r\nAAAA\r\n`,
   ).join("");
   const html = `<html><body><table class="mail-wrap" id="main"><tr><td class="piece" align="center">Zelda Zebra</td></tr></table>${opts.extra ?? ""}</body></html>`;
   return [
@@ -93,8 +93,8 @@ describe("survey-samples", () => {
   it("prints structure only: no input token survives", () => {
     for (let i = 0; i < 4; i++) {
       writeFileSync(
-        join(dir, `${SECRETS[3] ?? ""} ${i}.eml`),
-        eml({ date: `Mon, ${11 + i} May 2026 07:00:00 +0000`, images: i }),
+        join(dir, `${SECRETS[3] ?? ""} ${String(i)}.eml`),
+        eml({ date: `Mon, ${String(11 + i)} May 2026 07:00:00 +0000`, images: i }),
         "latin1",
       );
     }

@@ -241,7 +241,7 @@ export function group(samples: Sample[]): Variant[] {
         .filter(([, n]) => n >= Math.min(MIN_SHARED, g.samples.length))
         .map(([t]) => t)
         .sort();
-      return { id: `V${i + 1}`, shape: g.shape, samples: g.samples, common };
+      return { id: `V${String(i + 1)}`, shape: g.shape, samples: g.samples, common };
     });
 }
 
@@ -259,7 +259,7 @@ export function casesOf(f: Facts): Case[] {
 
 const range = (dates: (string | null)[]): string => {
   const d = dates.filter((x): x is string => x !== null).sort();
-  return d.length === 0 ? "no dates" : `${d[0]} to ${d[d.length - 1]}`;
+  return d.length === 0 ? "no dates" : `${d[0] ?? ""} to ${d[d.length - 1] ?? ""}`;
 };
 
 function representatives(samples: Sample[]): Sample[] {
@@ -285,22 +285,23 @@ export function report(samples: Sample[]): string {
   const variants = group(samples);
   const lines: string[] = [];
   lines.push(
-    `Samples: ${samples.length}; variants: ${variants.length}; dates: ${range(samples.map((s) => s.facts.date))}`,
+    `Samples: ${String(samples.length)}; variants: ${String(variants.length)}; dates: ${range(samples.map((s) => s.facts.date))}`,
   );
   const covered = new Map<Case, number[]>(CASES.map((c) => [c, []]));
 
   for (const v of variants) {
     const images = v.samples.map((s) => s.facts.cidImages);
+    const count = (pred: (s: Sample) => boolean): number => v.samples.filter(pred).length;
     lines.push(
       "",
-      `## ${v.id}: ${v.samples.length} samples, dates ${range(v.samples.map((s) => s.facts.date))}`,
+      `**${v.id}**: ${String(v.samples.length)} samples, dates ${range(v.samples.map((s) => s.facts.date))}`,
     );
     lines.push(`- MIME shape (${short(v.shape)}): \`${v.shape}\``);
     lines.push(
-      `- Scans: ${v.samples.filter((s) => s.facts.cidImages > 0).length} samples with cid images (min ${Math.min(...images)}, max ${Math.max(...images)}); ${v.samples.filter((s) => s.facts.remoteImages > 0).length} with remote <img> URLs`,
+      `- Scans: ${String(count((s) => s.facts.cidImages > 0))} samples with cid images (min ${String(Math.min(...images))}, max ${String(Math.max(...images))}); ${String(count((s) => s.facts.remoteImages > 0))} with remote \`<img>\` URLs`,
     );
     lines.push(
-      `- Words: ${v.samples.filter((s) => s.facts.words.packages).length} package/tracking, ${v.samples.filter((s) => s.facts.words.noImage).length} no-image, ${v.samples.filter((s) => s.facts.words.rideAlong).length} ride-along`,
+      `- Words: ${String(count((s) => s.facts.words.packages))} package/tracking, ${String(count((s) => s.facts.words.noImage))} no-image, ${String(count((s) => s.facts.words.rideAlong))} ride-along`,
     );
     const cases = new Map<Case, number[]>();
     for (const s of v.samples) {
@@ -310,25 +311,28 @@ export function report(samples: Sample[]): string {
       }
     }
     lines.push(
-      `- Cases covered: ${[...cases].map(([c, i]) => `${c} (${i.length})`).join(", ") || "none"}`,
+      `- Cases covered: ${[...cases].map(([c, i]) => `${c} (${String(i.length)})`).join(", ") || "none"}`,
     );
     lines.push(
       `- Representatives: ${representatives(v.samples)
-        .map((s) => `#${s.index}`)
+        .map((s) => `n${String(s.index)}`)
         .join(", ")}`,
     );
     const named = v.common.filter((t) => /^(class|id)=/.test(t));
     const tags = v.common.filter((t) => /^<[a-z0-9]+>$/.test(t));
     lines.push(
-      `- Template tokens: ${v.common.length} in all (${tags.length} tags, ${named.length} class/id values)`,
+      `- Template tokens: ${String(v.common.length)} in all (${String(tags.length)} tags, ${String(named.length)} class/id values)`,
     );
-    lines.push(`- Tags: ${tags.join(" ")}`);
+    lines.push(`- Tags: ${tags.map((t) => `\`${t}\``).join(" ")}`);
     lines.push(
-      `- Class and id values: ${named.slice(0, 60).join(" ")}${named.length > 60 ? " ..." : ""}`,
+      `- Class and id values: ${named
+        .slice(0, 60)
+        .map((t) => `\`${t}\``)
+        .join(" ")}${named.length > 60 ? " ..." : ""}`,
     );
   }
 
-  lines.push("", "## Fixture cases no sample covers");
+  lines.push("", "**Fixture cases no sample covers**");
   const missing = CASES.filter((c) => (covered.get(c) ?? []).length === 0);
   lines.push(...(missing.length === 0 ? ["- none"] : missing.map((c) => `- ${c}`)));
   lines.push("- template drift (always synthetic)");
