@@ -61,7 +61,7 @@ export interface Facts {
 
 // --- MIME --------------------------------------------------------------------------------
 
-function splitMessage(raw: string): { head: string; body: string } {
+export function splitMessage(raw: string): { head: string; body: string } {
   const m = /\r?\n\r?\n/.exec(raw);
   return m
     ? { head: raw.slice(0, m.index), body: raw.slice(m.index + m[0].length) }
@@ -81,12 +81,12 @@ export function parseHeaders(head: string): Map<string, string> {
   return headers;
 }
 
-function param(value: string, name: string): string | undefined {
+export function param(value: string, name: string): string | undefined {
   const m = new RegExp(`${name}\\s*=\\s*(?:"([^"]*)"|([^;\\s]*))`, "i").exec(value);
   return m ? (m[1] ?? m[2]) : undefined;
 }
 
-function decodeBody(body: string, encoding: string): string {
+export function decodeBody(body: string, encoding: string): string {
   if (encoding === "base64")
     return Buffer.from(body.replace(/\s+/g, ""), "base64").toString("utf8");
   if (encoding === "quoted-printable") {
@@ -95,7 +95,8 @@ function decodeBody(body: string, encoding: string): string {
       .replace(/=([0-9A-Fa-f]{2})/g, (_, h: string) => String.fromCharCode(parseInt(h, 16)));
     return Buffer.from(bytes, "latin1").toString("utf8");
   }
-  return body;
+  // 7bit, 8bit and binary: the file is read as latin1, so restore the UTF-8 bytes.
+  return Buffer.from(body, "latin1").toString("utf8");
 }
 
 // Header values are mapped to fixed categories before they can reach the report, so a custom
@@ -130,6 +131,23 @@ function normalizeEncoding(raw: string): string {
 
 const escapeRegExp = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+/** The parts of a multipart body, without delimiters or the preamble and epilogue. */
+export function splitMultipart(body: string, boundary: string): string[] {
+  const delimiter = new RegExp(
+    `(?:^|\\r?\\n)--${escapeRegExp(boundary)}(--)?[ \\t]*(?=\\r?\\n|$)`,
+    "g",
+  );
+  const marks = [...body.matchAll(delimiter)];
+  const chunks: string[] = [];
+  for (const [i, mark] of marks.entries()) {
+    if (mark[1] !== undefined) break; // closing delimiter: the rest is the epilogue
+    const start = mark.index + mark[0].length;
+    const end = marks[i + 1]?.index ?? body.length;
+    chunks.push(body.slice(start, end).replace(/^\r?\n/, ""));
+  }
+  return chunks;
+}
+
 export function parseMime(raw: string): { part: Part; headers: Map<string, string> } {
   const { head, body } = splitMessage(raw);
   const headers = parseHeaders(head);
@@ -141,16 +159,8 @@ export function parseMime(raw: string): { part: Part; headers: Map<string, strin
   if (cid !== undefined) part.contentId = cid;
   const boundary = param(ctype, "boundary");
   if (type.startsWith("multipart/") && boundary) {
-    const delimiter = new RegExp(
-      `(?:^|\\r?\\n)--${escapeRegExp(boundary)}(--)?[ \\t]*(?=\\r?\\n|$)`,
-      "g",
-    );
-    const marks = [...body.matchAll(delimiter)];
-    for (const [i, mark] of marks.entries()) {
-      if (mark[1] !== undefined) break; // closing delimiter: the rest is the epilogue
-      const start = mark.index + mark[0].length;
-      const end = marks[i + 1]?.index ?? body.length;
-      part.children.push(parseMime(body.slice(start, end).replace(/^\r?\n/, "")).part);
+    for (const chunk of splitMultipart(body, boundary)) {
+      part.children.push(parseMime(chunk).part);
     }
   } else if (type === "text/html" || type === "text/plain") {
     part.text = decodeBody(body, encoding);
