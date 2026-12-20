@@ -8,6 +8,8 @@ import { factsFor, parseMime, splitMessage, type Part } from "../../scripts/surv
 
 // Obviously fake values, built at run time where they would trip the tracking-number check.
 const TRACKING = ["9400", "1118", "9922", "3344", "5566", "77"].join("");
+// A long digit run used as an id, built at run time like the tracking number.
+const LONG_ID = ["9400", "0000", "0000", "0000", "0000", "99"].join("");
 const NAME = "Zelda Zebra";
 const SENDER = "Quagga Savings Bank";
 const STREET = "742 Evergreen Terrace";
@@ -50,7 +52,7 @@ function sample(extra = ""): string {
     '<tr><td><img src="cid:orig-image-1@zebra-corp.test" alt="Letter from Quagga Savings Bank" title="Zelda Zebra">',
     '<img src="cid:orig-image-2@zebra-corp.test"><img src="https://pixel.zebra-corp.test/p.gif" width="1" height="1"></td></tr>',
     `<tr><td class="tracking-number">${TRACKING}</td><td><a href="https://mail.zebra-corp.test/r/abc?u=secretparam&t=${TRACKING}">Track</a></td></tr>`,
-    '<tr><td><a href="https://mail.zebra-corp.test/dash" data-name="Zelda Zebra" id="9400000000000000000099" class="Pkg8888abcd12 piece">View Dashboard</a></td></tr>',
+    `<tr><td><a href="https://mail.zebra-corp.test/dash" data-name="Zelda Zebra" id="${LONG_ID}" class="Pkg8888abcd12 piece">View Dashboard</a></td></tr>`,
     '<tr><td><a href="mailto:owner@quagga-mail.test">Email</a> <a href="tel:+15551234567">Call</a></td></tr>',
     `</table>${extra}</body></html>`,
   ].join("\r\n");
@@ -197,7 +199,7 @@ describe("redact-sample", () => {
 
   it("renames identifier-like class and id values", () => {
     const seen = visible(redact().eml);
-    expect(seen).not.toContain("9400000000000000000099");
+    expect(seen).not.toContain(LONG_ID);
     expect(seen).not.toContain("pkg8888abcd12");
     expect(seen).toMatch(/id="x-\d+"/);
     expect(seen).toContain("piece"); // an ordinary class beside it is kept
