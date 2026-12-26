@@ -16,6 +16,7 @@ changes is superseded by a new ADR, which links the old one; the old one's statu
 | [0008](0008-no-version-bumps-before-first-release.md) | Versions and releases: no bumps before the first release; releases run on tags | Accepted |
 | [0009](0009-display-name-re-informed.md) | Display name: "RE:Informed" | Accepted |
 | [0010](0010-fixture-policy.md) | Fixture policy: build from an allowlist, strip delivery headers | Accepted |
+| [0011](0011-synthetic-fixtures.md) | Fixture set: which cases are real and which are synthetic | Accepted |
 
 ## Template
 
