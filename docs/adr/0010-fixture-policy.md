@@ -40,11 +40,16 @@ tries to delete what is sensitive from the original.
   become `https://example.com/link/N`, with `cid:` references renamed consistently with
   `Content-ID`. `alt` and `title` follow the text rule. Every other attribute keeps its
   name and takes the value `x`.
-- **Everything else.** Comments and scripts are dropped; CSS is kept with its URLs
-  replaced; scan images are replaced with a generated 8x8 image of the same type.
-- **Check before writing.** Every value the script replaced (words, hosts, paths,
-  addresses, tracking numbers) is searched for in the output's text and attribute values;
-  if one survives, the script refuses to write. It prints counts only.
+- **Everything else.** HTML comments and scripts are dropped; CSS is kept with its comments
+  and URLs removed, and HTML entities are decoded before text is judged. Scan images are
+  replaced with a generated 8x8 image of the same type.
+- **Check before writing.** Every value the script replaced (words, hosts, paths, query
+  values, fragments, addresses, tracking numbers) is searched for in everything the output
+  holds except tag and attribute names: text, attribute values including `class`, `id` and
+  `style`, and CSS. If one survives, the script refuses to write. It prints counts only.
+  Words that class and id values and CSS share across at least three samples are the
+  template's own vocabulary and don't count. `--check` runs the same test over every
+  sample, with the reviewed template text.
 - Fixtures are CC0 (ADR 0006). Each is still read by hand before it is committed, and the
   PR says so.
 

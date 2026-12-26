@@ -99,8 +99,46 @@ const DATE_LIKE = new RegExp(
 );
 
 const norm = (s: string): string => s.replace(/\s+/g, " ").trim();
+const NAMED_ENTITIES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: "\u00a0",
+  zwnj: "\u200c",
+  zwj: "\u200d",
+  shy: "\u00ad",
+  hellip: "\u2026",
+  mdash: "\u2014",
+  ndash: "\u2013",
+  lsquo: "\u2018",
+  rsquo: "\u2019",
+  ldquo: "\u201c",
+  rdquo: "\u201d",
+  copy: "\u00a9",
+  reg: "\u00ae",
+  trade: "\u2122",
+};
+
+/** Decodes numeric and common named entities, so text is judged by what it renders as. */
+export function decodeEntities(s: string): string {
+  return s.replace(
+    /&(?:#(\d{1,7})|#[xX]([0-9a-fA-F]{1,6})|([a-zA-Z]+));/g,
+    (all: string, dec?: string, hex?: string, name?: string) => {
+      const code = dec !== undefined ? Number(dec) : hex !== undefined ? parseInt(hex, 16) : NaN;
+      if (!Number.isNaN(code)) return code <= 0x10ffff ? String.fromCodePoint(code) : all;
+      return NAMED_ENTITIES[(name ?? "").toLowerCase()] ?? all;
+    },
+  );
+}
+
+const escapeHtml = (s: string): string =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// Decoded text that renders as nothing: whitespace, zero-width and joiner characters.
 const invisible = (s: string): boolean =>
-  /^(?:\s|&nbsp;|&#?\w+;|\u00a0|\u034f|[\u200b-\u200f]|\u2060|\ufeff)*$/.test(s);
+  /^(?:\s|\u00a0|\u00ad|\u034f|[\u200b-\u200f]|\u2060|\ufeff)*$/.test(s);
 const noWords = (s: string): boolean => !/[\p{L}\p{N}]/u.test(s);
 
 /** Attributes whose values are layout, not content, and are kept as they are. */
@@ -121,7 +159,7 @@ export function htmlTextNodes(html: string): string[] {
   for (const m of html.matchAll(HTML_TOKEN)) {
     const t = m[0];
     if (t.startsWith("<") && t.length > 1) continue; // a tag, comment, script or style
-    out.push(norm(t));
+    out.push(norm(decodeEntities(t)));
   }
   return out.filter((t) => t !== "");
 }
@@ -167,6 +205,41 @@ function textBodies(node: MimeNode): { html: string[]; plain: string[] } {
 export function textKeys(raw: string): Set<string> {
   const { html, plain } = textBodies(parseTree(raw));
   return new Set([...html.flatMap(htmlTextNodes), ...plain.flatMap(plainLines)]);
+}
+
+const WORD = /[\p{L}\p{N}]{5,}/gu;
+
+/** Words in one message's class and id values, styles and CSS: the template's own vocabulary. */
+function structureWords(raw: string): Set<string> {
+  const words = new Set<string>();
+  const add = (text: string): void => {
+    for (const w of text.match(WORD) ?? []) words.add(w.toLowerCase());
+  };
+  for (const html of textBodies(parseTree(raw)).html) {
+    for (const m of html.matchAll(/\s(?:class|id|style)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+      add(m[1] ?? m[2] ?? "");
+    }
+    for (const m of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)) {
+      add((m[1] ?? "").replace(/\/\*[\s\S]*?\*\//g, ""));
+    }
+  }
+  return words;
+}
+
+/**
+ * Words that class and id values and CSS share across several messages. A replaced word that
+ * is one of these (a URL path segment like "envelope" that is also a class name) is not a
+ * survivor; one that only a single message's class or style carries is.
+ */
+export function structureWordsFrom(messages: string[]): Set<string> {
+  const counts = new Map<string, number>();
+  for (const raw of messages)
+    for (const w of structureWords(raw)) counts.set(w, (counts.get(w) ?? 0) + 1);
+  return new Set(
+    [...counts]
+      .filter(([, n]) => n >= Math.min(MIN_TEMPLATE_SAMPLES, messages.length))
+      .map(([w]) => w),
+  );
 }
 
 /** Text that appears in at least half of the messages: the template, not the mail. */
@@ -237,6 +310,7 @@ class Redactor {
 
   constructor(
     private readonly template: ReadonlySet<string>,
+    private readonly structure: ReadonlySet<string>,
     readonly name: string,
   ) {
     this.templateLower = [...template].join("\n").toLowerCase();
@@ -249,7 +323,12 @@ class Redactor {
 
   secret(value: string, kind = "word"): void {
     const v = value.trim().toLowerCase();
-    if (v.length >= 5 && !this.templateWords.has(v) && !this.templateLower.includes(v)) {
+    if (
+      v.length >= 5 &&
+      !this.templateWords.has(v) &&
+      !this.structure.has(v) &&
+      !this.templateLower.includes(v)
+    ) {
       this.secrets.set(v, kind);
     }
   }
@@ -290,6 +369,11 @@ class Redactor {
       const u = new URL(url, "https://base.invalid");
       if (u.host !== "base.invalid") this.secret(u.host, "url host");
       for (const seg of u.pathname.split("/")) this.secret(seg, "url path");
+      for (const [key, value] of u.searchParams) {
+        this.secret(key, "url query");
+        this.secret(value, "url query");
+      }
+      this.secret(u.hash.slice(1), "url fragment");
     } catch {
       this.secret(url, "url");
     }
@@ -316,6 +400,7 @@ class Redactor {
 
   // Text --------------------------------------------------------------------------------
 
+  /** `piece` is decoded text. */
   private keepable(piece: string): boolean {
     const k = norm(piece);
     return (
@@ -330,7 +415,8 @@ class Redactor {
 
   /** Replaces text that isn't template text, keeping its surrounding whitespace. */
   text(raw: string): string {
-    if (this.keepable(raw)) {
+    const decoded = decodeEntities(raw);
+    if (this.keepable(decoded)) {
       this.stats.textKept++;
       return raw;
     }
@@ -338,7 +424,7 @@ class Redactor {
     let out = "";
     let last = 0;
     const piece = (s: string): string => {
-      if (this.keepable(s)) return s;
+      if (this.keepable(s)) return escapeHtml(s);
       for (const w of s.match(/[\p{L}\p{N}]{5,}/gu) ?? []) {
         if (!/^(https?|mailto)$/i.test(w)) this.secret(w);
       }
@@ -350,12 +436,12 @@ class Redactor {
       this.stats.textReplaced++;
       return `${/^\s/.test(s) ? " " : ""}${id}${/\s$/.test(s) ? " " : ""}`;
     };
-    for (const m of raw.matchAll(pattern)) {
-      out += piece(raw.slice(last, m.index));
+    for (const m of decoded.matchAll(pattern)) {
+      out += piece(decoded.slice(last, m.index));
       out += m[0].includes("@") ? this.fakeEmail(m[0]) : this.fakeTracking(m[0]);
       last = m.index + m[0].length;
     }
-    return out + piece(raw.slice(last));
+    return out + piece(decoded.slice(last));
   }
 
   // HTML --------------------------------------------------------------------------------
@@ -385,6 +471,7 @@ class Redactor {
 
   private css(css: string): string {
     return css
+      .replace(/\/\*[\s\S]*?\*\//g, "")
       .replace(/@import[^;]*;?/gi, () => {
         this.stats.urls++;
         return "";
@@ -400,7 +487,7 @@ class Redactor {
   private url(v: string): string {
     const t = v.trim();
     if (t === "") return v;
-    if (t.startsWith("#")) return this.safeValue(t) ? t : "#x";
+    if (t.startsWith("#")) return `#${this.ident(t.slice(1))}`;
     if (/^cid:/i.test(t)) return `cid:${this.fakeCid(t.slice(4))}`;
     if (/^mailto:/i.test(t)) return `mailto:${this.fakeEmail(t.slice(7).split("?")[0] ?? "")}`;
     if (/^tel:/i.test(t)) {
@@ -448,7 +535,8 @@ class Redactor {
   }
 
   html(html: string): string {
-    return html.replace(HTML_TOKEN, (t, special: string | undefined) => {
+    return html.replace(HTML_TOKEN, (t, captured: string | undefined) => {
+      const special = captured?.toLowerCase();
       if (t.startsWith("<!--") || special === "script") {
         this.stats.commentsAndScripts++;
         return "";
@@ -535,10 +623,10 @@ const SAFE_DATE =
 
 export function redactMessage(
   raw: string,
-  options: { template: ReadonlySet<string>; name: string },
+  options: { template: ReadonlySet<string>; structure?: ReadonlySet<string>; name: string },
 ): RedactResult {
   const root = parseTree(raw);
-  const r = new Redactor(options.template, options.name);
+  const r = new Redactor(options.template, options.structure ?? new Set(), options.name);
 
   const date = root.headers.get("date") ?? "";
   const time = Date.parse(date);
@@ -564,17 +652,10 @@ export function redactMessage(
     }
   }
   const eml = `${top.join("\r\n")}\r\n${r.node(root)}`;
-  // Class, id and style values and CSS are kept on purpose (the template's structure), so
-  // they don't count: only the visible text, attribute text and headers are checked.
-  const structure = new RegExp(
-    `\\s(?:class|id|style|name|for|content|${[...LAYOUT_ATTRS].join("|")})="[^"]*"|<style\\b[\\s\\S]*?<\\/style>`,
-    "gi",
-  );
-  // Tag and attribute names are markup too: keep only text and attribute values.
+  // Everything in the output except tag and attribute names: text, attribute values (class,
+  // id and style included) and CSS.
   const content = (html: string): string =>
-    html
-      .replace(structure, "")
-      .replace(/<[^>]*>/g, (tag) => [...tag.matchAll(/="([^"]*)"/g)].map((m) => m[1]).join(" "));
+    html.replace(/<[^>]*>/g, (tag) => [...tag.matchAll(/="([^"]*)"/g)].map((m) => m[1]).join(" "));
   const haystack = `${top.join("\n")}\n${r.emitted.map(content).join("\n")}`.toLowerCase();
   const leakKinds: Record<string, number> = {};
   for (const [value, kind] of r.secrets) {
@@ -599,6 +680,22 @@ function formatStats(s: RedactStats): string {
   ].join("; ");
 }
 
+/** The template text the maintainer reviewed, or undefined (after saying why) if there is none. */
+function reviewedTemplate(dir: string): Set<string> | undefined {
+  const path = join(dir, "template-text.txt");
+  if (!existsSync(path)) {
+    console.error(
+      `No ${path}. Run with --list-template, review the file (delete any line that is not template text), then try again.`,
+    );
+    return undefined;
+  }
+  return new Set(
+    readFileSync(path, "utf8")
+      .split("\n")
+      .filter((l) => l !== ""),
+  );
+}
+
 function main(argv: string[]): number {
   const args = argv.filter((a) => !a.startsWith("--"));
   const flag = (f: string): boolean => argv.includes(f);
@@ -615,13 +712,16 @@ function main(argv: string[]): number {
   }
 
   if (flag("--check")) {
-    const messages = loadMessages(args[0] ?? dir);
-    const template = templateTextFrom(messages);
+    const checkDir = args[0] ?? dir;
+    const messages = loadMessages(checkDir);
+    const template = reviewedTemplate(checkDir);
+    if (template === undefined) return 1;
+    const structure = structureWordsFrom(messages);
     let leaky = 0;
     let leaks = 0;
     const kinds: Record<string, number> = {};
     for (const raw of messages) {
-      const res = redactMessage(raw, { template, name: "check" });
+      const res = redactMessage(raw, { template, structure, name: "check" });
       if (res.leaks > 0) leaky++;
       leaks += res.leaks;
       for (const [k, n] of Object.entries(res.leakKinds)) kinds[k] = (kinds[k] ?? 0) + n;
@@ -637,7 +737,6 @@ function main(argv: string[]): number {
     console.error("Usage: tsx scripts/redact-sample.ts <n|path> <fixture-name> [--samples dir]");
     return 2;
   }
-  const templatePath = join(dir, "template-text.txt");
   const messages = loadMessages(dir);
   const index = /^n?(\d+)$/.exec(which)?.[1];
   const raw =
@@ -646,18 +745,13 @@ function main(argv: string[]): number {
     console.error(`No sample ${which} (found ${String(messages.length)}).`);
     return 2;
   }
-  if (!existsSync(templatePath)) {
-    console.error(
-      `No ${templatePath}. Run with --list-template, review the file (delete any line that is not template text), then try again.`,
-    );
-    return 1;
-  }
-  const template = new Set(
-    readFileSync(templatePath, "utf8")
-      .split("\n")
-      .filter((l) => l !== ""),
-  );
-  const result = redactMessage(raw, { template, name });
+  const template = reviewedTemplate(dir);
+  if (template === undefined) return 1;
+  const result = redactMessage(raw, {
+    template,
+    structure: structureWordsFrom(messages),
+    name,
+  });
   if (result.leaks > 0) {
     console.error(
       `Refusing to write: ${String(result.leaks)} replaced values survive in the output.`,

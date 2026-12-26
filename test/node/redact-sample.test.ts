@@ -1,8 +1,17 @@
 // SPDX-FileCopyrightText: 2026 Greg Back <git@gregback.net>
 // SPDX-License-Identifier: MIT
 
-import { describe, expect, it } from "vitest";
-import { redactMessage, templateTextFrom } from "../../scripts/redact-sample.ts";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterAll, describe, expect, it } from "vitest";
+import {
+  decodeEntities,
+  redactMessage,
+  structureWordsFrom,
+  templateTextFrom,
+} from "../../scripts/redact-sample.ts";
 import { scanText } from "../../scripts/check-sensitive.ts";
 import { factsFor, parseMime, splitMessage, type Part } from "../../scripts/survey-samples.ts";
 
@@ -241,6 +250,62 @@ describe("redact-sample", () => {
     expect(res.leakValues).toContain("quagga");
   });
 
+  it("judges entity-encoded text by what it renders as", () => {
+    expect(decodeEntities("&#90;&#101;&#x6c;&#100;&#97; &amp; &nbsp;")).toBe("Zelda & \u00a0");
+    const seen = visible(redact(sample("<p>&#90;&#101;&#108;&#100;&#97; Q&#117;agga</p>")).eml);
+    expect(seen).not.toContain("&#90;");
+    expect(seen).not.toContain("zelda");
+    expect(seen).not.toMatch(/q(&#117;|u)agga/);
+    // Invisible entities are still kept.
+    expect(visible(redact(sample("<p>&nbsp;&#8203;&zwnj;</p>")).eml)).toContain("&#8203;");
+  });
+
+  it("registers query values and fragments, so a survivor is caught", () => {
+    const extra =
+      '<a href="https://x.zebra-corp.test/p?token=queryonlysecret">a</a><a href="#queryonlysecret">b</a>';
+    const res = redact(sample(extra));
+    expect(res.leakValues).toContain("queryonlysecret");
+    expect(visible(res.eml)).not.toContain("token");
+  });
+
+  it("strips CSS comments from style blocks and inline styles", () => {
+    const extra =
+      '<style>/* Zelda Zebra */ .a { color: red }</style><p style="color: red /* Zelda Zebra */">x</p>';
+    const seen = visible(redact(sample(extra)).eml);
+    expect(seen).not.toContain("zelda");
+    expect(seen).not.toContain("/*");
+    expect(seen).toContain(".a { color: red }");
+  });
+
+  it("counts class, id and style values as survivors", () => {
+    const extra = '<p class="kiwiclass" style="font-family: Kiwifont">Kiwiclass Kiwifont</p>';
+    const res = redact(sample(extra));
+    expect(res.leakValues).toEqual(expect.arrayContaining(["kiwiclass", "kiwifont"]));
+    // Vocabulary the template shares across messages is not a survivor.
+    const shared = new Set(["kiwiclass", "kiwifont"]);
+    const clean = redactMessage(sample(extra), {
+      template: TEMPLATE,
+      structure: shared,
+      name: "x",
+    });
+    expect(clean.leakValues).toEqual([]);
+    const messages = [1, 2, 3].map(() => sample(extra));
+    expect(structureWordsFrom(messages).has("kiwiclass")).toBe(true);
+    expect(structureWordsFrom([sample(extra), sample(), sample()]).has("kiwiclass")).toBe(false);
+  });
+
+  it("handles uppercase and mixed-case style and script tags", () => {
+    const extra =
+      '<STYLE>.a { color: red }</STYLE><ScRiPt>var x = "Zelda Zebra"</ScRiPt><P CLASS="Piece">x</P>';
+    const res = redact(sample(extra));
+    const seen = visible(res.eml);
+    expect(seen).not.toContain("script");
+    expect(seen).not.toContain("var x");
+    expect(seen).toContain("<style>.a { color: red }</style>");
+    expect(seen).toContain('<p class="piece">');
+    expect(res.stats.commentsAndScripts).toBe(3);
+  });
+
   it("falls back to a generic subject and date", () => {
     const { eml } = redact(
       sample().replace("Date: Mon, 11 May 2026 07:00:00 +0000", "Date: nonsense"),
@@ -248,5 +313,46 @@ describe("redact-sample", () => {
     const head = splitMessage(eml).head;
     expect(head).toContain("Subject: Daily Digest\r\n");
     expect(head).toContain("Date: Mon, 1 Jan 2026 07:00:00 +0000");
+  });
+
+  describe("command line", () => {
+    const dir = mkdtempSync(join(tmpdir(), "redact-"));
+    afterAll(() => {
+      rmSync(dir, { recursive: true, force: true });
+    });
+    const run = (...args: string[]): { code: number; out: string } => {
+      try {
+        const out = execFileSync("npx", ["tsx", "scripts/redact-sample.ts", ...args], {
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "pipe"],
+        });
+        return { code: 0, out };
+      } catch (e) {
+        const err = e as { status: number; stderr: string; stdout: string };
+        return { code: err.status, out: err.stderr + err.stdout };
+      }
+    };
+
+    it("checks against the reviewed template, and fails without one", () => {
+      for (const i of [1, 2, 3]) writeFileSync(join(dir, `s${String(i)}.eml`), sample());
+      const missing = run("--check", dir);
+      expect(missing.code).toBe(1);
+      expect(missing.out).toContain("--list-template");
+
+      expect(run("--list-template", "--samples", dir).code).toBe(0);
+      // The reviewer deletes the line that is not template text.
+      const ok = run("--check", dir);
+      expect(ok.code).toBe(0);
+      expect(ok.out).toContain("Checked 3 samples: 0 would leak");
+    }, 30_000);
+
+    it("refuses to write a fixture without a reviewed template", () => {
+      const empty = mkdtempSync(join(tmpdir(), "redact-empty-"));
+      writeFileSync(join(empty, "s1.eml"), sample());
+      const res = run("1", "should-not-exist", "--samples", empty);
+      rmSync(empty, { recursive: true, force: true });
+      expect(res.code).toBe(1);
+      expect(res.out).toContain("--list-template");
+    }, 30_000);
   });
 });
