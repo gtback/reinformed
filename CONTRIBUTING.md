@@ -72,11 +72,16 @@ Files that can't hold a comment (JSON, Markdown, fixtures, snapshots) are covere
 
 Real digests contain who writes to a household. They **never** get committed.
 
-1. Put real emails (`.eml` files or an mbox export) in `samples/`, which is gitignored.
+1. Put real emails (`.eml` files or an mbox export) in `samples/`, which is gitignored. A
+   Thunderbird export with ImportExportTools NG's "Messages (Attachments Embedded)" works.
 2. Scripts that read `samples/` print structure and counts only, never content.
+   `scripts/survey-samples.ts` groups samples by template variant; samples are named by
+   position (`n12`).
 3. `scripts/redact-sample.ts` turns a sample into a fixture in `test/fixtures/`, replacing
    names, addresses, tracking numbers, sender text, URLs, Message-IDs and scan images with
-   placeholders.
+   placeholders and dropping delivery headers such as DKIM (ADR 0010). Run it with
+   `--list-template` first, review `samples/template-text.txt` and delete any line that is
+   not template text, then `tsx scripts/redact-sample.ts n12 ordinary-day`.
 4. Review every fixture by hand before committing it, and say so in the PR.
 
 `scripts/check-sensitive.ts` runs on every commit and in CI. It flags email addresses outside
