@@ -1,0 +1,240 @@
+// SPDX-FileCopyrightText: 2026 Greg Back <git@gregback.net>
+// SPDX-License-Identifier: MIT
+
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { parseMessage, parseRaw, readMessage } from "../../src/parsers/registry.ts";
+import {
+  digestDate,
+  REQUIRED_ANCHORS,
+  SIGNATURE,
+  trackingUrl,
+  uspsInformedDelivery,
+} from "../../src/parsers/usps-informed-delivery.ts";
+import type {
+  Digest,
+  InlineImage,
+  MailPiece,
+  ParsedMessage,
+  ParseResult,
+} from "../../src/parsers/types.ts";
+
+const fixture = (name: string): Buffer => readFileSync(`test/fixtures/${name}.eml`);
+
+/** The redactor's 8x8 placeholder scan: every fixture image has these bytes. */
+const placeholder = (n: number): InlineImage => ({
+  contentId: `image-${String(n)}@example.com`,
+  mimeType: "image/jpeg",
+  filename: `file-${String(n)}.jpg`,
+  bytes: new Uint8Array(
+    Buffer.from(
+      fixture("ordinary-day")
+        .toString("latin1")
+        .match(/Content-ID: <image-1@example.com>[\s\S]*?\r\n\r\n([A-Za-z0-9+/=\r\n]+)/)?.[1]
+        ?.replace(/\s/g, "") ?? "",
+      "base64",
+    ),
+  ),
+});
+const piece = (n: number, senderText?: string): MailPiece =>
+  senderText === undefined ? { image: placeholder(n) } : { image: placeholder(n), senderText };
+
+async function parse(name: string): Promise<{ signature?: string; result: ParseResult }> {
+  return parseRaw(fixture(name));
+}
+
+async function digestOf(name: string): Promise<Digest> {
+  const { result } = await parse(name);
+  if (result.kind !== "digest") throw new Error(`${name}: ${result.reason}`);
+  return result.digest;
+}
+
+describe("usps-informed-delivery parser, one test per fixture", () => {
+  it("ordinary-day: three pieces in order, with their scans", async () => {
+    expect(await digestOf("ordinary-day")).toEqual({
+      date: "2026-06-06",
+      mailpieces: [piece(1), piece(2), piece(3)],
+      packages: [],
+    });
+  });
+
+  it("no-mail: an empty digest, not drift", async () => {
+    expect(await digestOf("no-mail")).toEqual({ date: "2026-05-27", mailpieces: [], packages: [] });
+  });
+
+  it("packages-only: one package with a direct USPS tracking link", async () => {
+    expect(await digestOf("packages-only")).toEqual({
+      date: "2026-05-19",
+      mailpieces: [],
+      packages: [
+        {
+          tracking: "9400000000000000000001",
+          status: "Awaiting delivery",
+          trackingUrl:
+            "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400000000000000000001",
+        },
+      ],
+    });
+  });
+
+  it("ride-along: scans shown in ride-along blocks are pieces, with the sender caption", async () => {
+    const digest = await digestOf("ride-along");
+    expect(digest.date).toBe("2026-11-13");
+    expect(digest.packages).toEqual([]);
+    expect(digest.mailpieces.map((m) => [m.image?.contentId, m.senderText])).toEqual([
+      ["image-1@example.com", "Text 9"],
+      ["image-3@example.com", "Text 14"],
+      ["image-5@example.com", "Text 19"],
+      ["image-7@example.com", "Text 20"],
+      ["image-9@example.com", undefined],
+      ["image-10@example.com", "Text 23"],
+    ]);
+    // The advertisement images (the even ids) are not pieces.
+    expect(digest.mailpieces.every((m) => m.image?.bytes.length === 141)).toBe(true);
+  });
+
+  it("ten-or-more-pieces: keeps all 12, in order", async () => {
+    const digest = await digestOf("ten-or-more-pieces");
+    expect(digest.mailpieces).toEqual(Array.from({ length: 12 }, (_, i) => piece(i + 1)));
+  });
+
+  it("no-image-piece: marks the piece, keeps the others", async () => {
+    expect(await digestOf("no-image-piece")).toEqual({
+      date: "2026-06-06",
+      mailpieces: [piece(1), { noImage: true }, piece(2)],
+      packages: [],
+    });
+  });
+
+  it("template-drift: unrecognized with the missing anchor, never an empty digest", async () => {
+    const { signature, result } = await parse("template-drift");
+    expect(signature).toBe(SIGNATURE);
+    expect(result).toEqual({ kind: "unrecognized", reason: "missing anchor: bg-total-mailpieces" });
+  });
+});
+
+describe("drop counts", () => {
+  it("records what was left out, by category, as counts only", async () => {
+    const { result } = await parse("ride-along");
+    if (result.kind !== "digest") throw new Error("expected a digest");
+    expect(result.drops).toEqual({
+      "ride-along": 5,
+      "social-links": 12,
+      "remote-images": 31,
+      "unused-inline-images": 5,
+      "legal-footer": 1,
+    });
+    expect(Object.values(result.drops).every((n) => Number.isInteger(n) && n > 0)).toBe(true);
+  });
+
+  it("omits categories with nothing dropped", async () => {
+    const { result } = await parse("no-mail");
+    if (result.kind !== "digest") throw new Error("expected a digest");
+    expect(result.drops).toEqual({ "remote-images": 8, "legal-footer": 1 });
+  });
+});
+
+describe("guards against drift and bad input", () => {
+  async function message(name: string, edit: (html: string) => string): Promise<ParsedMessage> {
+    const m = await readMessage(fixture(name));
+    return { ...m, html: edit(m.html ?? "") };
+  }
+
+  it("requires every anchor", async () => {
+    for (const anchor of REQUIRED_ANCHORS) {
+      const m = await message("ordinary-day", (h) => h.replaceAll(` id="${anchor}"`, ""));
+      expect(uspsInformedDelivery.parse(m)).toEqual({
+        kind: "unrecognized",
+        reason: `missing anchor: ${anchor}`,
+      });
+    }
+  });
+
+  it("refuses a digest whose piece count disagrees with the one USPS states", async () => {
+    const m = await message("ordinary-day", (h) =>
+      h.replace(/(id="bg-total-mailpieces"[^>]*>\s*)3/, "$14"),
+    );
+    expect(uspsInformedDelivery.parse(m)).toEqual({
+      kind: "unrecognized",
+      reason: "mail piece count mismatch: found 3, stated 4",
+    });
+  });
+
+  it("refuses a digest whose package count disagrees", async () => {
+    const m = await message("packages-only", (h) =>
+      h.replace(/(id="bg-total-packages"[^>]*>\s*)1/, "$12"),
+    );
+    expect(uspsInformedDelivery.parse(m)).toEqual({
+      kind: "unrecognized",
+      reason: "package count mismatch: found 1, stated 2",
+    });
+  });
+
+  it("marks a piece whose scan is not attached as having no image", async () => {
+    const m = await readMessage(fixture("ordinary-day"));
+    const result = uspsInformedDelivery.parse({ ...m, attachments: m.attachments.slice(0, 2) });
+    expect(result.kind === "digest" && result.digest.mailpieces.map((p) => p.noImage)).toEqual([
+      undefined,
+      undefined,
+      true,
+    ]);
+  });
+
+  it("reads an expected date and a section's status for a package", async () => {
+    const m = await message("packages-only", (h) =>
+      h
+        .replace('id="awaiting-sender-package-div"', 'id="soon-package-div"')
+        .replace(
+          /(id="pra-tracking-number-id"[\s\S]*?<\/p>)/,
+          '$1<p id="pra-expected-delivery-date">Monday, May 25</p>',
+        ),
+    );
+    const result = uspsInformedDelivery.parse(m);
+    expect(result.kind === "digest" && result.digest.packages).toEqual([
+      {
+        tracking: "9400000000000000000001",
+        status: "Expected in 1-2 days",
+        expected: "Monday, May 25",
+        trackingUrl: trackingUrl("9400000000000000000001"),
+      },
+    ]);
+  });
+
+  it("is not fooled by a template other than the one it knows", () => {
+    const other: ParsedMessage = {
+      html: "<html><body><p>Hello</p></body></html>",
+      attachments: [],
+    };
+    expect(parseMessage(other)).toEqual({
+      result: { kind: "unrecognized", reason: "no parser matched" },
+    });
+    expect(parseMessage({ attachments: [] }).result.kind).toBe("unrecognized");
+  });
+
+  it("returns unrecognized, not an exception, for input that is not a message", async () => {
+    for (const raw of ["", "not a message at all", new Uint8Array([0, 1, 2, 255])]) {
+      const { result } = await parseRaw(raw);
+      expect(result.kind).toBe("unrecognized");
+    }
+  });
+});
+
+describe("digestDate", () => {
+  it("takes day and month from the subject and the year from the header", () => {
+    expect(digestDate("Daily Digest for Wed, 5/27", "2026-05-27T11:00:00.000Z")).toBe("2026-05-27");
+    expect(digestDate("Daily Digest for Wed, 5/27", "2026-05-28T02:00:00.000Z")).toBe("2026-05-27");
+  });
+
+  it("puts a December digest that arrives in January in the year before", () => {
+    expect(digestDate("Daily Digest for Thu, 12/31", "2027-01-01T03:00:00.000Z")).toBe(
+      "2026-12-31",
+    );
+  });
+
+  it("falls back to the header date, and to nothing without a usable one", () => {
+    expect(digestDate("Hello", "2026-05-27T11:00:00.000Z")).toBe("2026-05-27");
+    expect(digestDate("Daily Digest for Wed, 2/31", "2026-05-27T11:00:00.000Z")).toBe("2026-05-27");
+    expect(digestDate("Daily Digest for Wed, 5/27", undefined)).toBeUndefined();
+    expect(digestDate("Daily Digest for Wed, 5/27", "garbage")).toBeUndefined();
+  });
+});

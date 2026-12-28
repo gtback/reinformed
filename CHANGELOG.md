@@ -6,6 +6,9 @@ All notable changes to Reinformed. The format follows
 
 ## [Unreleased]
 
+- Parse the Informed Delivery digest into its mail pieces, packages and date, and recognise
+  when the template has changed (nothing is wired into the Worker yet).
+
 ## [0.1.0] - 2026-12-11
 
 ### Added
