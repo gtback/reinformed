@@ -10,8 +10,8 @@
  * - Headers: only From, To, Subject, Date, Message-ID and the MIME headers survive, all rewritten
  *   to fake values. DKIM, ARC, Received, Authentication-Results and the rest are dropped.
  * - Text: kept only when it is template text or is a count or a date. Template text is the
- *   text that appears in at least half of the samples, which you review by hand in
- *   samples/template-text.txt: text every digest repeats (a greeting with your name, say) is
+ *   text (including alt and title labels) that appears in at least half of the samples, which
+ *   you review by hand in samples/template-text.txt: text every digest repeats (a greeting with your name, say) is
  *   not template text, and you delete such lines. Everything else becomes "Text N". Emails become person-N@example.com
  *   and tracking numbers become fake ones that can't be real.
  * - URLs: every link and image source becomes an example.com URL; cid: references are renamed.
@@ -201,10 +201,21 @@ function textBodies(node: MimeNode): { html: string[]; plain: string[] } {
   return found;
 }
 
+/** Normalized `alt` and `title` values: labels like "Mailpiece Image" are template text too. */
+export function htmlLabels(html: string): string[] {
+  return [...html.matchAll(/\s(?:alt|title)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)]
+    .map((m) => norm(decodeEntities(m[1] ?? m[2] ?? "")))
+    .filter((t) => t !== "");
+}
+
 /** Normalized text in one message, for counting which text is template text. */
 export function textKeys(raw: string): Set<string> {
   const { html, plain } = textBodies(parseTree(raw));
-  return new Set([...html.flatMap(htmlTextNodes), ...plain.flatMap(plainLines)]);
+  return new Set([
+    ...html.flatMap(htmlTextNodes),
+    ...html.flatMap(htmlLabels),
+    ...plain.flatMap(plainLines),
+  ]);
 }
 
 const WORD = /[\p{L}\p{N}]{5,}/gu;
@@ -703,10 +714,22 @@ function main(argv: string[]): number {
   const dir = dirIndex >= 0 ? (argv[dirIndex + 1] ?? "samples") : "samples";
 
   if (flag("--list-template")) {
-    const template = templateTextFrom(loadMessages(dir));
-    writeFileSync(join(dir, "template-text.txt"), `${[...template].sort().join("\n")}\n`);
+    const candidates = [...templateTextFrom(loadMessages(dir))].sort();
+    const path = join(dir, "template-text.txt");
+    if (!existsSync(path)) {
+      writeFileSync(path, `${candidates.join("\n")}\n`);
+      console.log(
+        `Wrote ${String(candidates.length)} lines to ${path}. Review it: delete any line that is not template text.`,
+      );
+      return 0;
+    }
+    // The reviewed file is never overwritten: lines it doesn't have yet go in a separate file.
+    const reviewed = new Set(readFileSync(path, "utf8").split("\n"));
+    const fresh = candidates.filter((c) => !reviewed.has(c));
+    const freshPath = join(dir, "template-text.new.txt");
+    writeFileSync(freshPath, fresh.length === 0 ? "" : `${fresh.join("\n")}\n`);
     console.log(
-      `Wrote ${String(template.size)} lines to ${join(dir, "template-text.txt")}. Review it: delete any line that is not template text.`,
+      `${path} exists and was left alone. ${String(fresh.length)} candidate lines it doesn't have are in ${freshPath}: review them, and add the ones that are template text to ${path}.`,
     );
     return 0;
   }

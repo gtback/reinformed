@@ -2,12 +2,13 @@
 // SPDX-License-Identifier: MIT
 
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import {
   decodeEntities,
+  htmlLabels,
   redactMessage,
   structureWordsFrom,
   templateTextFrom,
@@ -306,6 +307,20 @@ describe("redact-sample", () => {
     expect(res.stats.commentsAndScripts).toBe(3);
   });
 
+  it("treats alt and title labels shared by most samples as template text", () => {
+    const messages = [1, 2, 3, 4].map(() =>
+      sample('<img alt="Piece Label" title="Zelda Zebra" src="cid:orig-image-1@zebra-corp.test">'),
+    );
+    expect(htmlLabels('<img alt="A &amp; B" title="" src="x">')).toEqual(["A & B"]);
+    const template = templateTextFrom(messages);
+    expect(template.has("Piece Label")).toBe(true);
+    const extra =
+      '<img alt="Piece Label" title="Other Words" src="cid:orig-image-1@zebra-corp.test">';
+    const seen = visible(redactMessage(sample(extra), { template, name: "x" }).eml);
+    expect(seen).toContain('alt="piece label"');
+    expect(seen).not.toContain("other words");
+  });
+
   it("falls back to a generic subject and date", () => {
     const { eml } = redact(
       sample().replace("Date: Mon, 11 May 2026 07:00:00 +0000", "Date: nonsense"),
@@ -344,6 +359,23 @@ describe("redact-sample", () => {
       const ok = run("--check", dir);
       expect(ok.code).toBe(0);
       expect(ok.out).toContain("Checked 3 samples: 0 would leak");
+    }, 30_000);
+
+    it("never overwrites the reviewed template, and lists only new candidates", () => {
+      const d = mkdtempSync(join(tmpdir(), "redact-keep-"));
+      for (const i of [1, 2, 3]) writeFileSync(join(d, `s${String(i)}.eml`), sample());
+      expect(run("--list-template", "--samples", d).code).toBe(0);
+      const path = join(d, "template-text.txt");
+      // The reviewer removes a line.
+      const reviewed = readFileSync(path, "utf8")
+        .split("\n")
+        .filter((l) => l !== "Track");
+      writeFileSync(path, `${reviewed.join("\n")}\n`);
+      const res = run("--list-template", "--samples", d);
+      expect(res.out).toContain("left alone");
+      expect(readFileSync(path, "utf8")).toBe(`${reviewed.join("\n")}\n`);
+      expect(readFileSync(join(d, "template-text.new.txt"), "utf8")).toBe("Track\n");
+      rmSync(d, { recursive: true, force: true });
     }, 30_000);
 
     it("refuses to write a fixture without a reviewed template", () => {

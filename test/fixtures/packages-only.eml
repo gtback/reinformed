@@ -519,7 +519,7 @@ pacing=3D"0" border=3D"0">
          <tr style=3D"width: 100%; text-align: center; margin-top: 40px">
           <td style=3D"padding-left: 20px; padding-top: 40px; width: 100%" =
 class=3D"responsive-header-logo"><img src=3D"https://example.com/link/4" al=
-t=3D"Text 3" width=3D"64" height=3D"36"></td>
+t=3D"USPS Logo" width=3D"64" height=3D"36"></td>
          </tr>
          <tr style=3D"
                     width: 100%;
@@ -563,7 +563,7 @@ adding=3D"0" cellspacing=3D"0" border=3D"0">
 order=3D"0">
            <h2 id=3D"userDeskGreet" style=3D"font-size: 22px; color: #fffff=
 e">Hi<span id=3D"userNameDesk" style=3D"font-size: 22px; color: #fffffe">Te=
-xt 4</span>!</h2>
+xt 3</span>!</h2>
            <p style=3D"
                         color: #fffffe;
                         font-size: 16px;
@@ -572,7 +572,7 @@ xt 4</span>!</h2>
                       ">You have <span id=3D"total-mailpieces">0</span> mai=
 lpiece(s) and <span id=3D"total-packages">1</span> inbound package(s) arriv=
 ing soon.</p>
-           <h2 style=3D"font-size: 24px; padding: 0" id=3D"date-day">Text 5=
+           <h2 style=3D"font-size: 24px; padding: 0" id=3D"date-day">Text 4=
 </h2>
            <table align=3D"left" style=3D"
                         border-collapse: separate !important;
@@ -610,7 +610,7 @@ le=3D"presentation">
                                 font-weight: bold;
                                 text-align: left !important;
                                 padding-bottom: 3px;
-                              " id=3D"month">Text 6</div>
+                              " id=3D"month">Text 5</div>
                <div style=3D"
                                 color: #fffffe;
                                 font-size: 14px;
@@ -696,7 +696,7 @@ le=3D"presentation">
                           font-size: clamp(1.125rem, 2.2vw + 0.5rem, 1.6rem=
 );
                           color: #fffffe;
-                        ">Text 4</span>!</h2>
+                        ">Text 3</span>!</h2>
            <p style=3D"
                         color: #fffffe;
                         font-size: clamp(1rem, 2vw + 0.5rem, 1.5rem);
@@ -734,7 +734,7 @@ pse: separate !important">
                                 font-size: 27px;
                                 padding-top: 8px;
                                 text-transform: uppercase;
-                              " id=3D"date-month-secondary">Text 6</h1>
+                              " id=3D"date-month-secondary">Text 5</h1>
                <h1 class=3D"header-font-colors" style=3D"
                                 mso-line-height-rule: exactly;
                                 mso-hide: all;
@@ -818,8 +818,8 @@ ackground-color" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=
 rtant;
                             width: 50px !important;
                             min-width: 50px;
-                          " src=3D"https://example.com/link/5" alt=3D"Text =
-7" width=3D"50" height=3D"34"> </a></td>
+                          " src=3D"https://example.com/link/5" alt=3D"Icon =
+Envelope" width=3D"50" height=3D"34"> </a></td>
            <td class=3D"primary-background-color" style=3D"
                         background-color: #333366;
                         vertical-align: middle;
@@ -914,7 +914,7 @@ t: fixed">
                             font-size: 16px;
                             line-height: 24px;
                             height: 100px;
-                          "><strong>Text 8</strong></td>
+                          "><strong>Text 6</strong></td>
             </tr>
            </tbody>
           </table>
@@ -976,8 +976,8 @@ ackground-color" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=
 rtant;
                             width: 46px !important;
                             max-width: 46px;
-                          " alt=3D"Text 9" width=3D"46" height=3D"36"> </a>=
-</td>
+                          " alt=3D"Package Icon" width=3D"46" height=3D"36"=
+> </a></td>
            <td class=3D"primary-background-color" style=3D"
                         background-color: #333366;
                         vertical-align: middle;
@@ -1146,7 +1146,7 @@ bgcolor=3D""></td>
                           font-size: 22px;
                           vertical-align: middle;
                           display: inline;
-                        ">Text 10</h2>
+                        ">Text 7</h2>
            </td>
            <td align=3D"right" class=3D"secondary-background-color" style=
 =3D"
@@ -1256,7 +1256,7 @@ rong></td>
                             font-size: 22px;
                             vertical-align: middle;
                             display: inline;
-                          ">Text 11</h2>
+                          ">Text 8</h2>
             </td>
             <td align=3D"right" class=3D"secondary-background-color" style=
 =3D"
@@ -1361,7 +1361,7 @@ style=3D"
                           font-family: Arial, Helvetica, sans-serif;
                           color: #333366;
                         ">FROM: <b><span id=3D"pra-shipper-name-id" class=
-=3D"primary-font-color" style=3D"color: #333366">Text 12</span></b></p>
+=3D"primary-font-color" style=3D"color: #333366">Text 9</span></b></p>
                       </td>
                       <td style=3D"
                         padding: 20px 10px 20px 10px;
@@ -1449,7 +1449,7 @@ e=3D"
                           font-size: 22px;
                           vertical-align: middle;
                           display: inline;
-                        ">Text 13</h2>
+                        ">Text 10</h2>
            </td>
            <td align=3D"right" class=3D"secondary-background-color" style=
 =3D"
@@ -1557,7 +1557,7 @@ bgcolor=3D""></td>
           <tr>
            <td align=3D"center" style=3D"margin: 0 auto"><img id=3D"footer-=
 banner-img-id" style=3D"width: 100%" src=3D"https://example.com/link/11" al=
-t=3D"Text 14"></td>
+t=3D"footer banner"></td>
           </tr>
           <tr>
            <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content" =
@@ -1683,13 +1683,13 @@ chored-text" id=3D"mailbox-url-link-2" style=3D"
                               font-weight: bold;
                             " href=3D"https://example.com/link/14">go to yo=
 ur Dashboard</a></strong>.</p>
-            <p class=3D"secondary-font-color">Text 15 <strong> <a class=3D"=
+            <p class=3D"secondary-font-color">Text 11 <strong> <a class=3D"=
 anchored-text" id=3D"missing-mailpiece-href-id" href=3D"https://example.com=
 /link/15" style=3D"
                               text-decoration: underline !important;
                               color: #3573b1;
                               font-weight: bold;
-                            ">Text 16</a></strong>.</p></td>
+                            ">Text 12</a></strong>.</p></td>
           </tr>
          </tbody>
         </table>
