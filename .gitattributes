@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Greg Back <git@gregback.net>
+# SPDX-License-Identifier: MIT
+
+# Fixtures are emails: their CRLF line endings are part of the data. Never convert them.
+test/fixtures/*.eml -text

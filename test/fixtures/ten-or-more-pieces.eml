@@ -1,0 +1,2272 @@
+From: Daily Digest <digest@example.com>
+To: recipient@example.com
+Subject: Daily Digest for Sat, 6/6
+Date: Sat, 06 Jun 2026 11:43:16 +0000
+Message-ID: <ordinary-day@example.com>
+X-Reinformed-Fixture: synthetic; 12 mail pieces, made by repeating the ordinary day's piece
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="=_fixture_1"
+
+--=_fixture_1
+Content-Type: multipart/alternative; boundary="=_fixture_2"
+
+--=_fixture_2
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Content-Type: text/plain; charset=3DUTF-8
+Content-Transfer-Encoding: 7bit
+
+Informed Delivery(TM)
+
+Text 1
+
+You can view your mailpieces online at the following URL:
+https://informeddelivery.usps.com/box/pages/secure/DashboardAction_input?ke=
+yword=3Dmail
+
+You subscribed to this service with USPS(R) New Products & Innovation, PO B=
+ox 23972, Washington DC 200263972.
+
+You can unsubscribe at the following URL:
+Text 2
+
+Copyright(C) 2024 United States Postal Service(R). All Rights Reserved. Inf=
+ormed Delivery(TM) and the trade dress of USPS(R) Packaging are among the m=
+any trademarks of the U.S. Postal Service(R).
+
+This is an automated message. Please do not reply.
+--=_fixture_2
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns=3D"x" lang=3D"en">
+ <head>
+  <meta content=3D"IE=3D11.0000" http-equiv=3D"X-UA-Compatible">
+  <meta http-equiv=3D"content-t pe" content=3D"x">
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1.0">
+  <title>Informed Delivery</title>
+  <meta name=3D"color-scheme" content=3D"light dark">
+  <meta name=3D"supported-color-schemes" content=3D"light dark">
+  <style type=3D"text/css">
+     =20
+      @media (prefers-color-scheme: dark) {
+        .img-dark-mode,
+        .multi-envelope-icon-dark-mode,
+        .x_img-dark-mode,
+        .x_multi-envelope-icon-dark-mode {
+          filter: invert(100%) sepia(100%) saturate(0) hue-rotate(204deg)
+            brightness(103%) contrast(104%);
+        }
+        .primary-background-color {
+          background: linear-gradient(#3573b1, #3573b1);
+        }
+        .secondary-background-color {
+          background: linear-gradient(#336, #336);
+        }
+        .header-font-colors {
+          color: #fffffe !important;
+        }
+        .dark-mode-section {
+          background: linear-gradient(#2a2a32, #2a2a32);
+          background-color: #2a2a32;
+          color: #fffffe !important;
+        }
+        .primary-font-color,
+        .responsive-header {
+          color: #fffffe !important;
+        }
+        .secondary-font-color {
+          color: #fffffe !important;
+        }
+        .tracking-number a {
+          color: #fffffe !important;
+        }
+        .estimated-delivery {
+          color: #fffffe !important;
+        }
+        .warning-message {
+          color: #fffffe !important;
+        }
+        .linkable-text {
+          color: #fffffe !important;
+          -webkit-text-fill-color: #fffffe !important;
+          text-decoration: none !important;
+        }
+      }
+     =20
+
+      .primary-background-color {
+        background-color: #336;
+      }
+      .secondary-background-color {
+        background-color: #3573b1;
+      }
+      .header-font-colors {
+        color: #336;
+      }
+      .dark-mode-section {
+        background-color: #f7f7f7;
+        color: #000001;
+      }
+      .from-section-desktop {
+        border-bottom: 2px solid #b8b8b8;
+      }
+      .from-section-mobile {
+        background-color: #f7f7f7;
+        border-bottom: none;
+      }
+      .primary-font-color,
+      .responsive-header {
+        color: #336;
+      }
+      .secondary-font-color {
+        color: #000001;
+      }
+      .email-box-shadow {
+        box-shadow: 0 8px 4px -4px#dee2e6 !important;
+      }
+      .mobile {
+        display: none;
+      }
+      .expected-items-total {
+        background-color: #336 !important;
+        min-width: 80px;
+        padding: 10px 8px 8px 8px;
+        margin: 0;
+        font-size: 15px;
+        text-align: center;
+        color: #fffffe !important;
+        border-radius: 12px;
+        font-weight: 400 !important;
+      }
+      .linkable-text {
+        color: #000001;
+        text-decoration: none !important;
+      }
+      .linkable-text:focus {
+        outline: 3px solid #52addb !important;
+      }
+      .primary-button {
+        background-color: #333367 !important;
+        border: none !important;
+        border-radius: 3px;
+        color: #fffffe !important;
+        display: inline-block;
+        font-size: 16px;
+        line-height: 44px;
+        text-align: center;
+        text-decoration: none;
+        width: 225px;
+        -webkit-text-size-adjust: none;
+        white-space: nowrap;
+        -webkit-text-size-adjust: none;
+        height: 42px;
+        font-weight: 700;
+        font-family: Arial, Helvetica, sans-serif;
+        vertical-align: middle !important;
+        margin-right: 20px;
+      }
+      .view-dashboard-a,
+      .x_view-dashboard-a {
+        text-decoration: none !important;
+      }
+      a[class~=3D"view-dashboard-a"] {
+        text-decoration: none !important;
+      }
+      .view-dashboard-button {
+        border-radius: 3px;
+        padding: 9px 10px;
+        border: 1px solid #fffffe !important;
+        text-decoration: none !important;
+        cursor: pointer;
+        text-align: center;
+        font-weight: 700;
+        font-size: 16px;
+        height: 44px;
+        color: #fffffe !important;
+        width: 200px;
+        white-space: nowrap;
+      }
+      .view-dashboard-button:focus {
+        outline: 4px solid #52addb;
+      }
+      .secondary-button {
+        border: 1px solid #336;
+        background-color: #fffffe !important;
+        border-radius: 3px;
+        color: #336 !important;
+        display: inline-block;
+        font-size: 16px;
+        line-height: 44px;
+        text-align: center;
+        text-decoration: none;
+        width: 225px;
+        -webkit-text-size-adjust: none;
+        white-space: nowrap;
+        -webkit-text-size-adjust: none;
+        height: 42px;
+        font-weight: 700;
+        font-family: Arial, Helvetica, sans-serif;
+        vertical-align: middle !important;
+        margin-right: 20px;
+      }
+      .expected-items-total {
+        background-color: #336 !important;
+        min-width: 80px;
+        padding: 10px 8px 8px 8px;
+        margin: 0;
+        font-size: 15px;
+        text-align: center;
+        color: #fffffe !important;
+        border-radius: 12px;
+        font-weight: 400 !important;
+      }
+      .more-mail {
+        border-bottom: 2px solid #999;
+        padding-bottom: 5px;
+      }
+      .more-mail p {
+        font-size: 12px;
+      }
+      .legal p {
+        font-size: 11px;
+      }
+      .legal td {
+        color: #000001 !important;
+      }
+      .legal td a {
+        color: #3573b1 !important;
+      }
+      .tracking-number {
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .estimated-delivery {
+        font-size: 16px;
+      }
+      .warning-message {
+        border-left: 10px solid #d4352d !important;
+        padding-left: 15px;
+        margin-right: 25px;
+        line-height: 22px;
+        margin-top: 0;
+      }
+      body,
+      html {
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-text-size-adjust: none;
+      }
+      .custom-email-doc {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 15px;
+        font-weight: 400;
+        display: block;
+        margin: 0 auto;
+        max-width: 800px;
+      }
+      hr {
+        clear: both;
+        display: block;
+        height: 2px;
+        background-color: #b8b8b8 !important;
+        border-top-width: 0;
+        border-right-width: 0;
+        border-bottom-width: 0;
+        border-left-width: 0;
+        border-top-style: none;
+        border-right-style: none;
+        border-bottom-style: none;
+        border-left-style: none;
+        margin-top: 0;
+        margin-right: 0;
+        margin-bottom: 0;
+        margin-left: 0;
+      }
+      h2 {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 21px;
+        font-weight: 700;
+        margin: 0;
+        padding: 5px 0;
+      }
+      .header h1 {
+        font-size: 33px;
+        font-weight: 700;
+      }
+      .header tbody tr td a img {
+        padding-left: 30px;
+      }
+      .refer {
+        border-top: 2px solid #999 !important;
+      }
+      .refer button {
+        margin-right: 20px;
+        margin-bottom: 20px;
+      }
+
+      @media screen and (max-width: 768px) {
+        h2.section-heading {
+          font-size: 17px !important;
+        }
+        .desktop {
+          mso-hide: all !important;
+          display: none !important;
+        }
+        .mobile {
+          display: block !important;
+        }
+        .mobile-button {
+          border: none !important;
+          text-decoration: underline !important;
+          font-weight: 400 !important;
+        }
+        .responsive-header {
+          font-size: 18px !important;
+          margin-right: auto !important;
+        }
+        .responsive-header-logo {
+          margin-left: auto !important;
+        }
+        .from-section-desktop {
+          border-bottom: none !important;
+          border-top-right-radius: 18px;
+        }
+        .from-section-mobile {
+          border-bottom: 2px solid #b8b8b8 !important;
+        }
+        .img-container img {
+          width: 100%;
+        }
+        .primary-button {
+          width: 100% !important;
+          margin-bottom: 20px;
+          margin-right: 0 !important;
+        }
+        .secondary-button {
+          width: 100% !important;
+          margin-top: 0 !important;
+          margin-right: 0 !important;
+        }
+        .refer button {
+          margin-right: 0 !important;
+        }
+        .referButtons {
+          text-align: center !important;
+          margin-left: 0 !important;
+        }
+        #refer-email-link,
+        #refer-text-link,
+        .refer-email-button,
+        .refer-text-button {
+          text-align: center !important;
+          margin-left: 0 !important;
+          display: block !important;
+          width: 100% !important;
+        }
+        .img-container img {
+          width: 100%;
+        }
+        .view-dashboard-button,
+        a.view-dashboard-button {
+          border: none !important;
+          text-decoration: underline !important;
+          font-weight: 400 !important;
+        }
+        .section-header-title,
+        .x_section-header-title {
+          font-size: 23px !important ;
+        }
+        h1[class~=3D"section-header-title"] {
+          font-size: 23px !important;
+        }
+        td[class~=3D"td-view-dash"] {
+          padding-right: 8px !important;
+        }
+        .td-view-dash,
+        .x_td-view-dash {
+          padding-right: 8px !important;
+        }
+      }
+
+     =20
+      @media screen and (max-width: 430px) {
+        h2.section-heading {
+          font-size: 15px !important;
+        }
+      }
+    </style>
+ </head>
+ <body leftmargin=3D"0" marginwidth=3D"0" topmargin=3D"0" marginheight=3D"0=
+" offset=3D"0" style=3D"
+      margin: 0 auto !important;
+      padding: 0 !important;
+      mso-line-height-rule: exactly;
+      max-width: 820px !important;
+      -webkit-text-size-adjust: none;
+      font-family: Arial, Helvetica, sans-serif;
+    " class=3D"email-background">
+  <p style=3D"display: none; visibility: hidden">
+   <br>
+   <img height=3D"0" width=3D"0" alt=3D"" src=3D"https://example.com/link/1=
+" style=3D"display: none; visibility: hidden"> <img id=3D"email-tracking-hr=
+ef-id" height=3D"0" width=3D"0" alt=3D"" style=3D"display: none; visibility=
+: hidden" src=3D"https://example.com/link/2"> <img id=3D"cloud-email-read-h=
+ref-id" height=3D"0" width=3D"0" alt=3D"" style=3D"display: none; visibilit=
+y: hidden" src=3D"https://example.com/link/3">
+  </p>
+ =20
+  <style>
+      @media screen and (max-width: 768px) {
+        h2.section-heading {
+          font-size: 17px !important;
+        }
+        .desktop {
+          mso-hide: all !important;
+          display: none !important;
+        }
+        .mobile {
+          display: block !important;
+        }
+        .mobile-button {
+          border: none !important;
+          text-decoration: underline !important;
+          font-weight: 400 !important;
+        }
+        .responsive-header {
+          font-size: 18px !important;
+          margin-right: auto !important;
+        }
+        .responsive-header-logo {
+          margin-left: auto !important;
+        }
+        .from-section-desktop {
+          border-bottom: none !important;
+          border-top-right-radius: 18px;
+        }
+        .from-section-mobile {
+          border-bottom: 2px solid #b8b8b8 !important;
+        }
+        .img-container img {
+          width: 100%;
+        }
+        .primary-button {
+          width: 100% !important;
+          margin-bottom: 20px;
+          margin-right: 0 !important;
+        }
+        .secondary-button {
+          width: 100% !important;
+          margin-top: 0 !important;
+          margin-right: 0 !important;
+        }
+        .refer button {
+          margin-right: 0 !important;
+        }
+        .referButtons {
+          text-align: center !important;
+          margin-left: 0 !important;
+        }
+        #refer-email-link,
+        #refer-text-link,
+        .refer-email-button,
+        .refer-text-button {
+          text-align: center !important;
+          margin-left: 0 !important;
+          display: block !important;
+          width: 100% !important;
+        }
+        .img-container img {
+          width: 100%;
+        }
+        .view-dashboard-button,
+        a.view-dashboard-button {
+          border: none !important;
+          text-decoration: underline !important;
+          font-weight: 400 !important;
+        }
+        .section-header-title,
+        .x_section-header-title {
+          font-size: 23px !important ;
+        }
+        h1[class~=3D"section-header-title"] {
+          font-size: 23px !important;
+        }
+        td[class~=3D"td-view-dash"] {
+          padding-right: 8px !important;
+        }
+        .td-view-dash,
+        .x_td-view-dash {
+          padding-right: 8px !important;
+        }
+      }
+
+     =20
+      @media screen and (max-width: 430px) {
+        h2.section-heading {
+          font-size: 15px !important;
+        }
+      }
+    </style>
+ =20
+  <div class=3D"custom-email-doc">
+   <table role=3D"presentation" align=3D"center" width=3D"100%" cellpadding=
+=3D"0" cellspacing=3D"0" border=3D"0" style=3D"table-layout: fixed; display=
+: block">
+    <tbody>
+     <tr>
+      <td width=3D"*">
+       <table role=3D"presentation" class=3D"header" align=3D"center" style=
+=3D"text-align: center; width: 100%" width=3D"100%" cellpadding=3D"0" cells=
+pacing=3D"0" border=3D"0">
+        <tbody align=3D"center">
+         <tr style=3D"width: 100%; text-align: center; margin-top: 40px">
+          <td style=3D"padding-left: 20px; padding-top: 40px; width: 100%" =
+class=3D"responsive-header-logo"><img src=3D"https://example.com/link/4" al=
+t=3D"Text 3" width=3D"64" height=3D"36"></td>
+         </tr>
+         <tr style=3D"
+                    width: 100%;
+                    text-align: center;
+                    vertical-align: middle;
+                  " align=3D"center">
+         =20
+          <td style=3D"
+                      vertical-align: middle;
+                      width: 100%;
+                      text-align: center;
+                    " align=3D"center">=20
+           <h1 class=3D"responsive-header primary-font-color" style=3D"
+                        width: 100%;
+                        text-align: center;
+                        mso-line-height-rule: exactly;
+                        line-height: 40px;
+                        color: #333366;
+                      ">COMING TO YOU SOON</h1></td>
+         </tr>
+        </tbody>
+       </table>
+      =20
+       <table role=3D"presentation" class=3D"header desktop" style=3D"borde=
+r-collapse: separate !important" width=3D"100%" cellpadding=3D"0" cellspaci=
+ng=3D"0" align=3D"center" border=3D"0">
+        <tbody style=3D"border-collapse: separate !important" cellpadding=
+=3D"0" cellspacing=3D"0">
+         <tr class=3D"email-box-shadow" style=3D"border-radius: 20px" cellp=
+adding=3D"0" cellspacing=3D"0" border=3D"0">
+          <td class=3D"primary-background-color" align=3D"left" style=3D"
+                      background-color: #333366;
+                      color: #fffffe;
+                      width: 50%;
+                      padding: 20px 20px 10px 20px;
+                      border: 1px solid #707070;
+                      border-right: none;
+                      border-radius: 20px 0px 0px 20px;
+                      border-collapse: separate !important;
+                    " height=3D"100%" cellpadding=3D"0" cellspacing=3D"0" b=
+order=3D"0">
+           <h2 id=3D"userDeskGreet" style=3D"font-size: 22px; color: #fffff=
+e">Hi<span id=3D"userNameDesk" style=3D"font-size: 22px; color: #fffffe">Te=
+xt 4</span>!</h2>
+           <p style=3D"
+                        color: #fffffe;
+                        font-size: 16px;
+                        font-weight: 100;
+                        line-height: 28px;
+                      ">You have <span id=3D"total-mailpieces">12</span> ma=
+ilpiece(s) and <span id=3D"total-packages">0</span> inbound package(s) arri=
+ving soon.</p>
+           <h2 style=3D"font-size: 24px; padding: 0" id=3D"date-day">Text 5=
+</h2>
+           <table align=3D"left" style=3D"
+                        border-collapse: separate !important;
+                        text-align: left !important;
+                        display: block;
+                      " cellpadding=3D"0" cellspacing=3D"0" border=3D"0" ro=
+le=3D"presentation">
+            <tbody align=3D"left" style=3D"
+                          text-align: left !important;
+                          border-collapse: separate !important;
+                        " cellpadding=3D"0" cellspacing=3D"0" border=3D"0">
+             <tr align=3D"left" style=3D"
+                            text-align: left !important;
+                            border-collapse: separate !important;
+                          ">
+              <td align=3D"left" style=3D"
+                              text-align: left !important;
+                              display: inline-block;
+                            "><span style=3D"
+                                font-size: 60px;
+                                font-weight: normal;
+                                color: #fffffe;
+                                padding: 0;
+                                text-align: left !important;
+                              " id=3D"date-number">6</span></td>
+              <td align=3D"left" style=3D"
+                              text-align: left !important;
+                              padding-left: 8px;
+                              padding-top: 10px;
+                              display: inline-block;
+                            ">
+               <div style=3D"
+                                color: #fffffe;
+                                font-size: 14px;
+                                font-weight: bold;
+                                text-align: left !important;
+                                padding-bottom: 3px;
+                              " id=3D"month">Text 6</div>
+               <div style=3D"
+                                color: #fffffe;
+                                font-size: 14px;
+                                font-weight: bold;
+                                text-align: left !important;
+                                padding-bottom: 0px;
+                              " id=3D"year">2026</div>
+              </td>
+             </tr>
+             <tr style=3D"
+                            border-collapse: separate !important;
+                            font-size: 1px !important;
+                            line-height: 1px !important;
+                          " cellpadding=3D"0" cellspacing=3D"0">
+              <td colspan=3D"2" style=3D"
+                              font-size: 1px !important;
+                              line-height: 1px !important;
+                            ">=C2=A0</td>
+             </tr>
+            </tbody>
+           </table>
+          </td>
+          <td class=3D"dark-mode-section" style=3D"
+                      border-collapse: separate !important;
+                      border: 1px solid #707070;
+                      border-left: none;
+                      border-radius: 0px 20px 20px 0px;
+                      padding: 20px 55px;
+                    " height=3D"100%" cellpadding=3D"0" cellspacing=3D"0" b=
+order=3D"0">
+           <table align=3D"center" style=3D"
+                        text-align: center;
+                        border-collapse: separate !important;
+                      " cellpadding=3D"0" cellspacing=3D"0" border=3D"0" ro=
+le=3D"presentation">
+            <tbody>
+             <tr cellpadding=3D"0" cellspacing=3D"0" border=3D"0">
+              <td style=3D"text-align: center; vertical-align: middle">
+               <h1 class=3D"primary-font-color" style=3D"
+                                font-size: 56px;
+                                margin-bottom: 5px;
+                                margin-top: 0;
+                              " id=3D"bg-total-mailpieces">12</h1>
+               <p class=3D"numbers"><strong>Mailpiece(s)</strong></p>
+              </td>
+              <td width=3D"40px" style=3D"padding: 30px">=C2=A0</td>
+              <td style=3D"text-align: center; vertical-align: middle">
+               <h1 class=3D"primary-font-color" style=3D"
+                                font-size: 56px;
+                                margin-bottom: 5px;
+                                margin-top: 0;
+                              " id=3D"bg-total-packages">0</h1>
+               <p class=3D"numbers"><strong>Package(s)</strong></p>
+              </td>
+             </tr>
+            </tbody>
+           </table>
+          </td>
+         </tr>
+        </tbody>
+       </table>
+      =20
+       <table role=3D"presentation" class=3D"header mobile" style=3D"
+                mso-hide: all;
+                display: none;
+                border-collapse: separate !important;
+              " width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" align=3D=
+"center" border=3D"0">
+        <tbody>
+         <tr class=3D"email-box-shadow" style=3D"border-radius: 20px">
+          <td class=3D"primary-background-color" style=3D"
+                      background-color: #333366;
+                      mso-hide: all;
+                      color: #fffffe;
+                      width: 50%;
+                      padding: 20px;
+                      border-radius: 20px 20px 0px 00px;
+                    ">
+           <h2 id=3D"userMobileGreet" style=3D"
+                        font-size: clamp(1.125rem, 2.2vw + 0.5rem, 1.6rem);
+                        color: #fffffe;
+                      ">Hi<span id=3D"userNameMobile" style=3D"
+                          font-size: clamp(1.125rem, 2.2vw + 0.5rem, 1.6rem=
+);
+                          color: #fffffe;
+                        ">Text 4</span>!</h2>
+           <p style=3D"
+                        color: #fffffe;
+                        font-size: clamp(1rem, 2vw + 0.5rem, 1.5rem);
+                        font-weight: 100;
+                        line-height: 28px;
+                      ">You have <span id=3D"total-mailpieces-secondary">12=
+</span> mailpiece(s) and <span id=3D"total-packages-secondary">0</span> inb=
+ound package(s) arriving soon.</p>
+          </td>
+         </tr>
+         <tr style=3D"mso-line-height-rule: exactly">
+          <td align=3D"center" class=3D"dark-mode-section email-box-shadow =
+header-font-colors" style=3D"
+                      mso-hide: all;
+                      border-radius: 0 0 20px 20px;
+                      margin: 0 auto !important;
+                      display: block;
+                      mso-line-height-rule: exactly;
+                    ">
+           <table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-colla=
+pse: separate !important">
+            <tbody>
+             <tr>
+              <td style=3D"
+                              mso-hide: all;
+                              text-align: center;
+                              padding: 20px;
+                              mso-line-height-rule: exactly;
+                              line-height: 20px;
+                              padding-top: 0px;
+                            ">
+               <h1 style=3D"
+                                mso-line-height-rule: exactly;
+                                mso-hide: all;
+                                font-size: 27px;
+                                padding-top: 8px;
+                                text-transform: uppercase;
+                              " id=3D"date-month-secondary">Text 7</h1>
+               <h1 class=3D"header-font-colors" style=3D"
+                                mso-line-height-rule: exactly;
+                                mso-hide: all;
+                                font-size: 26px;
+                                padding-top: 0px;
+                              " id=3D"date-day-secondary"><strong></strong>=
+ 6</h1>
+              </td>
+              <td style=3D"
+                              mso-hide: all;
+                              text-align: center;
+                              padding: 20px;
+                            ">
+               <h1 id=3D"bg-total-mailpieces-secondary" style=3D"
+                                mso-hide: all;
+                                font-size: 32px;
+                                margin-bottom: 5px;
+                                margin-top: 0;
+                              ">12</h1>
+               <p class=3D"header-font-colors" style=3D"mso-hide: all; font=
+-size: 15px"><strong>Mailpiece(s)</strong></p>
+              </td>
+              <td style=3D"
+                              mso-hide: all;
+                              text-align: center;
+                              padding: 20px;
+                            ">
+               <h1 id=3D"bg-total-packages-secondary" style=3D"
+                                mso-hide: all;
+                                font-size: 32px;
+                                margin-bottom: 5px;
+                                margin-top: 0;
+                              ">0</h1>
+               <p class=3D"header-font-colors" style=3D"mso-hide: all; font=
+-size: 15px"><strong>Package(s)</strong></p>
+              </td>
+             </tr>
+             <tr class=3D"desktop"></tr>
+            </tbody>
+           </table>
+          </td>
+         </tr>
+         <tr height=3D"10px" style=3D"mso-hide: all"></tr>
+        </tbody>
+       </table>
+      =20
+       <table class=3D"module" role=3D"module" data-type=3D"x" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-layout: =
+fixed">
+        <tbody>
+         <tr>
+          <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content" b=
+gcolor=3D""></td>
+         </tr>
+        </tbody>
+       </table>
+      =20
+       <div id=3D"mail-section" style=3D"display: block">
+        <table role=3D"presentation" class=3D"mail section-header primary-b=
+ackground-color" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" style=3D"
+                  background-color: #333366;
+                  color: #fffffe;
+                  border-top-left-radius: 18px;
+                  border-top-right-radius: 18px;
+                  width: 100% !important;
+                  table-layout: fixed;
+                ">
+         <tbody>
+          <tr>
+           <td class=3D"primary-background-color" height=3D"80" width=3D"50=
+" style=3D"
+                        background-color: #333366;
+                        width: 50px;
+                        min-width: 50px;
+                        padding-left: 20px;
+                        border-top-left-radius: 18px;
+                      "><a id=3D"mailbox-url-icon" href=3D"#"> <img style=
+=3D"
+                            filter: saturate(1000%) brightness(1003%) !impo=
+rtant;
+                            width: 50px !important;
+                            min-width: 50px;
+                          " src=3D"https://example.com/link/5" alt=3D"Text =
+8" width=3D"50" height=3D"34"> </a></td>
+           <td class=3D"primary-background-color" style=3D"
+                        background-color: #333366;
+                        vertical-align: middle;
+                        width: auto;
+                      "><span>=20
+             <h1 class=3D"section-header-title" style=3D"
+                            display: inline;
+                            vertical-align: middle;
+                            font-size: clamp(1.25rem, 3.56vw, 2.2rem);
+                          ">=C2=A0=C2=A0MAIL</h1>=20
+            </span></td>
+           <td class=3D"primary-background-color td-view-dash" style=3D"
+                        background-color: #333366;
+                        border-top-right-radius: 18px;
+                        padding-right: 20px;
+                        text-align: right;
+                      "><a id=3D"mailbox-url-link" class=3D"view-dashboard-=
+a" href=3D"https://example.com/link/6" style=3D"text-decoration: none"> <sp=
+an class=3D"mobile-button primary-background-color view-dashboard-button" t=
+abindex=3D"0" style=3D"
+                            background-color: #333366;
+                            border-radius: 3px;
+                            padding: 9px 10px;
+                            border: 1px solid #fffffe;
+                            text-decoration: none;
+                            cursor: pointer;
+                            text-align: center;
+                            font-weight: bold;
+                            font-size: 16px;
+                            height: 44px;
+                            color: #fffffe;
+                            width: 200px;
+                            white-space: nowrap;
+                          ">View Dashboard</span> </a></td>
+          </tr>
+         </tbody>
+        </table>
+       =20
+        <div id=3D"expected-today">
+         <table class=3D"mail" id=3D"mail_today_header" width=3D"100%" styl=
+e=3D"
+                    color: #fffffe;
+                    border-collapse: separate !important;
+                    border-spacing: 0 !important;
+                    width: 100% !important;
+                  " cellpadding=3D"0" cellspacing=3D"0">
+          <tbody>
+           <tr>
+            <td align=3D"left" class=3D"secondary-background-color" style=
+=3D"
+                          background-color: #3573b1;
+                          padding: 20px;
+                          margin-bottom: 30px;
+                          vertical-align: middle;
+                        ">
+             <h2 class=3D"section-heading" style=3D"
+                            font-size: 22px;
+                            vertical-align: middle;
+                            display: inline;
+                          ">Expected Today</h2>
+            </td>
+            <td align=3D"right" class=3D"secondary-background-color" style=
+=3D"
+                          background-color: #3573b1;
+                          border-collapse: separate !important;
+                          border-spacing: 0 !important;
+                          padding: 20px;
+                        ">=20
+             <p style=3D"
+                            display: block;
+                            white-space: nowrap;
+                            min-width: 106px;
+                            width: max-content;
+                            max-width: max-content;
+                            padding: 10px 8px 8px 8px;
+                            margin: 0;
+                            font-size: 18px;
+                            text-align: center;
+                            float: right;
+                            color: #3573b1;
+                            border-radius: 12px;
+                            font-weight: bold;
+                            background: linear-gradient(
+                              #fffffe,
+                              #fffffe
+                            ) !important;
+                            background-color: #fffffe !important;
+                          "> <span id=3D"today-mailitem-number" style=3D"
+                              color: #3573b1;
+                              white-space: nowrap;
+                              display: inline;
+                            ">12</span> <span style=3D"
+                              color: #3573b1;
+                              white-space: nowrap;
+                              display: inline;
+                            ">item(s)</span> </p>
+             </td>
+           </tr>
+          </tbody>
+         </table>
+        =20
+         <table border=3D"0" align=3D"center" width=3D"100%" role=3D"module=
+" data-type=3D"x" style=3D"max-width: 820px; display: block" cellpadding=3D=
+"0" cellspacing=3D"0">
+          <tbody style=3D"display: block">
+           <tr role=3D"module-content" style=3D"display: block">
+            <td id=3D"campaign-div-id" style=3D"
+                          height: 100%;
+                          vertical-align: top;
+                          display: block;
+                        "></td>
+           </tr>
+          </tbody>
+         </table>
+        =20
+         <table border=3D"0" role=3D"module" data-type=3D"x" style=3D"max-w=
+idth: 820px; display: block" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0">
+          <tbody style=3D"display: block">
+           <tr role=3D"module-content" style=3D"display: block">
+            <td style=3D"
+                          height: 100%;
+                          vertical-align: top;
+                          display: block;
+                        " id=3D"mailpiece-div-id">   =20
+             <div>
+              <table class=3D"module" role=3D"presentation" data-type=3D"x"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
+able-layout:fixed;">
+               <tbody>
+                <tr>
+                 <td style=3D"padding:0px 0px 30px 0px;" role=3D"module-con=
+tent"></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>
+             <div>
+              <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" style=3D"max-width: 100%">
+               <tbody>
+                <tr>
+                 <td width=3D"100%" style=3D"padding-right:1px;" cellpaddin=
+g=3D"0" cellspacing=3D"0">
+                  <div class=3D"email-box-shadow dark-mode-section" style=
+=3D"border: 2px solid #999999; mso-border-alt: 2px solid #999999; border-co=
+llapse: separate !important; border-radius: 18px; padding-left:13px;padding=
+-top:0px;padding-bottom:0px;padding-right:13px;">
+                  =20
+                  =20
+                   <table role=3D"presentation" style=3D"display:block!impo=
+rtant;padding:0px;margin:0px;border:none;border-collapse: separate !importa=
+nt;overflow:hidden !important;margin-top:1px !important;margin-bottom:1px !=
+important;font-family:Arial,Helvetica,sans-serif;" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%">
+                    <tbody>
+                     <tr class=3D"dark-mode-section">
+                      <td class=3D"dark-mode-section" style=3D"padding-bott=
+om:10px;">
+                       <div id=3D"sg-mailpiece">
+                        <table class=3D"mail dark-mode-section" style=3D"wi=
+dth:100%;border-collapse: separate !important;" align=3D"left" cellpadding=
+=3D"0" cellspacing=3D"0">
+                         <tbody>
+                         =20
+                          <tr align=3D"left" class=3D"dark-mode-section">
+                           <td align=3D"left" class=3D"dark-mode-section" s=
+tyle=3D"padding-left:10px;">
+                            <div style=3D"display: block; align-items: left=
+;text-align:left; min-height: 60px;padding-top:15px;padding-bottom:10px;" c=
+lass=3D"img-container">
+                             <img id=3D"mailpiece-image-src-id" style=3D"pa=
+dding-top:15px;" src=3D"cid:image-1@example.com" alt=3D"Piece 1">
+                            </div>
+                           </td>
+                          </tr>
+                          <tr height=3D"15" class=3D"dark-mode-section">
+                           <td class=3D"dark-mode-section">=C2=A0</td>
+                          </tr>
+                         </tbody>
+                        </table>
+                       </div>
+                          </td>
+                     </tr>
+                    </tbody>
+                   </table>
+                  </div></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>   =20
+             <div>
+              <table class=3D"module" role=3D"presentation" data-type=3D"x"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
+able-layout:fixed;">
+               <tbody>
+                <tr>
+                 <td style=3D"padding:0px 0px 30px 0px;" role=3D"module-con=
+tent"></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>
+             <div>
+              <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" style=3D"max-width: 100%">
+               <tbody>
+                <tr>
+                 <td width=3D"100%" style=3D"padding-right:1px;" cellpaddin=
+g=3D"0" cellspacing=3D"0">
+                  <div class=3D"email-box-shadow dark-mode-section" style=
+=3D"border: 2px solid #999999; mso-border-alt: 2px solid #999999; border-co=
+llapse: separate !important; border-radius: 18px; padding-left:13px;padding=
+-top:0px;padding-bottom:0px;padding-right:13px;">
+                  =20
+                  =20
+                   <table role=3D"presentation" style=3D"display:block!impo=
+rtant;padding:0px;margin:0px;border:none;border-collapse: separate !importa=
+nt;overflow:hidden !important;margin-top:1px !important;margin-bottom:1px !=
+important;font-family:Arial,Helvetica,sans-serif;" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%">
+                    <tbody>
+                     <tr class=3D"dark-mode-section">
+                      <td class=3D"dark-mode-section" style=3D"padding-bott=
+om:10px;">
+                       <div id=3D"sg-mailpiece">
+                        <table class=3D"mail dark-mode-section" style=3D"wi=
+dth:100%;border-collapse: separate !important;" align=3D"left" cellpadding=
+=3D"0" cellspacing=3D"0">
+                         <tbody>
+                         =20
+                          <tr align=3D"left" class=3D"dark-mode-section">
+                           <td align=3D"left" class=3D"dark-mode-section" s=
+tyle=3D"padding-left:10px;">
+                            <div style=3D"display: block; align-items: left=
+;text-align:left; min-height: 60px;padding-top:15px;padding-bottom:10px;" c=
+lass=3D"img-container">
+                             <img id=3D"mailpiece-image-src-id" style=3D"pa=
+dding-top:15px;" src=3D"cid:image-2@example.com" alt=3D"Piece 2">
+                            </div>
+                           </td>
+                          </tr>
+                          <tr height=3D"15" class=3D"dark-mode-section">
+                           <td class=3D"dark-mode-section">=C2=A0</td>
+                          </tr>
+                         </tbody>
+                        </table>
+                       </div>
+                          </td>
+                     </tr>
+                    </tbody>
+                   </table>
+                  </div></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>   =20
+             <div>
+              <table class=3D"module" role=3D"presentation" data-type=3D"x"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
+able-layout:fixed;">
+               <tbody>
+                <tr>
+                 <td style=3D"padding:0px 0px 30px 0px;" role=3D"module-con=
+tent"></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>
+             <div>
+              <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" style=3D"max-width: 100%">
+               <tbody>
+                <tr>
+                 <td width=3D"100%" style=3D"padding-right:1px;" cellpaddin=
+g=3D"0" cellspacing=3D"0">
+                  <div class=3D"email-box-shadow dark-mode-section" style=
+=3D"border: 2px solid #999999; mso-border-alt: 2px solid #999999; border-co=
+llapse: separate !important; border-radius: 18px; padding-left:13px;padding=
+-top:0px;padding-bottom:0px;padding-right:13px;">
+                  =20
+                  =20
+                   <table role=3D"presentation" style=3D"display:block!impo=
+rtant;padding:0px;margin:0px;border:none;border-collapse: separate !importa=
+nt;overflow:hidden !important;margin-top:1px !important;margin-bottom:1px !=
+important;font-family:Arial,Helvetica,sans-serif;" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%">
+                    <tbody>
+                     <tr class=3D"dark-mode-section">
+                      <td class=3D"dark-mode-section" style=3D"padding-bott=
+om:10px;">
+                       <div id=3D"sg-mailpiece">
+                        <table class=3D"mail dark-mode-section" style=3D"wi=
+dth:100%;border-collapse: separate !important;" align=3D"left" cellpadding=
+=3D"0" cellspacing=3D"0">
+                         <tbody>
+                         =20
+                          <tr align=3D"left" class=3D"dark-mode-section">
+                           <td align=3D"left" class=3D"dark-mode-section" s=
+tyle=3D"padding-left:10px;">
+                            <div style=3D"display: block; align-items: left=
+;text-align:left; min-height: 60px;padding-top:15px;padding-bottom:10px;" c=
+lass=3D"img-container">
+                             <img id=3D"mailpiece-image-src-id" style=3D"pa=
+dding-top:15px;" src=3D"cid:image-3@example.com" alt=3D"Piece 3">
+                            </div>
+                           </td>
+                          </tr>
+                          <tr height=3D"15" class=3D"dark-mode-section">
+                           <td class=3D"dark-mode-section">=C2=A0</td>
+                          </tr>
+                         </tbody>
+                        </table>
+                       </div>
+                          </td>
+                     </tr>
+                    </tbody>
+                   </table>
+                  </div></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>   =20
+             <div>
+              <table class=3D"module" role=3D"presentation" data-type=3D"x"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
+able-layout:fixed;">
+               <tbody>
+                <tr>
+                 <td style=3D"padding:0px 0px 30px 0px;" role=3D"module-con=
+tent"></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>
+             <div>
+              <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" style=3D"max-width: 100%">
+               <tbody>
+                <tr>
+                 <td width=3D"100%" style=3D"padding-right:1px;" cellpaddin=
+g=3D"0" cellspacing=3D"0">
+                  <div class=3D"email-box-shadow dark-mode-section" style=
+=3D"border: 2px solid #999999; mso-border-alt: 2px solid #999999; border-co=
+llapse: separate !important; border-radius: 18px; padding-left:13px;padding=
+-top:0px;padding-bottom:0px;padding-right:13px;">
+                  =20
+                  =20
+                   <table role=3D"presentation" style=3D"display:block!impo=
+rtant;padding:0px;margin:0px;border:none;border-collapse: separate !importa=
+nt;overflow:hidden !important;margin-top:1px !important;margin-bottom:1px !=
+important;font-family:Arial,Helvetica,sans-serif;" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%">
+                    <tbody>
+                     <tr class=3D"dark-mode-section">
+                      <td class=3D"dark-mode-section" style=3D"padding-bott=
+om:10px;">
+                       <div id=3D"sg-mailpiece">
+                        <table class=3D"mail dark-mode-section" style=3D"wi=
+dth:100%;border-collapse: separate !important;" align=3D"left" cellpadding=
+=3D"0" cellspacing=3D"0">
+                         <tbody>
+                         =20
+                          <tr align=3D"left" class=3D"dark-mode-section">
+                           <td align=3D"left" class=3D"dark-mode-section" s=
+tyle=3D"padding-left:10px;">
+                            <div style=3D"display: block; align-items: left=
+;text-align:left; min-height: 60px;padding-top:15px;padding-bottom:10px;" c=
+lass=3D"img-container">
+                             <img id=3D"mailpiece-image-src-id" style=3D"pa=
+dding-top:15px;" src=3D"cid:image-4@example.com" alt=3D"Piece 4">
+                            </div>
+                           </td>
+                          </tr>
+                          <tr height=3D"15" class=3D"dark-mode-section">
+                           <td class=3D"dark-mode-section">=C2=A0</td>
+                          </tr>
+                         </tbody>
+                        </table>
+                       </div>
+                          </td>
+                     </tr>
+                    </tbody>
+                   </table>
+                  </div></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>   =20
+             <div>
+              <table class=3D"module" role=3D"presentation" data-type=3D"x"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
+able-layout:fixed;">
+               <tbody>
+                <tr>
+                 <td style=3D"padding:0px 0px 30px 0px;" role=3D"module-con=
+tent"></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>
+             <div>
+              <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" style=3D"max-width: 100%">
+               <tbody>
+                <tr>
+                 <td width=3D"100%" style=3D"padding-right:1px;" cellpaddin=
+g=3D"0" cellspacing=3D"0">
+                  <div class=3D"email-box-shadow dark-mode-section" style=
+=3D"border: 2px solid #999999; mso-border-alt: 2px solid #999999; border-co=
+llapse: separate !important; border-radius: 18px; padding-left:13px;padding=
+-top:0px;padding-bottom:0px;padding-right:13px;">
+                  =20
+                  =20
+                   <table role=3D"presentation" style=3D"display:block!impo=
+rtant;padding:0px;margin:0px;border:none;border-collapse: separate !importa=
+nt;overflow:hidden !important;margin-top:1px !important;margin-bottom:1px !=
+important;font-family:Arial,Helvetica,sans-serif;" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%">
+                    <tbody>
+                     <tr class=3D"dark-mode-section">
+                      <td class=3D"dark-mode-section" style=3D"padding-bott=
+om:10px;">
+                       <div id=3D"sg-mailpiece">
+                        <table class=3D"mail dark-mode-section" style=3D"wi=
+dth:100%;border-collapse: separate !important;" align=3D"left" cellpadding=
+=3D"0" cellspacing=3D"0">
+                         <tbody>
+                         =20
+                          <tr align=3D"left" class=3D"dark-mode-section">
+                           <td align=3D"left" class=3D"dark-mode-section" s=
+tyle=3D"padding-left:10px;">
+                            <div style=3D"display: block; align-items: left=
+;text-align:left; min-height: 60px;padding-top:15px;padding-bottom:10px;" c=
+lass=3D"img-container">
+                             <img id=3D"mailpiece-image-src-id" style=3D"pa=
+dding-top:15px;" src=3D"cid:image-5@example.com" alt=3D"Piece 5">
+                            </div>
+                           </td>
+                          </tr>
+                          <tr height=3D"15" class=3D"dark-mode-section">
+                           <td class=3D"dark-mode-section">=C2=A0</td>
+                          </tr>
+                         </tbody>
+                        </table>
+                       </div>
+                          </td>
+                     </tr>
+                    </tbody>
+                   </table>
+                  </div></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>   =20
+             <div>
+              <table class=3D"module" role=3D"presentation" data-type=3D"x"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
+able-layout:fixed;">
+               <tbody>
+                <tr>
+                 <td style=3D"padding:0px 0px 30px 0px;" role=3D"module-con=
+tent"></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>
+             <div>
+              <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" style=3D"max-width: 100%">
+               <tbody>
+                <tr>
+                 <td width=3D"100%" style=3D"padding-right:1px;" cellpaddin=
+g=3D"0" cellspacing=3D"0">
+                  <div class=3D"email-box-shadow dark-mode-section" style=
+=3D"border: 2px solid #999999; mso-border-alt: 2px solid #999999; border-co=
+llapse: separate !important; border-radius: 18px; padding-left:13px;padding=
+-top:0px;padding-bottom:0px;padding-right:13px;">
+                  =20
+                  =20
+                   <table role=3D"presentation" style=3D"display:block!impo=
+rtant;padding:0px;margin:0px;border:none;border-collapse: separate !importa=
+nt;overflow:hidden !important;margin-top:1px !important;margin-bottom:1px !=
+important;font-family:Arial,Helvetica,sans-serif;" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%">
+                    <tbody>
+                     <tr class=3D"dark-mode-section">
+                      <td class=3D"dark-mode-section" style=3D"padding-bott=
+om:10px;">
+                       <div id=3D"sg-mailpiece">
+                        <table class=3D"mail dark-mode-section" style=3D"wi=
+dth:100%;border-collapse: separate !important;" align=3D"left" cellpadding=
+=3D"0" cellspacing=3D"0">
+                         <tbody>
+                         =20
+                          <tr align=3D"left" class=3D"dark-mode-section">
+                           <td align=3D"left" class=3D"dark-mode-section" s=
+tyle=3D"padding-left:10px;">
+                            <div style=3D"display: block; align-items: left=
+;text-align:left; min-height: 60px;padding-top:15px;padding-bottom:10px;" c=
+lass=3D"img-container">
+                             <img id=3D"mailpiece-image-src-id" style=3D"pa=
+dding-top:15px;" src=3D"cid:image-6@example.com" alt=3D"Piece 6">
+                            </div>
+                           </td>
+                          </tr>
+                          <tr height=3D"15" class=3D"dark-mode-section">
+                           <td class=3D"dark-mode-section">=C2=A0</td>
+                          </tr>
+                         </tbody>
+                        </table>
+                       </div>
+                          </td>
+                     </tr>
+                    </tbody>
+                   </table>
+                  </div></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>   =20
+             <div>
+              <table class=3D"module" role=3D"presentation" data-type=3D"x"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
+able-layout:fixed;">
+               <tbody>
+                <tr>
+                 <td style=3D"padding:0px 0px 30px 0px;" role=3D"module-con=
+tent"></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>
+             <div>
+              <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" style=3D"max-width: 100%">
+               <tbody>
+                <tr>
+                 <td width=3D"100%" style=3D"padding-right:1px;" cellpaddin=
+g=3D"0" cellspacing=3D"0">
+                  <div class=3D"email-box-shadow dark-mode-section" style=
+=3D"border: 2px solid #999999; mso-border-alt: 2px solid #999999; border-co=
+llapse: separate !important; border-radius: 18px; padding-left:13px;padding=
+-top:0px;padding-bottom:0px;padding-right:13px;">
+                  =20
+                  =20
+                   <table role=3D"presentation" style=3D"display:block!impo=
+rtant;padding:0px;margin:0px;border:none;border-collapse: separate !importa=
+nt;overflow:hidden !important;margin-top:1px !important;margin-bottom:1px !=
+important;font-family:Arial,Helvetica,sans-serif;" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%">
+                    <tbody>
+                     <tr class=3D"dark-mode-section">
+                      <td class=3D"dark-mode-section" style=3D"padding-bott=
+om:10px;">
+                       <div id=3D"sg-mailpiece">
+                        <table class=3D"mail dark-mode-section" style=3D"wi=
+dth:100%;border-collapse: separate !important;" align=3D"left" cellpadding=
+=3D"0" cellspacing=3D"0">
+                         <tbody>
+                         =20
+                          <tr align=3D"left" class=3D"dark-mode-section">
+                           <td align=3D"left" class=3D"dark-mode-section" s=
+tyle=3D"padding-left:10px;">
+                            <div style=3D"display: block; align-items: left=
+;text-align:left; min-height: 60px;padding-top:15px;padding-bottom:10px;" c=
+lass=3D"img-container">
+                             <img id=3D"mailpiece-image-src-id" style=3D"pa=
+dding-top:15px;" src=3D"cid:image-7@example.com" alt=3D"Piece 7">
+                            </div>
+                           </td>
+                          </tr>
+                          <tr height=3D"15" class=3D"dark-mode-section">
+                           <td class=3D"dark-mode-section">=C2=A0</td>
+                          </tr>
+                         </tbody>
+                        </table>
+                       </div>
+                          </td>
+                     </tr>
+                    </tbody>
+                   </table>
+                  </div></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>   =20
+             <div>
+              <table class=3D"module" role=3D"presentation" data-type=3D"x"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
+able-layout:fixed;">
+               <tbody>
+                <tr>
+                 <td style=3D"padding:0px 0px 30px 0px;" role=3D"module-con=
+tent"></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>
+             <div>
+              <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" style=3D"max-width: 100%">
+               <tbody>
+                <tr>
+                 <td width=3D"100%" style=3D"padding-right:1px;" cellpaddin=
+g=3D"0" cellspacing=3D"0">
+                  <div class=3D"email-box-shadow dark-mode-section" style=
+=3D"border: 2px solid #999999; mso-border-alt: 2px solid #999999; border-co=
+llapse: separate !important; border-radius: 18px; padding-left:13px;padding=
+-top:0px;padding-bottom:0px;padding-right:13px;">
+                  =20
+                  =20
+                   <table role=3D"presentation" style=3D"display:block!impo=
+rtant;padding:0px;margin:0px;border:none;border-collapse: separate !importa=
+nt;overflow:hidden !important;margin-top:1px !important;margin-bottom:1px !=
+important;font-family:Arial,Helvetica,sans-serif;" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%">
+                    <tbody>
+                     <tr class=3D"dark-mode-section">
+                      <td class=3D"dark-mode-section" style=3D"padding-bott=
+om:10px;">
+                       <div id=3D"sg-mailpiece">
+                        <table class=3D"mail dark-mode-section" style=3D"wi=
+dth:100%;border-collapse: separate !important;" align=3D"left" cellpadding=
+=3D"0" cellspacing=3D"0">
+                         <tbody>
+                         =20
+                          <tr align=3D"left" class=3D"dark-mode-section">
+                           <td align=3D"left" class=3D"dark-mode-section" s=
+tyle=3D"padding-left:10px;">
+                            <div style=3D"display: block; align-items: left=
+;text-align:left; min-height: 60px;padding-top:15px;padding-bottom:10px;" c=
+lass=3D"img-container">
+                             <img id=3D"mailpiece-image-src-id" style=3D"pa=
+dding-top:15px;" src=3D"cid:image-8@example.com" alt=3D"Piece 8">
+                            </div>
+                           </td>
+                          </tr>
+                          <tr height=3D"15" class=3D"dark-mode-section">
+                           <td class=3D"dark-mode-section">=C2=A0</td>
+                          </tr>
+                         </tbody>
+                        </table>
+                       </div>
+                          </td>
+                     </tr>
+                    </tbody>
+                   </table>
+                  </div></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>   =20
+             <div>
+              <table class=3D"module" role=3D"presentation" data-type=3D"x"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
+able-layout:fixed;">
+               <tbody>
+                <tr>
+                 <td style=3D"padding:0px 0px 30px 0px;" role=3D"module-con=
+tent"></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>
+             <div>
+              <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" style=3D"max-width: 100%">
+               <tbody>
+                <tr>
+                 <td width=3D"100%" style=3D"padding-right:1px;" cellpaddin=
+g=3D"0" cellspacing=3D"0">
+                  <div class=3D"email-box-shadow dark-mode-section" style=
+=3D"border: 2px solid #999999; mso-border-alt: 2px solid #999999; border-co=
+llapse: separate !important; border-radius: 18px; padding-left:13px;padding=
+-top:0px;padding-bottom:0px;padding-right:13px;">
+                  =20
+                  =20
+                   <table role=3D"presentation" style=3D"display:block!impo=
+rtant;padding:0px;margin:0px;border:none;border-collapse: separate !importa=
+nt;overflow:hidden !important;margin-top:1px !important;margin-bottom:1px !=
+important;font-family:Arial,Helvetica,sans-serif;" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%">
+                    <tbody>
+                     <tr class=3D"dark-mode-section">
+                      <td class=3D"dark-mode-section" style=3D"padding-bott=
+om:10px;">
+                       <div id=3D"sg-mailpiece">
+                        <table class=3D"mail dark-mode-section" style=3D"wi=
+dth:100%;border-collapse: separate !important;" align=3D"left" cellpadding=
+=3D"0" cellspacing=3D"0">
+                         <tbody>
+                         =20
+                          <tr align=3D"left" class=3D"dark-mode-section">
+                           <td align=3D"left" class=3D"dark-mode-section" s=
+tyle=3D"padding-left:10px;">
+                            <div style=3D"display: block; align-items: left=
+;text-align:left; min-height: 60px;padding-top:15px;padding-bottom:10px;" c=
+lass=3D"img-container">
+                             <img id=3D"mailpiece-image-src-id" style=3D"pa=
+dding-top:15px;" src=3D"cid:image-9@example.com" alt=3D"Piece 9">
+                            </div>
+                           </td>
+                          </tr>
+                          <tr height=3D"15" class=3D"dark-mode-section">
+                           <td class=3D"dark-mode-section">=C2=A0</td>
+                          </tr>
+                         </tbody>
+                        </table>
+                       </div>
+                          </td>
+                     </tr>
+                    </tbody>
+                   </table>
+                  </div></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>   =20
+             <div>
+              <table class=3D"module" role=3D"presentation" data-type=3D"x"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
+able-layout:fixed;">
+               <tbody>
+                <tr>
+                 <td style=3D"padding:0px 0px 30px 0px;" role=3D"module-con=
+tent"></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>
+             <div>
+              <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" style=3D"max-width: 100%">
+               <tbody>
+                <tr>
+                 <td width=3D"100%" style=3D"padding-right:1px;" cellpaddin=
+g=3D"0" cellspacing=3D"0">
+                  <div class=3D"email-box-shadow dark-mode-section" style=
+=3D"border: 2px solid #999999; mso-border-alt: 2px solid #999999; border-co=
+llapse: separate !important; border-radius: 18px; padding-left:13px;padding=
+-top:0px;padding-bottom:0px;padding-right:13px;">
+                  =20
+                  =20
+                   <table role=3D"presentation" style=3D"display:block!impo=
+rtant;padding:0px;margin:0px;border:none;border-collapse: separate !importa=
+nt;overflow:hidden !important;margin-top:1px !important;margin-bottom:1px !=
+important;font-family:Arial,Helvetica,sans-serif;" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%">
+                    <tbody>
+                     <tr class=3D"dark-mode-section">
+                      <td class=3D"dark-mode-section" style=3D"padding-bott=
+om:10px;">
+                       <div id=3D"sg-mailpiece">
+                        <table class=3D"mail dark-mode-section" style=3D"wi=
+dth:100%;border-collapse: separate !important;" align=3D"left" cellpadding=
+=3D"0" cellspacing=3D"0">
+                         <tbody>
+                         =20
+                          <tr align=3D"left" class=3D"dark-mode-section">
+                           <td align=3D"left" class=3D"dark-mode-section" s=
+tyle=3D"padding-left:10px;">
+                            <div style=3D"display: block; align-items: left=
+;text-align:left; min-height: 60px;padding-top:15px;padding-bottom:10px;" c=
+lass=3D"img-container">
+                             <img id=3D"mailpiece-image-src-id" style=3D"pa=
+dding-top:15px;" src=3D"cid:image-10@example.com" alt=3D"Piece 10">
+                            </div>
+                           </td>
+                          </tr>
+                          <tr height=3D"15" class=3D"dark-mode-section">
+                           <td class=3D"dark-mode-section">=C2=A0</td>
+                          </tr>
+                         </tbody>
+                        </table>
+                       </div>
+                          </td>
+                     </tr>
+                    </tbody>
+                   </table>
+                  </div></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>   =20
+             <div>
+              <table class=3D"module" role=3D"presentation" data-type=3D"x"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
+able-layout:fixed;">
+               <tbody>
+                <tr>
+                 <td style=3D"padding:0px 0px 30px 0px;" role=3D"module-con=
+tent"></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>
+             <div>
+              <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" style=3D"max-width: 100%">
+               <tbody>
+                <tr>
+                 <td width=3D"100%" style=3D"padding-right:1px;" cellpaddin=
+g=3D"0" cellspacing=3D"0">
+                  <div class=3D"email-box-shadow dark-mode-section" style=
+=3D"border: 2px solid #999999; mso-border-alt: 2px solid #999999; border-co=
+llapse: separate !important; border-radius: 18px; padding-left:13px;padding=
+-top:0px;padding-bottom:0px;padding-right:13px;">
+                  =20
+                  =20
+                   <table role=3D"presentation" style=3D"display:block!impo=
+rtant;padding:0px;margin:0px;border:none;border-collapse: separate !importa=
+nt;overflow:hidden !important;margin-top:1px !important;margin-bottom:1px !=
+important;font-family:Arial,Helvetica,sans-serif;" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%">
+                    <tbody>
+                     <tr class=3D"dark-mode-section">
+                      <td class=3D"dark-mode-section" style=3D"padding-bott=
+om:10px;">
+                       <div id=3D"sg-mailpiece">
+                        <table class=3D"mail dark-mode-section" style=3D"wi=
+dth:100%;border-collapse: separate !important;" align=3D"left" cellpadding=
+=3D"0" cellspacing=3D"0">
+                         <tbody>
+                         =20
+                          <tr align=3D"left" class=3D"dark-mode-section">
+                           <td align=3D"left" class=3D"dark-mode-section" s=
+tyle=3D"padding-left:10px;">
+                            <div style=3D"display: block; align-items: left=
+;text-align:left; min-height: 60px;padding-top:15px;padding-bottom:10px;" c=
+lass=3D"img-container">
+                             <img id=3D"mailpiece-image-src-id" style=3D"pa=
+dding-top:15px;" src=3D"cid:image-11@example.com" alt=3D"Piece 11">
+                            </div>
+                           </td>
+                          </tr>
+                          <tr height=3D"15" class=3D"dark-mode-section">
+                           <td class=3D"dark-mode-section">=C2=A0</td>
+                          </tr>
+                         </tbody>
+                        </table>
+                       </div>
+                          </td>
+                     </tr>
+                    </tbody>
+                   </table>
+                  </div></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>   =20
+             <div>
+              <table class=3D"module" role=3D"presentation" data-type=3D"x"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
+able-layout:fixed;">
+               <tbody>
+                <tr>
+                 <td style=3D"padding:0px 0px 30px 0px;" role=3D"module-con=
+tent"></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>
+             <div>
+              <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" style=3D"max-width: 100%">
+               <tbody>
+                <tr>
+                 <td width=3D"100%" style=3D"padding-right:1px;" cellpaddin=
+g=3D"0" cellspacing=3D"0">
+                  <div class=3D"email-box-shadow dark-mode-section" style=
+=3D"border: 2px solid #999999; mso-border-alt: 2px solid #999999; border-co=
+llapse: separate !important; border-radius: 18px; padding-left:13px;padding=
+-top:0px;padding-bottom:0px;padding-right:13px;">
+                  =20
+                  =20
+                   <table role=3D"presentation" style=3D"display:block!impo=
+rtant;padding:0px;margin:0px;border:none;border-collapse: separate !importa=
+nt;overflow:hidden !important;margin-top:1px !important;margin-bottom:1px !=
+important;font-family:Arial,Helvetica,sans-serif;" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%">
+                    <tbody>
+                     <tr class=3D"dark-mode-section">
+                      <td class=3D"dark-mode-section" style=3D"padding-bott=
+om:10px;">
+                       <div id=3D"sg-mailpiece">
+                        <table class=3D"mail dark-mode-section" style=3D"wi=
+dth:100%;border-collapse: separate !important;" align=3D"left" cellpadding=
+=3D"0" cellspacing=3D"0">
+                         <tbody>
+                         =20
+                          <tr align=3D"left" class=3D"dark-mode-section">
+                           <td align=3D"left" class=3D"dark-mode-section" s=
+tyle=3D"padding-left:10px;">
+                            <div style=3D"display: block; align-items: left=
+;text-align:left; min-height: 60px;padding-top:15px;padding-bottom:10px;" c=
+lass=3D"img-container">
+                             <img id=3D"mailpiece-image-src-id" style=3D"pa=
+dding-top:15px;" src=3D"cid:image-12@example.com" alt=3D"Piece 12">
+                            </div>
+                           </td>
+                          </tr>
+                          <tr height=3D"15" class=3D"dark-mode-section">
+                           <td class=3D"dark-mode-section">=C2=A0</td>
+                          </tr>
+                         </tbody>
+                        </table>
+                       </div>
+                          </td>
+                     </tr>
+                    </tbody>
+                   </table>
+                  </div></td>
+                </tr>
+               </tbody>
+              </table>
+             </div>
+             </td>
+           </tr>
+          </tbody>
+         </table>
+        =20
+        =20
+        =20
+        </div>
+       =20
+       =20
+        <div id=3D"thisweek-saturation">
+         <table class=3D"module" role=3D"module" data-type=3D"x" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-layout=
+: fixed">
+          <tbody>
+           <tr>
+            <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content"=
+ bgcolor=3D""></td>
+           </tr>
+          </tbody>
+         </table>
+        =20
+        =20
+        </div>
+       =20
+       </div>
+      =20
+       <div id=3D"packages-section" style=3D"display: block">
+        <table class=3D"module" role=3D"module" data-type=3D"x" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-layout:=
+ fixed">
+         <tbody>
+          <tr>
+           <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content" =
+bgcolor=3D""></td>
+          </tr>
+         </tbody>
+        </table>
+        <table role=3D"presentation" class=3D"mail section-header primary-b=
+ackground-color" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" style=3D"
+                  background-color: #333366;
+                  color: #fffffe;
+                  border-top-left-radius: 18px;
+                  border-top-right-radius: 18px;
+                  table-layout: fixed;
+                ">
+         <tbody>
+          <tr>
+           <td class=3D"primary-background-color" height=3D"80" width=3D"50=
+" style=3D"
+                        background-color: #333366;
+                        width: 50px;
+                        min-width: 50px;
+                        padding-left: 20px;
+                        border-top-left-radius: 18px;
+                      "><a id=3D"view-all-package-link-icon" href=3D"https:=
+//example.com/link/7"> <img src=3D"https://example.com/link/8" style=3D"
+                            filter: saturate(1000%) brightness(1003%) !impo=
+rtant;
+                            width: 46px !important;
+                            max-width: 46px;
+                          " alt=3D"Text 10" width=3D"46" height=3D"36"> </a=
+></td>
+           <td class=3D"primary-background-color" style=3D"
+                        background-color: #333366;
+                        vertical-align: middle;
+                        width: auto;
+                      "><span>=20
+             <h1 class=3D"section-header-title" style=3D"
+                            vertical-align: middle;
+                            display: inline;
+                            font-size: clamp(1.25rem, 3.56vw, 2.2rem);
+                            word-wrap: normal;
+                          ">=C2=A0=C2=A0PACKAGES</h1>=20
+            </span></td>
+           <td class=3D"primary-background-color td-view-dash" style=3D"
+                        background-color: #333366;
+                        border-top-right-radius: 18px;
+                        padding-right: 20px;
+                        text-align: right;
+                      "><a id=3D"view-all-package-link-id" class=3D"view-da=
+shboard-a" href=3D"https://example.com/link/9" style=3D"text-decoration: no=
+ne"> <span class=3D"mobile-button primary-background-color view-dashboard-b=
+utton" tabindex=3D"0" style=3D"
+                            background-color: #333366;
+                            border-radius: 3px;
+                            padding: 9px 10px;
+                            border: 1px solid #fffffe;
+                            text-decoration: none;
+                            cursor: pointer;
+                            text-align: center;
+                            font-weight: bold;
+                            font-size: 16px;
+                            height: 44px;
+                            color: #fffffe;
+                            width: 200px;
+                            white-space: nowrap;
+                          ">View Dashboard</span> </a></td>
+          </tr>
+         </tbody>
+        </table>
+       =20
+       =20
+        <div id=3D"no-packages-today">
+         <table class=3D"module" role=3D"module" data-type=3D"x" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-layout=
+: fixed">
+          <tbody>
+           <tr>
+            <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content"=
+ bgcolor=3D""></td>
+           </tr>
+          </tbody>
+         </table>
+         <table class=3D"packages email-box-shadow dark-mode-section" width=
+=3D"100%" height=3D"100" style=3D"
+                    border-radius: 18px;
+                    border-collapse: separate !important;
+                    height: 100px;
+                  ">
+          <tbody>
+           <tr>
+            <td class=3D"secondary-font-color" height=3D"100" style=3D"
+                          border: 1px solid #999999;
+                          border-radius: 18px;
+                          padding: 0 40px;
+                          font-size: 16px;
+                          line-height: 24px;
+                          height: 100px;
+                        "><strong>No packages are available to display.</st=
+rong></td>
+           </tr>
+          </tbody>
+         </table>
+        </div>
+       =20
+        <div id=3D"today-package-div"></div>
+       =20
+       =20
+        <table class=3D"module" role=3D"module" data-type=3D"x" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-layout:=
+ fixed">
+         <tbody>
+          <tr>
+           <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content" =
+bgcolor=3D""></td>
+          </tr>
+         </tbody>
+        </table>
+       =20
+       =20
+        <div id=3D"soon-package-div"></div>
+       =20
+       =20
+        <div id=3D"awaiting_section">
+         <table class=3D"module" role=3D"module" data-type=3D"x" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-layout=
+: fixed">
+          <tbody>
+           <tr>
+            <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content"=
+ bgcolor=3D""></td>
+           </tr>
+          </tbody>
+         </table>
+        =20
+        =20
+         <div id=3D"awaiting-sender-package-div"></div>
+        </div>
+       =20
+       =20
+        <table class=3D"module" role=3D"module" data-type=3D"x" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-layout:=
+ fixed">
+         <tbody>
+          <tr>
+           <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content" =
+bgcolor=3D""></td>
+          </tr>
+         </tbody>
+        </table>
+        <table class=3D"module" role=3D"module" data-type=3D"x" border=3D"0=
+" width=3D"100%" style=3D"width: 100%; max-width: 820px" cellpadding=3D"0" =
+cellspacing=3D"0">
+         <tbody>
+          <tr id=3D"outbound-packages-spaces-tr">
+           <td style=3D"padding: 0px 0px 0px 0px" role=3D"module-content" b=
+gcolor=3D""></td>
+          </tr>
+         </tbody>
+        </table>
+       =20
+        <div id=3D"outbound-package-div"></div>
+       =20
+       =20
+        <table class=3D"module" role=3D"module" data-type=3D"x" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-layout:=
+ fixed">
+         <tbody>
+          <tr>
+           <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content" =
+bgcolor=3D""></td>
+          </tr>
+         </tbody>
+        </table>
+        <table role=3D"presentation" id=3D"refer-friend-package" class=3D"r=
+efer" style=3D"border-top: 2px solid #999999" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0">
+         <tbody>
+          <tr>
+           <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content" =
+bgcolor=3D""></td>
+          </tr>
+          <tr>
+           <td align=3D"center" style=3D"margin: 0 auto"><img id=3D"footer-=
+banner-img-id" style=3D"width: 100%" src=3D"https://example.com/link/10" al=
+t=3D"Text 11"></td>
+          </tr>
+          <tr>
+           <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content" =
+bgcolor=3D""></td>
+          </tr>
+         =20
+          <tr>
+          =20
+          =20
+           <td style=3D"
+                        padding-top: 0px;
+                        display: inline;
+                        vertical-align: middle;
+                      ">
+            <div class=3D"referButtons" style=3D"
+                          text-align: left;
+                          padding-left: 2px;
+                          padding-right: 4px;
+                        ">
+             <span id=3D"refer-email-button" class=3D"refer-email-button" s=
+tyle=3D"
+                            display: inline-block;
+                            margin-bottom: 10px;
+                            margin-right: 20px;
+                            text-align: left;
+                            vertical-align: middle !important;
+                          ">  <span class=3D"primary-button" style=3D"
+                              background-color: #333367 !important;
+                              border: 1px solid #333367 !important;
+                              border-radius: 3px;
+                              color: #fffffe !important;
+                              display: inline-block;
+                              vertical-align: middle !important;
+                            "> <a id=3D"refer-email-link" target=3D"_blank"=
+ href=3D"https://example.com/link/11" style=3D"
+                                background-color: #333367 !important;
+                                border: none !important;
+                                border-radius: 5px;
+                                color: #fffffe !important;
+                                display: inline-block;
+                                font-family: sans-serif;
+                                font-size: 16px !important;
+                                line-height: 40px;
+                                text-align: center;
+                                text-decoration: none;
+                                width: 225px;
+                                -webkit-text-size-adjust: none;
+                                white-space: nowrap;
+                                -webkit-text-size-adjust: none;
+                                min-height: 42px;
+                                height: 42px;
+                                max-height: 42px;
+                                font-weight: bold !important;
+                                font-family: Arial, Helvetica, sans-serif;
+                                text-align: center;
+                                vertical-align: middle !important;
+                              ">Refer via Email</a> </span>  </span>=20
+             <span id=3D"refer-text-button" class=3D"refer-text-button" sty=
+le=3D"
+                            display: inline-block;
+                            margin-bottom: 10px;
+                            margin-right: 30px;
+                            text-align: left;
+                            vertical-align: middle !important;
+                          ">  <span class=3D"secondary-button" style=3D"
+                              background-color: #fffffe !important;
+                              border: 1px solid #333367 !important;
+                              border-radius: 3px;
+                              color: #333367 !important;
+                              display: inline-block;
+                              vertical-align: middle !important;
+                              padding-right: 1px;
+                            "> <a id=3D"refer-text-link" target=3D"_blank" =
+href=3D"https://example.com/link/12" style=3D"
+                                background-color: #fffffe !important;
+                                border: none !important;
+                                border-radius: 5px;
+                                color: #333367 !important;
+                                display: inline-block;
+                                font-family: sans-serif;
+                                font-size: 16px !important;
+                                line-height: 40px;
+                                text-align: center;
+                                text-decoration: none;
+                                width: 225px;
+                                -webkit-text-size-adjust: none;
+                                white-space: nowrap;
+                                -webkit-text-size-adjust: none;
+                                min-height: 42px;
+                                height: 42px;
+                                max-height: 42px;
+                                font-weight: bold !important;
+                                font-family: Arial, Helvetica, sans-serif;
+                                text-align: center;
+                                vertical-align: top !important;
+                                overflow: hidden !important;
+                                margin-left: 1px !important;
+                                margin-right: 1px !important;
+                              ">Refer via Text</a> </span>  </span>
+            </div>
+           </td>
+          </tr>
+         </tbody>
+        </table>
+       =20
+       =20
+        <table role=3D"presentation" class=3D"more-mail" style=3D"border-bo=
+ttom: 2px solid #999999" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"=
+ border=3D"0">
+         <tbody>
+          <tr>
+          =20
+           <td width=3D"100%" style=3D"
+                        padding: 20px 0px 5px 0px;
+                        font-size: 12px;
+                        line-height: 22px;
+                      ">=20
+            <p class=3D"secondary-font-color">You may have more mail or pac=
+kages than are shown in your Daily Digest. To check, <strong><a class=3D"an=
+chored-text" id=3D"mailbox-url-link-2" style=3D"
+                              text-decoration: underline !important;
+                              color: #3573b1;
+                              font-weight: bold;
+                            " href=3D"https://example.com/link/13">go to yo=
+ur Dashboard</a></strong>.</p>
+            <p class=3D"secondary-font-color">Text 12 <strong> <a class=3D"=
+anchored-text" id=3D"missing-mailpiece-href-id" href=3D"https://example.com=
+/link/14" style=3D"
+                              text-decoration: underline !important;
+                              color: #3573b1;
+                              font-weight: bold;
+                            ">Text 13</a></strong>.</p></td>
+          </tr>
+         </tbody>
+        </table>
+        <table role=3D"presentation" class=3D"legal" width=3D"100%" cellpad=
+ding=3D"0" cellspacing=3D"0" border=3D"0">
+         <tbody>
+          <tr>
+          =20
+           <td width=3D"100%" style=3D"
+                        padding: 20px 0px;
+                        font-size: 11px;
+                        line-height: 14px;
+                      ">=20
+            <p class=3D"secondary-font-color">*These images represent mail =
+pieces that are sorted on USPS<sup>=C2=AE</sup> automated equipment. Some o=
+f your mail may not be shown here.</p>
+            <p class=3D"secondary-font-color">You subscribed to this servic=
+e with USPS<sup>=C2=AE</sup> Product Technology Innovation, 475 L`Enfant Pl=
+aza SW, Washington, DC 20260.</p>
+            <p class=3D"secondary-font-color">If you no longer wish to rece=
+ive daily email notifications, <a class=3D"anchored-text" id=3D"unsubscribe=
+-url-link" href=3D"https://example.com/link/15" target=3D"_blank" style=3D"
+                            text-decoration: underline !important;
+                            color: #3573b1;
+                            font-weight: bold;
+                          ">unsubscribe here</a>.</p>
+            <p class=3D"secondary-font-color">If you need support, please v=
+isit <a class=3D"anchored-text" href=3D"https://example.com/link/16" target=
+=3D"_blank" id=3D"user-support-href-id" style=3D"
+                            text-decoration: underline !important;
+                            color: #3573b1;
+                            font-weight: bold;
+                          ">user support for Informed Delivery<sup>=C2=AE</=
+sup></a>.</p>
+            <p class=3D"secondary-font-color">For more information about th=
+is service, please visit <a class=3D"anchored-text" id=3D"faq-href-id" targ=
+et=3D"_blank" href=3D"https://example.com/link/17" style=3D"
+                            text-decoration: underline !important;
+                            color: #3573b1;
+                            font-weight: bold;
+                          ">general information about Informed Delivery</a>=
+.</p>
+            <p class=3D"secondary-font-color">Copyright =C2=A9 <span id=3D"=
+copyright-year">2026</span> United States Postal Service<sup>=C2=AE</sup>. =
+All Rights Reserved. The Eagle Logo and the trade dress of USPS<sup>=C2=AE<=
+/sup> Packaging are among the many trademarks of the U.S. Postal Service<su=
+p>=C2=AE</sup>.</p>
+            <p class=3D"secondary-font-color">This is an automated email, p=
+lease do not reply to this message. This message is for the designated reci=
+pient only and may contain privileged, proprietary, or otherwise private in=
+formation. If you have received it in error, please delete. Any other use o=
+f the email by you is prohibited.</p></td>
+          </tr>
+         </tbody>
+        </table>
+       =20
+       </div></td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+ =20
+ </body>
+</html>
+--=_fixture_2--
+
+--=_fixture_1
+Content-Type: image/jpeg; name="file-1.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <image-1@example.com>
+Content-Disposition: inline; filename="file-1.jpg"
+
+/9j/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+AQEBAQEBAQEBAQEBAQH/wAALCAAIAAgBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAA
+AAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AP//Z
+--=_fixture_1
+Content-Type: image/jpeg; name="file-2.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <image-2@example.com>
+Content-Disposition: inline; filename="file-2.jpg"
+
+/9j/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+AQEBAQEBAQEBAQEBAQH/wAALCAAIAAgBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAA
+AAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AP//Z
+--=_fixture_1
+Content-Type: image/jpeg; name="file-3.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <image-3@example.com>
+Content-Disposition: inline; filename="file-3.jpg"
+
+/9j/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+AQEBAQEBAQEBAQEBAQH/wAALCAAIAAgBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAA
+AAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AP//Z
+--=_fixture_1
+Content-Type: image/jpeg; name="file-4.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <image-4@example.com>
+Content-Disposition: inline; filename="file-4.jpg"
+
+/9j/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+AQEBAQEBAQEBAQEBAQH/wAALCAAIAAgBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAA
+AAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AP//Z
+--=_fixture_1
+Content-Type: image/jpeg; name="file-5.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <image-5@example.com>
+Content-Disposition: inline; filename="file-5.jpg"
+
+/9j/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+AQEBAQEBAQEBAQEBAQH/wAALCAAIAAgBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAA
+AAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AP//Z
+--=_fixture_1
+Content-Type: image/jpeg; name="file-6.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <image-6@example.com>
+Content-Disposition: inline; filename="file-6.jpg"
+
+/9j/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+AQEBAQEBAQEBAQEBAQH/wAALCAAIAAgBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAA
+AAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AP//Z
+--=_fixture_1
+Content-Type: image/jpeg; name="file-7.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <image-7@example.com>
+Content-Disposition: inline; filename="file-7.jpg"
+
+/9j/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+AQEBAQEBAQEBAQEBAQH/wAALCAAIAAgBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAA
+AAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AP//Z
+--=_fixture_1
+Content-Type: image/jpeg; name="file-8.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <image-8@example.com>
+Content-Disposition: inline; filename="file-8.jpg"
+
+/9j/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+AQEBAQEBAQEBAQEBAQH/wAALCAAIAAgBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAA
+AAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AP//Z
+--=_fixture_1
+Content-Type: image/jpeg; name="file-9.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <image-9@example.com>
+Content-Disposition: inline; filename="file-9.jpg"
+
+/9j/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+AQEBAQEBAQEBAQEBAQH/wAALCAAIAAgBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAA
+AAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AP//Z
+--=_fixture_1
+Content-Type: image/jpeg; name="file-10.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <image-10@example.com>
+Content-Disposition: inline; filename="file-10.jpg"
+
+/9j/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+AQEBAQEBAQEBAQEBAQH/wAALCAAIAAgBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAA
+AAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AP//Z
+--=_fixture_1
+Content-Type: image/jpeg; name="file-11.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <image-11@example.com>
+Content-Disposition: inline; filename="file-11.jpg"
+
+/9j/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+AQEBAQEBAQEBAQEBAQH/wAALCAAIAAgBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAA
+AAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AP//Z
+--=_fixture_1
+Content-Type: image/jpeg; name="file-12.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <image-12@example.com>
+Content-Disposition: inline; filename="file-12.jpg"
+
+/9j/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB
+AQEBAQEBAQEBAQEBAQH/wAALCAAIAAgBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAA
+AAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AP//Z
+--=_fixture_1--

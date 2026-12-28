@@ -253,7 +253,7 @@ export function templateTextFrom(messages: string[]): Set<string> {
 
 // --- Encoding ----------------------------------------------------------------------------
 
-function qpEncode(text: string): string {
+export function qpEncode(text: string): string {
   return text
     .split(/\r?\n/)
     .map((line) => {
@@ -277,7 +277,7 @@ function qpEncode(text: string): string {
     .join("\r\n");
 }
 
-const base64Lines = (data: Buffer): string =>
+export const base64Lines = (data: Buffer): string =>
   (data.toString("base64").match(/.{1,76}/g) ?? []).join("\r\n");
 
 // --- Redaction ---------------------------------------------------------------------------
