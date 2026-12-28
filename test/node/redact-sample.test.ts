@@ -312,6 +312,18 @@ describe("redact-sample", () => {
       sample('<img alt="Piece Label" title="Zelda Zebra" src="cid:orig-image-1@zebra-corp.test">'),
     );
     expect(htmlLabels('<img alt="A &amp; B" title="" src="x">')).toEqual(["A & B"]);
+    // Bare and single-quoted values count; comments, scripts, styles and text do not.
+    expect(htmlLabels("<img alt=campaign title='Info Icon' src=x><a TITLE=Link>")).toEqual([
+      "campaign",
+      "Info Icon",
+      "Link",
+    ]);
+    expect(
+      htmlLabels(
+        '<!-- <img alt="In Comment"> --><script>var s = \'<img alt="In Script">\';</script>' +
+          '<style>.a::after { content: "alt=In Style" }</style><p>text alt="In Text"</p>',
+      ),
+    ).toEqual([]);
     const template = templateTextFrom(messages);
     expect(template.has("Piece Label")).toBe(true);
     const extra =

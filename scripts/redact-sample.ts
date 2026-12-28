@@ -201,11 +201,39 @@ function textBodies(node: MimeNode): { html: string[]; plain: string[] } {
   return found;
 }
 
-/** Normalized `alt` and `title` values: labels like "Mailpiece Image" are template text too. */
+// One attribute of an opening tag: name, then a double-quoted, single-quoted or bare value.
+const ATTRIBUTE = /([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
+
+/** The name and attributes (value undefined when bare) of an opening tag token. */
+function tagParts(
+  raw: string,
+): { name: string; attrs: [string, string | undefined][] } | undefined {
+  const m = /^<([a-zA-Z][a-zA-Z0-9:-]*)([\s\S]*?)\/?>$/.exec(raw);
+  if (!m) return undefined;
+  const attrs = [...(m[2] ?? "").matchAll(ATTRIBUTE)].map((a): [string, string | undefined] => [
+    (a[1] ?? "").toLowerCase(),
+    a[2] ?? a[3] ?? a[4],
+  ]);
+  return { name: (m[1] ?? "").toLowerCase(), attrs };
+}
+
+/**
+ * Normalized `alt` and `title` values of real tags: labels like "Mailpiece Image" are template
+ * text too. Comments, scripts and styles are skipped; quoted and bare values both count.
+ */
 export function htmlLabels(html: string): string[] {
-  return [...html.matchAll(/\s(?:alt|title)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)]
-    .map((m) => norm(decodeEntities(m[1] ?? m[2] ?? "")))
-    .filter((t) => t !== "");
+  const labels: string[] = [];
+  for (const m of html.matchAll(HTML_TOKEN)) {
+    const token = m[0];
+    if (m[1] !== undefined || !/^<[a-zA-Z]/.test(token)) continue; // script, style, comment, text
+    for (const [name, value] of tagParts(token)?.attrs ?? []) {
+      if ((name === "alt" || name === "title") && value !== undefined) {
+        const label = norm(decodeEntities(value));
+        if (label !== "") labels.push(label);
+      }
+    }
+  }
+  return labels;
 }
 
 /** Normalized text in one message, for counting which text is template text. */
@@ -528,21 +556,14 @@ class Redactor {
   }
 
   private tag(raw: string): string {
-    const m = /^<(\/?)([a-zA-Z][a-zA-Z0-9:-]*)([\s\S]*?)(\/?)>$/.exec(raw);
-    if (!m) return raw;
-    const [, close, rawName, rest, selfClose] = m;
-    const name = (rawName ?? "").toLowerCase();
-    if (close) return `</${name}>`;
-    const attrs: string[] = [];
-    for (const a of (rest ?? "").matchAll(
-      /([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g,
-    )) {
-      const an = (a[1] ?? "").toLowerCase();
-      const v = a[2] ?? a[3] ?? a[4];
-      if (v === undefined) attrs.push(an);
-      else attrs.push(`${an}="${this.attr(name, an, v).replace(/"/g, "&quot;")}"`);
-    }
-    return `<${[name, ...attrs].join(" ")}${selfClose ?? ""}>`;
+    const closing = /^<\/([a-zA-Z][a-zA-Z0-9:-]*)/.exec(raw);
+    if (closing) return `</${(closing[1] ?? "").toLowerCase()}>`;
+    const parts = tagParts(raw);
+    if (!parts) return raw;
+    const attrs = parts.attrs.map(([an, v]) =>
+      v === undefined ? an : `${an}="${this.attr(parts.name, an, v).replace(/"/g, "&quot;")}"`,
+    );
+    return `<${[parts.name, ...attrs].join(" ")}${/\/>$/.test(raw) ? "/" : ""}>`;
   }
 
   html(html: string): string {
