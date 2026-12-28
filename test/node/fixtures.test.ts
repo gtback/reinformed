@@ -10,7 +10,7 @@ import {
   type SyntheticName,
 } from "../../scripts/make-synthetic-fixtures.ts";
 import { scanText } from "../../scripts/check-sensitive.ts";
-import { factsFor, parseMime, type Part } from "../../scripts/survey-samples.ts";
+import { factsFor, parseMime, splitMessage, type Part } from "../../scripts/survey-samples.ts";
 
 const NAMES = [
   "ordinary-day",
@@ -21,6 +21,18 @@ const NAMES = [
   "no-image-piece",
   "template-drift",
 ] as const;
+
+const TRACKING = /\b(?:9[2-5](?:[ ]?\d){18,24}|1Z[0-9A-Z]{16}|[A-Z]{2}\d{9}US)\b/g;
+const texts = (p: Part): string[] => [p.text ?? "", ...p.children.flatMap(texts)];
+
+/** Decoded bytes of every image part. */
+function images(_root: Part, raw: string): Buffer[] {
+  return [
+    ...raw.matchAll(
+      /^Content-Type: image\/[a-z]+[^\r\n]*\r\n(?:[A-Za-z-]+: [^\r\n]*\r\n)*\r\n([A-Za-z0-9+/=\r\n]+)/gm,
+    ),
+  ].map((m) => Buffer.from((m[1] ?? "").replace(/\s/g, ""), "base64"));
+}
 
 const load = (name: string): string => readFileSync(`test/fixtures/${name}.eml`, "latin1");
 const htmlOf = (raw: string): string => {
@@ -38,8 +50,30 @@ describe("fixtures", () => {
     for (const name of NAMES) {
       const raw = load(name);
       expect(scanText(`test/fixtures/${name}.eml`, raw), name).toEqual([]);
-      expect(raw, name).not.toMatch(/[A-Za-z0-9._%+-]+@(?!example\.com)[A-Za-z0-9.-]+\.[a-z]{2,}/);
       expect(raw.startsWith("From: Daily Digest <digest@example.com>"), name).toBe(true);
+      expect(raw, name).toContain("\r\n"); // CRLF endings are kept (.gitattributes)
+    }
+  });
+
+  it("holds only fake data once every part is decoded", () => {
+    for (const name of NAMES) {
+      const raw = load(name);
+      const decoded = `${splitMessage(raw).head}\n${texts(parseMime(raw).part).join("\n")}`;
+      // scanText skips tracking numbers under test/fixtures/, so check them here: only the
+      // redactor's fakes (94 and zeros ending in a counter, 1Z, or EZ) are allowed.
+      for (const m of decoded.matchAll(TRACKING)) {
+        expect(m[0].replace(/\s/g, ""), name).toMatch(/^(?:940*\d\d|1Z0{14}\d\d|EZ0{7}\d\dUS)$/);
+      }
+      // Addresses in the decoded text and headers (quoted-printable and base64 included).
+      for (const m of decoded.matchAll(/[A-Za-z0-9._%+-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})/g)) {
+        expect(m[1], name).toBe("example.com");
+      }
+      // Images are the redactor's tiny placeholders, never scans.
+      const found = images(parseMime(raw).part, raw);
+      expect(found.length, name).toBe(factsFor(raw).cidImages);
+      for (const image of found) {
+        expect(image.length, name).toBeLessThan(200);
+      }
     }
   });
 

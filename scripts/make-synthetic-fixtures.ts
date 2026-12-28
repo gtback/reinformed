@@ -84,26 +84,42 @@ function join(p: Parts, note: string): string {
   return `${head}\r\n\r\n${parts}\r\n--${p.rootBoundary}--\r\n`;
 }
 
-/** The repeated block of a mail piece: its spacer and its card, inside `mailpiece-div-id`. */
+/**
+ * The mail pieces inside `mailpiece-div-id`: its content is a run of sibling `<div>` elements,
+ * a spacer then a card for each piece. They are found by matching the tags, so the container's
+ * closing tags stay in `after` whatever the pieces hold.
+ */
 function pieceUnits(html: string): { before: string; units: string[]; after: string } {
   const open = html.indexOf('id="mailpiece-div-id">');
   if (open < 0) throw new Error("no mailpiece-div-id in the source fixture");
   const start = html.indexOf(">", open) + 1;
-  const spacer = /<div>\s*<table class="module" role="presentation"/g;
-  const starts = [...html.slice(start).matchAll(spacer)].map((m) => start + m.index);
-  const first = starts[0];
-  const second = starts[1];
-  const last = starts[starts.length - 1];
-  if (first === undefined || second === undefined || last === undefined) {
-    throw new Error("expected at least two pieces in the source fixture");
+  const tag = /<(\/?)div\b[^>]*>/g;
+  tag.lastIndex = start;
+  const elements: string[] = [];
+  let depth = 0;
+  let from = start;
+  let end = start;
+  for (let m = tag.exec(html); m !== null; m = tag.exec(html)) {
+    if (depth === 0) {
+      if (html.slice(end, m.index).trim() !== "") break; // something other than a div follows
+      from = end;
+    }
+    depth += m[1] ? -1 : 1;
+    if (depth === 0) {
+      end = m.index + m[0].length;
+      elements.push(html.slice(from, end));
+    }
   }
-  const size = second - first;
-  const end = last + size;
-  if (starts.length !== (end - first) / size) throw new Error("pieces are not uniform");
-  const units = Array.from({ length: starts.length }, (_, i) =>
-    html.slice(first + i * size, first + (i + 1) * size),
+  if (elements.length < 4 || elements.length % 2 !== 0) {
+    throw new Error(
+      `expected a spacer and a card per piece, found ${String(elements.length)} elements`,
+    );
+  }
+  const units = Array.from(
+    { length: elements.length / 2 },
+    (_, i) => `${elements[2 * i] ?? ""}${elements[2 * i + 1] ?? ""}`,
   );
-  return { before: html.slice(0, first), units, after: html.slice(end) };
+  return { before: html.slice(0, start), units, after: html.slice(end) };
 }
 
 const renumber = (unit: string, k: number): string =>

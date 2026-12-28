@@ -1018,8 +1018,7 @@ dding-top:15px;" src=3D"cid:image-1@example.com" alt=3D"Piece 1">
                 </tr>
                </tbody>
               </table>
-             </div>
-                =20
+             </div>   =20
              <div>
               <table class=3D"module" role=3D"presentation" data-type=3D"x"=
  border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
@@ -1085,8 +1084,7 @@ dding-top:15px;" src=3D"cid:image-2@example.com" alt=3D"Piece 2">
                 </tr>
                </tbody>
               </table>
-             </div>
-                =20
+             </div>   =20
              <div>
               <table class=3D"module" role=3D"presentation" data-type=3D"x"=
  border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
@@ -1152,8 +1150,7 @@ dding-top:15px;" src=3D"cid:image-3@example.com" alt=3D"Piece 3">
                 </tr>
                </tbody>
               </table>
-             </div>
-                =20
+             </div>   =20
              <div>
               <table class=3D"module" role=3D"presentation" data-type=3D"x"=
  border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
@@ -1219,8 +1216,7 @@ dding-top:15px;" src=3D"cid:image-4@example.com" alt=3D"Piece 4">
                 </tr>
                </tbody>
               </table>
-             </div>
-                =20
+             </div>   =20
              <div>
               <table class=3D"module" role=3D"presentation" data-type=3D"x"=
  border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
@@ -1286,8 +1282,7 @@ dding-top:15px;" src=3D"cid:image-5@example.com" alt=3D"Piece 5">
                 </tr>
                </tbody>
               </table>
-             </div>
-                =20
+             </div>   =20
              <div>
               <table class=3D"module" role=3D"presentation" data-type=3D"x"=
  border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
@@ -1353,8 +1348,7 @@ dding-top:15px;" src=3D"cid:image-6@example.com" alt=3D"Piece 6">
                 </tr>
                </tbody>
               </table>
-             </div>
-                =20
+             </div>   =20
              <div>
               <table class=3D"module" role=3D"presentation" data-type=3D"x"=
  border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
@@ -1420,8 +1414,7 @@ dding-top:15px;" src=3D"cid:image-7@example.com" alt=3D"Piece 7">
                 </tr>
                </tbody>
               </table>
-             </div>
-                =20
+             </div>   =20
              <div>
               <table class=3D"module" role=3D"presentation" data-type=3D"x"=
  border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
@@ -1487,8 +1480,7 @@ dding-top:15px;" src=3D"cid:image-8@example.com" alt=3D"Piece 8">
                 </tr>
                </tbody>
               </table>
-             </div>
-                =20
+             </div>   =20
              <div>
               <table class=3D"module" role=3D"presentation" data-type=3D"x"=
  border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
@@ -1554,8 +1546,7 @@ dding-top:15px;" src=3D"cid:image-9@example.com" alt=3D"Piece 9">
                 </tr>
                </tbody>
               </table>
-             </div>
-                =20
+             </div>   =20
              <div>
               <table class=3D"module" role=3D"presentation" data-type=3D"x"=
  border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
@@ -1621,8 +1612,7 @@ dding-top:15px;" src=3D"cid:image-10@example.com" alt=3D"Piece 10">
                 </tr>
                </tbody>
               </table>
-             </div>
-                =20
+             </div>   =20
              <div>
               <table class=3D"module" role=3D"presentation" data-type=3D"x"=
  border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
@@ -1688,8 +1678,7 @@ dding-top:15px;" src=3D"cid:image-11@example.com" alt=3D"Piece 11">
                 </tr>
                </tbody>
               </table>
-             </div>
-                =20
+             </div>   =20
              <div>
               <table class=3D"module" role=3D"presentation" data-type=3D"x"=
  border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"t=
@@ -1756,8 +1745,8 @@ dding-top:15px;" src=3D"cid:image-12@example.com" alt=3D"Piece 12">
                </tbody>
               </table>
              </div>
-                =20
-             /tr>
+             </td>
+           </tr>
           </tbody>
          </table>
         =20
