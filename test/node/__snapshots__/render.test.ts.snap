@@ -1,0 +1,103 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renderDigest > no mail > html 1`] = `
+"<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="color-scheme" content="light dark">
+<style>:root{color-scheme:light dark}</style></head>
+<body style="margin:0;padding:12px;font:16px/1.4 system-ui,sans-serif">
+<div style="max-width:600px;margin:auto">
+<h1 style="font-size:20px;margin:0">Friday, December 11</h1>
+<p style="margin:0 0 16px">No mail today</p>
+<p style="font-size:13px"><a href="https://informeddelivery.usps.com/box/pages/secure/DashboardAction_input">Informed Delivery dashboard</a>
+ (also where you manage your USPS subscription)</p>
+</div></body></html>"
+`;
+
+exports[`renderDigest > no mail > subject 1`] = `"No mail today, Dec 11"`;
+
+exports[`renderDigest > no mail > text 1`] = `
+"Friday, December 11
+No mail today
+
+Informed Delivery dashboard (also where you manage your USPS subscription):
+https://informeddelivery.usps.com/box/pages/secure/DashboardAction_input
+"
+`;
+
+exports[`renderDigest > ordinary day > html 1`] = `
+"<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="color-scheme" content="light dark">
+<style>:root{color-scheme:light dark}</style></head>
+<body style="margin:0;padding:12px;font:16px/1.4 system-ui,sans-serif">
+<div style="max-width:600px;margin:auto">
+<h1 style="font-size:20px;margin:0">Friday, December 11</h1>
+<p style="margin:0 0 16px">3 letters, 2 packages</p>
+<p style="margin:0 0 16px"><img src="cid:scan-1@reinformed" alt="Mail piece 1" width="100%"></p>
+<p style="margin:0 0 16px"><i>No image available</i><br>FROM: Example Bank</p>
+<p style="margin:0 0 16px"><img src="cid:scan-3@reinformed" alt="Mail piece 3" width="100%"><br>FROM: Example Catalog</p>
+<h2 style="font-size:16px;margin:0">Packages</h2>
+<ul style="margin:0 0 16px;padding-left:20px">
+<li><a href="https://example.com/track?n=1">TEST-1</a><br>Expected today</li>
+<li><a href="https://example.com/track?n=2">TEST-2</a><br>Expected in 1-2 days · Sat, Dec 12</li>
+</ul>
+<p style="font-size:13px"><a href="https://informeddelivery.usps.com/box/pages/secure/DashboardAction_input">Informed Delivery dashboard</a>
+ (also where you manage your USPS subscription)</p>
+</div></body></html>"
+`;
+
+exports[`renderDigest > ordinary day > subject 1`] = `"Mail for Dec 11: 3 letters, 2 packages"`;
+
+exports[`renderDigest > ordinary day > text 1`] = `
+"Friday, December 11
+3 letters, 2 packages
+
+Mail
+1. see scan-1.jpg
+2. FROM: Example Bank (No image available)
+3. FROM: Example Catalog (see scan-3.png)
+
+Packages
+- TEST-1: Expected today
+  https://example.com/track?n=1
+- TEST-2: Expected in 1-2 days · Sat, Dec 12
+  https://example.com/track?n=2
+
+Informed Delivery dashboard (also where you manage your USPS subscription):
+https://informeddelivery.usps.com/box/pages/secure/DashboardAction_input
+"
+`;
+
+exports[`renderDigest > packages only > html 1`] = `
+"<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="color-scheme" content="light dark">
+<style>:root{color-scheme:light dark}</style></head>
+<body style="margin:0;padding:12px;font:16px/1.4 system-ui,sans-serif">
+<div style="max-width:600px;margin:auto">
+<h1 style="font-size:20px;margin:0">Friday, December 11</h1>
+<p style="margin:0 0 16px">1 package</p>
+<h2 style="font-size:16px;margin:0">Packages</h2>
+<ul style="margin:0 0 16px;padding-left:20px">
+<li><a href="https://example.com/track?n=1">TEST-1</a><br>Expected today</li>
+</ul>
+<p style="font-size:13px"><a href="https://informeddelivery.usps.com/box/pages/secure/DashboardAction_input">Informed Delivery dashboard</a>
+ (also where you manage your USPS subscription)</p>
+</div></body></html>"
+`;
+
+exports[`renderDigest > packages only > subject 1`] = `"Mail for Dec 11: 1 package"`;
+
+exports[`renderDigest > packages only > text 1`] = `
+"Friday, December 11
+1 package
+
+Packages
+- TEST-1: Expected today
+  https://example.com/track?n=1
+
+Informed Delivery dashboard (also where you manage your USPS subscription):
+https://informeddelivery.usps.com/box/pages/secure/DashboardAction_input
+"
+`;

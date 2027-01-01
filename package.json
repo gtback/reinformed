@@ -17,6 +17,7 @@
     "format:check": "prettier --check .",
     "test": "npm run types && vitest run",
     "check:sensitive": "tsx scripts/check-sensitive.ts",
+    "preview": "tsx scripts/preview.ts",
     "check": "npm run types && pre-commit run --all-files && tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json && vitest run"
   },
   "devDependencies": {
