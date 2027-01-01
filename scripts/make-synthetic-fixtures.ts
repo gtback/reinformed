@@ -123,9 +123,7 @@ function pieceUnits(html: string): { before: string; units: string[]; after: str
 }
 
 const renumber = (unit: string, k: number): string =>
-  unit
-    .replace(/cid:image-\d+@example\.com/g, `cid:image-${String(k)}@example.com`)
-    .replace(/alt="Text \d+"/g, `alt="Piece ${String(k)}"`);
+  unit.replace(/cid:image-\d+@example\.com/g, `cid:image-${String(k)}@example.com`);
 
 function setPieceCount(html: string, count: number): string {
   let replaced = 0;
