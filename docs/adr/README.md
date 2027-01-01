@@ -17,6 +17,7 @@ changes is superseded by a new ADR, which links the old one; the old one's statu
 | [0009](0009-display-name-re-informed.md) | Display name: "RE:Informed" | Accepted |
 | [0010](0010-fixture-policy.md) | Fixture policy: build from an allowlist, strip delivery headers | Accepted |
 | [0011](0011-synthetic-fixtures.md) | Fixture set: which cases are real and which are synthetic | Accepted |
+| [0013](0013-subject-and-layout.md) | Subject and layout of the clean digest | Accepted |
 
 ## Template
 
