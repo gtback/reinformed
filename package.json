@@ -36,5 +36,8 @@
   "allowScripts": {
     "esbuild": false,
     "workerd": false
+  },
+  "dependencies": {
+    "postal-mime": "^4.3.1"
   }
 }

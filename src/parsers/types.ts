@@ -37,5 +37,33 @@ export interface Digest {
   packages: Package[];
 }
 
+/**
+ * What the parser left out of the clean digest, by category, as counts for diagnostics. It
+ * never holds content: only how many blocks or elements of each kind were dropped.
+ */
+export type Drops = Record<string, number>;
+
 export type ParseResult =
-  { kind: "digest"; digest: Digest } | { kind: "unrecognized"; reason: string };
+  { kind: "digest"; digest: Digest; drops: Drops } | { kind: "unrecognized"; reason: string };
+
+/** The parts of a MIME message a parser reads. The registry builds it from the raw message. */
+export interface ParsedMessage {
+  subject?: string;
+  /** The Date header as an ISO 8601 string. */
+  date?: string;
+  html?: string;
+  attachments: {
+    contentId?: string;
+    mimeType: string;
+    filename?: string;
+    content: Uint8Array;
+  }[];
+}
+
+export interface Parser {
+  /** Identifies the template, for example `usps-informed-delivery@v1`. */
+  signature: string;
+  /** Cheap check: does this message look like this parser's template? */
+  matches(message: ParsedMessage): boolean;
+  parse(message: ParsedMessage): ParseResult;
+}

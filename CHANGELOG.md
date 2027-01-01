@@ -6,6 +6,8 @@ All notable changes to Reinformed. The format follows
 
 ## [Unreleased]
 
+- Parse the Informed Delivery digest into its mail pieces, packages and date, and recognise
+  when the template has changed (nothing is wired into the Worker yet).
 - Render a digest as a clean email: subject, HTML for light and dark mode, plain text and the
   original scans (nothing is wired into the Worker yet).
 
