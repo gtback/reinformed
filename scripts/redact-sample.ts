@@ -10,8 +10,8 @@
  * - Headers: only From, To, Subject, Date, Message-ID and the MIME headers survive, all rewritten
  *   to fake values. DKIM, ARC, Received, Authentication-Results and the rest are dropped.
  * - Text: kept only when it is template text or is a count or a date. Template text is the
- *   text that appears in at least half of the samples, which you review by hand in
- *   samples/template-text.txt: text every digest repeats (a greeting with your name, say) is
+ *   text (including alt and title labels) that appears in at least half of the samples, which
+ *   you review by hand in samples/template-text.txt: text every digest repeats (a greeting with your name, say) is
  *   not template text, and you delete such lines. Everything else becomes "Text N". Emails become person-N@example.com
  *   and tracking numbers become fake ones that can't be real.
  * - URLs: every link and image source becomes an example.com URL; cid: references are renamed.
@@ -201,10 +201,49 @@ function textBodies(node: MimeNode): { html: string[]; plain: string[] } {
   return found;
 }
 
+// One attribute of an opening tag: name, then a double-quoted, single-quoted or bare value.
+const ATTRIBUTE = /([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
+
+/** The name and attributes (value undefined when bare) of an opening tag token. */
+function tagParts(
+  raw: string,
+): { name: string; attrs: [string, string | undefined][] } | undefined {
+  const m = /^<([a-zA-Z][a-zA-Z0-9:-]*)([\s\S]*?)\/?>$/.exec(raw);
+  if (!m) return undefined;
+  const attrs = [...(m[2] ?? "").matchAll(ATTRIBUTE)].map((a): [string, string | undefined] => [
+    (a[1] ?? "").toLowerCase(),
+    a[2] ?? a[3] ?? a[4],
+  ]);
+  return { name: (m[1] ?? "").toLowerCase(), attrs };
+}
+
+/**
+ * Normalized `alt` and `title` values of real tags: labels like "Mailpiece Image" are template
+ * text too. Comments, scripts and styles are skipped; quoted and bare values both count.
+ */
+export function htmlLabels(html: string): string[] {
+  const labels: string[] = [];
+  for (const m of html.matchAll(HTML_TOKEN)) {
+    const token = m[0];
+    if (m[1] !== undefined || !/^<[a-zA-Z]/.test(token)) continue; // script, style, comment, text
+    for (const [name, value] of tagParts(token)?.attrs ?? []) {
+      if ((name === "alt" || name === "title") && value !== undefined) {
+        const label = norm(decodeEntities(value));
+        if (label !== "") labels.push(label);
+      }
+    }
+  }
+  return labels;
+}
+
 /** Normalized text in one message, for counting which text is template text. */
 export function textKeys(raw: string): Set<string> {
   const { html, plain } = textBodies(parseTree(raw));
-  return new Set([...html.flatMap(htmlTextNodes), ...plain.flatMap(plainLines)]);
+  return new Set([
+    ...html.flatMap(htmlTextNodes),
+    ...html.flatMap(htmlLabels),
+    ...plain.flatMap(plainLines),
+  ]);
 }
 
 const WORD = /[\p{L}\p{N}]{5,}/gu;
@@ -517,21 +556,14 @@ class Redactor {
   }
 
   private tag(raw: string): string {
-    const m = /^<(\/?)([a-zA-Z][a-zA-Z0-9:-]*)([\s\S]*?)(\/?)>$/.exec(raw);
-    if (!m) return raw;
-    const [, close, rawName, rest, selfClose] = m;
-    const name = (rawName ?? "").toLowerCase();
-    if (close) return `</${name}>`;
-    const attrs: string[] = [];
-    for (const a of (rest ?? "").matchAll(
-      /([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g,
-    )) {
-      const an = (a[1] ?? "").toLowerCase();
-      const v = a[2] ?? a[3] ?? a[4];
-      if (v === undefined) attrs.push(an);
-      else attrs.push(`${an}="${this.attr(name, an, v).replace(/"/g, "&quot;")}"`);
-    }
-    return `<${[name, ...attrs].join(" ")}${selfClose ?? ""}>`;
+    const closing = /^<\/([a-zA-Z][a-zA-Z0-9:-]*)/.exec(raw);
+    if (closing) return `</${(closing[1] ?? "").toLowerCase()}>`;
+    const parts = tagParts(raw);
+    if (!parts) return raw;
+    const attrs = parts.attrs.map(([an, v]) =>
+      v === undefined ? an : `${an}="${this.attr(parts.name, an, v).replace(/"/g, "&quot;")}"`,
+    );
+    return `<${[parts.name, ...attrs].join(" ")}${/\/>$/.test(raw) ? "/" : ""}>`;
   }
 
   html(html: string): string {
@@ -703,10 +735,22 @@ function main(argv: string[]): number {
   const dir = dirIndex >= 0 ? (argv[dirIndex + 1] ?? "samples") : "samples";
 
   if (flag("--list-template")) {
-    const template = templateTextFrom(loadMessages(dir));
-    writeFileSync(join(dir, "template-text.txt"), `${[...template].sort().join("\n")}\n`);
+    const candidates = [...templateTextFrom(loadMessages(dir))].sort();
+    const path = join(dir, "template-text.txt");
+    if (!existsSync(path)) {
+      writeFileSync(path, `${candidates.join("\n")}\n`);
+      console.log(
+        `Wrote ${String(candidates.length)} lines to ${path}. Review it: delete any line that is not template text.`,
+      );
+      return 0;
+    }
+    // The reviewed file is never overwritten: lines it doesn't have yet go in a separate file.
+    const reviewed = new Set(readFileSync(path, "utf8").split("\n"));
+    const fresh = candidates.filter((c) => !reviewed.has(c));
+    const freshPath = join(dir, "template-text.new.txt");
+    writeFileSync(freshPath, fresh.length === 0 ? "" : `${fresh.join("\n")}\n`);
     console.log(
-      `Wrote ${String(template.size)} lines to ${join(dir, "template-text.txt")}. Review it: delete any line that is not template text.`,
+      `${path} exists and was left alone. ${String(fresh.length)} candidate lines it doesn't have are in ${freshPath}: review them, and add the ones that are template text to ${path}.`,
     );
     return 0;
   }

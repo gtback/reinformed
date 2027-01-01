@@ -2,7 +2,7 @@ From: Daily Digest <digest@example.com>
 To: recipient@example.com
 Subject: Daily Digest for Fri, 11/13
 Date: Fri, 13 Nov 2026 12:55:02 +0000
-Message-ID: <ten-or-more-pieces@example.com>
+Message-ID: <ride-along@example.com>
 MIME-Version: 1.0
 Content-Type: multipart/related; boundary="=_fixture_1"
 
@@ -576,7 +576,7 @@ pacing=3D"0" border=3D"0">
          <tr style=3D"width: 100%; text-align: center; margin-top: 40px">
           <td style=3D"padding-left: 20px; padding-top: 40px; width: 100%" =
 class=3D"responsive-header-logo"><img src=3D"https://example.com/link/4" al=
-t=3D"Text 3" width=3D"64" height=3D"36"></td>
+t=3D"USPS Logo" width=3D"64" height=3D"36"></td>
          </tr>
          <tr style=3D"
                     width: 100%;
@@ -620,7 +620,7 @@ adding=3D"0" cellspacing=3D"0" border=3D"0">
 order=3D"0">
            <h2 id=3D"userDeskGreet" style=3D"font-size: 22px; color: #fffff=
 e">Hi<span id=3D"userNameDesk" style=3D"font-size: 22px; color: #fffffe">Te=
-xt 4</span>!</h2>
+xt 3</span>!</h2>
            <p style=3D"
                         color: #fffffe;
                         font-size: 16px;
@@ -629,7 +629,7 @@ xt 4</span>!</h2>
                       ">You have <span id=3D"total-mailpieces">6</span> mai=
 lpiece(s) and <span id=3D"total-packages">0</span> inbound package(s) arriv=
 ing soon.</p>
-           <h2 style=3D"font-size: 24px; padding: 0" id=3D"date-day">Text 5=
+           <h2 style=3D"font-size: 24px; padding: 0" id=3D"date-day">Text 4=
 </h2>
            <table align=3D"left" style=3D"
                         border-collapse: separate !important;
@@ -667,7 +667,7 @@ le=3D"presentation">
                                 font-weight: bold;
                                 text-align: left !important;
                                 padding-bottom: 3px;
-                              " id=3D"month">Text 6</div>
+                              " id=3D"month">Text 5</div>
                <div style=3D"
                                 color: #fffffe;
                                 font-size: 14px;
@@ -753,7 +753,7 @@ le=3D"presentation">
                           font-size: clamp(1.125rem, 2.2vw + 0.5rem, 1.6rem=
 );
                           color: #fffffe;
-                        ">Text 4</span>!</h2>
+                        ">Text 3</span>!</h2>
            <p style=3D"
                         color: #fffffe;
                         font-size: clamp(1rem, 2vw + 0.5rem, 1.5rem);
@@ -791,7 +791,7 @@ pse: separate !important">
                                 font-size: 27px;
                                 padding-top: 8px;
                                 text-transform: uppercase;
-                              " id=3D"date-month-secondary">Text 7</h1>
+                              " id=3D"date-month-secondary">Text 6</h1>
                <h1 class=3D"header-font-colors" style=3D"
                                 mso-line-height-rule: exactly;
                                 mso-hide: all;
@@ -875,8 +875,8 @@ ackground-color" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=
 rtant;
                             width: 50px !important;
                             min-width: 50px;
-                          " src=3D"https://example.com/link/5" alt=3D"Text =
-8" width=3D"50" height=3D"34"> </a></td>
+                          " src=3D"https://example.com/link/5" alt=3D"Icon =
+Envelope" width=3D"50" height=3D"34"> </a></td>
            <td class=3D"primary-background-color" style=3D"
                         background-color: #333366;
                         vertical-align: middle;
@@ -1033,7 +1033,7 @@ top-left-radius: 18px;border-top-right-radius: 18px;padding: 20px 20px 10px=
  10px;" width=3D"100%">
                             <p id=3D"campaign-from-label-id" class=3D"prima=
 ry-font-color" style=3D"text-align:left;font-size: 18px; margin: 0;margin-t=
-op: 3px;color: #333366;">FROM: <b><span id=3D"campaign-from-span-id">Text 9=
+op: 3px;color: #333366;">FROM: <b><span id=3D"campaign-from-span-id">Text 7=
 </span></b></p>
                            </td>
                           </tr>
@@ -1044,9 +1044,9 @@ tyle=3D"padding-left:10px;">
 ;text-align:left; min-height: 60px;padding-bottom:10px;" class=3D"img-conta=
 iner">
                              <a id=3D"ra-representative-href-id" href=3D"" =
-tabindex=3D"0" title=3D"Text 10" target=3D"_blank"> <img id=3D"campaign-rep=
-resentative-image-src-id" alt=3D"Text 11" src=3D"cid:image-1@example.com"><=
-/a>
+tabindex=3D"0" title=3D"Please visit this website for more info." target=3D=
+"_blank"> <img id=3D"campaign-representative-image-src-id" alt=3D"campaign"=
+ src=3D"cid:image-1@example.com"></a>
                             </div>
                            </td>
                           </tr>
@@ -1070,8 +1070,8 @@ primary-font-color" style=3D"color: #333366;text-decoration:none !important=
 ont-size:16px;"> =E2=9D=AF</span> </a></b></p>
                              <a id=3D"campaign-ridealong-image-href-id" hre=
 f=3D"https://example.com/link/8"><img id=3D"campaign-ridealong-image-src-id=
-" style=3D"width: 300px;" src=3D"cid:image-2@example.com" alt=3D"Text 12"><=
-/a>
+" style=3D"width: 300px;" src=3D"cid:image-2@example.com" alt=3D"RideAlong =
+image"></a>
                             </td>
                            </tr>
                           </tbody>
@@ -1123,7 +1123,7 @@ e=3D"font-size:16px;"> =E2=9D=AF</span> </a></b></p>
                              <a id=3D"campaign-ridealong-image-href-id-seco=
 ndary" href=3D"https://example.com/link/8"> <img id=3D"campaign-ridealong-i=
 mage-src-id-secondary" style=3D"mso-hide:all;max-width: 300px" src=3D"cid:i=
-mage-2@example.com" alt=3D"Text 13"> </a>
+mage-2@example.com" alt=3D"RideAlong"> </a>
                             </td>
                            </tr>
                           </tbody>
@@ -1216,8 +1216,8 @@ top-left-radius: 18px;border-top-right-radius: 18px;padding: 20px 20px 10px=
  10px;" width=3D"100%">
                             <p id=3D"campaign-from-label-id" class=3D"prima=
 ry-font-color" style=3D"text-align:left;font-size: 18px; margin: 0;margin-t=
-op: 3px;color: #333366;">FROM: <b><span id=3D"campaign-from-span-id">Text 1=
-4</span></b></p>
+op: 3px;color: #333366;">FROM: <b><span id=3D"campaign-from-span-id">Text 8=
+</span></b></p>
                            </td>
                           </tr>
                           <tr align=3D"left" class=3D"dark-mode-section">
@@ -1227,9 +1227,9 @@ tyle=3D"padding-left:10px;">
 ;text-align:left; min-height: 60px;padding-bottom:10px;" class=3D"img-conta=
 iner">
                              <a id=3D"ra-representative-href-id" href=3D"" =
-tabindex=3D"0" title=3D"Text 10" target=3D"_blank"> <img id=3D"campaign-rep=
-resentative-image-src-id" alt=3D"Text 11" src=3D"cid:image-3@example.com"><=
-/a>
+tabindex=3D"0" title=3D"Please visit this website for more info." target=3D=
+"_blank"> <img id=3D"campaign-representative-image-src-id" alt=3D"campaign"=
+ src=3D"cid:image-3@example.com"></a>
                             </div>
                            </td>
                           </tr>
@@ -1253,8 +1253,8 @@ primary-font-color" style=3D"color: #333366;text-decoration:none !important=
 ont-size:16px;"> =E2=9D=AF</span> </a></b></p>
                              <a id=3D"campaign-ridealong-image-href-id" hre=
 f=3D"https://example.com/link/10"><img id=3D"campaign-ridealong-image-src-i=
-d" style=3D"width: 300px;" src=3D"cid:image-4@example.com" alt=3D"Text 12">=
-</a>
+d" style=3D"width: 300px;" src=3D"cid:image-4@example.com" alt=3D"RideAlong=
+ image"></a>
                             </td>
                            </tr>
                           </tbody>
@@ -1285,8 +1285,8 @@ pacing=3D"0">
                               <td id=3D"em-img" style=3D"padding-right: 10p=
 x;"><a id=3D"link-email-image" href=3D"https://example.com/link/11" style=
 =3D"text-decoration:none !important;"> <img class=3D"img-dark-mode" src=3D"=
-https://example.com/link/12" alt=3D"Text 15" width=3D"40" height=3D"40"></a=
-></td>
+https://example.com/link/12" alt=3D"share email" width=3D"40" height=3D"40"=
+></a></td>
                               <td id=3D"em" style=3D"padding-right: 30px;">=
 <a id=3D"link-email-href-id" href=3D"https://example.com/link/11" class=3D"=
 linkable-text" style=3D"white-space: nowrap;text-decoration:none !important=
@@ -1294,8 +1294,8 @@ linkable-text" style=3D"white-space: nowrap;text-decoration:none !important=
                               <td id=3D"sms-img" style=3D"padding-right: 10=
 px;"><a id=3D"link-sms-image" href=3D"https://example.com/link/13" style=3D=
 "text-decoration:none !important;"> <img class=3D"img-dark-mode" src=3D"htt=
-ps://example.com/link/14" alt=3D"Text 16" width=3D"40" height=3D"40"></a></=
-td>
+ps://example.com/link/14" alt=3D"share text" width=3D"40" height=3D"40"></a=
+></td>
                               <td id=3D"sms" style=3D"padding-right: 30px;"=
 ><a id=3D"link-sms-href" href=3D"https://example.com/link/13" class=3D"link=
 able-text" style=3D"white-space: nowrap;text-decoration:none !important;col=
@@ -1304,7 +1304,7 @@ or:#000000;-webkit-text-fill-color: #000000;">Text</a></td>
 x;"><a id=3D"link-facebook-image" href=3D"https://example.com/link/15" styl=
 e=3D"text-decoration:none !important;"><img class=3D"img-dark-mode" src=3D"=
 https://example.com/link/16" style=3D" width: 40px; height: 40px;" width=3D=
-"40" height=3D"40" alt=3D"Text 17"></a></td>
+"40" height=3D"40" alt=3D"share facebook"></a></td>
                               <td id=3D"fb" style=3D"padding-right: 30px;">=
 <a id=3D"link-facebook-href" href=3D"https://example.com/link/15" class=3D"=
 linkable-text" style=3D"white-space: nowrap;text-decoration:none !important=
@@ -1313,7 +1313,7 @@ linkable-text" style=3D"white-space: nowrap;text-decoration:none !important=
 x;"><a id=3D"link-twitter-image" href=3D"https://example.com/link/17" style=
 =3D"text-decoration:none !important;"> <img class=3D"img-dark-mode" src=3D"=
 https://example.com/link/18" width=3D"40" height=3D"40" style=3D" width: 40=
-px; height: 40px;" alt=3D"Text 18"></a></td>
+px; height: 40px;" alt=3D"share x"></a></td>
                               <td id=3D"tw"><a id=3D"link-twitter-href" hre=
 f=3D"https://example.com/link/17" class=3D"linkable-text" style=3D"white-sp=
 ace: nowrap;text-decoration:none !important;color:#000000;-webkit-text-fill=
@@ -1347,7 +1347,7 @@ e=3D"font-size:16px;"> =E2=9D=AF</span> </a></b></p>
                              <a id=3D"campaign-ridealong-image-href-id-seco=
 ndary" href=3D"https://example.com/link/10"> <img id=3D"campaign-ridealong-=
 image-src-id-secondary" style=3D"mso-hide:all;max-width: 300px" src=3D"cid:=
-image-4@example.com" alt=3D"Text 13"> </a>
+image-4@example.com" alt=3D"RideAlong"> </a>
                             </td>
                            </tr>
                           </tbody>
@@ -1386,8 +1386,8 @@ yle=3D"mso-hide:all;padding-right: 10px; padding-left: 10px; padding-bottom=
 : 20px;text-align:left !important;"><a id=3D"link-email-image-id-secondary"=
  href=3D"https://example.com/link/11" style=3D"text-decoration:none !import=
 ant;text-align:left !important;"> <img class=3D"img-dark-mode" src=3D"https=
-://example.com/link/12" alt=3D"Text 15" width=3D"40" height=3D"40"></a></td=
->
+://example.com/link/12" alt=3D"share email" width=3D"40" height=3D"40"></a>=
+</td>
                               <td id=3D"em-secondary" align=3D"left" style=
 =3D"mso-hide:all;padding-right: 30px; padding-bottom: 20px;text-align:left =
 !important;"><a id=3D"link-email-href-id-secondary" href=3D"https://example=
@@ -1399,7 +1399,7 @@ tyle=3D"mso-hide:all;padding-right: 10px; padding-bottom: 20px;text-align:l=
 eft !important;"><a id=3D"link-sms-image-id-secondary" href=3D"https://exam=
 ple.com/link/13" style=3D"text-decoration:none !important;text-align:left !=
 important;"><img class=3D"img-dark-mode" src=3D"https://example.com/link/14=
-" alt=3D"Text 16" width=3D"40" height=3D"40"></a></td>
+" alt=3D"share text" width=3D"40" height=3D"40"></a></td>
                               <td id=3D"sms-secondary" align=3D"left" style=
 =3D"mso-hide:all;padding-right: 30px; padding-bottom: 20px;text-align:left =
 !important;"><a id=3D"link-sms-href-id-secondary" href=3D"https://example.c=
@@ -1414,8 +1414,8 @@ yle=3D"mso-hide:all;padding-right: 10px;padding-left: 10px;text-align:left =
 !important;"><a id=3D"link-facebook-image-secondary" href=3D"https://exampl=
 e.com/link/15" style=3D"text-decoration:none !important;text-align:left !im=
 portant;"><img class=3D"img-dark-mode" src=3D"https://example.com/link/16" =
-alt=3D"Text 17" width=3D"40" height=3D"40" style=3D"mso-hide:all; width: 40=
-px; height: 40px;"></a></td>
+alt=3D"share facebook" width=3D"40" height=3D"40" style=3D"mso-hide:all; wi=
+dth: 40px; height: 40px;"></a></td>
                               <td id=3D"fb-secondary" align=3D"left" style=
 =3D"mso-hide:all;padding-right: 30px;text-align:left !important;"><a id=3D"=
 link-facebook-href-secondary" href=3D"https://example.com/link/15" class=3D=
@@ -1425,7 +1425,7 @@ t;color:#000000;-webkit-text-fill-color: #000000;">Facebook</a></td>
 yle=3D"mso-hide:all;padding-right: 10px;text-align:left !important;"><a id=
 =3D"link-twitter-image-secondary" href=3D"https://example.com/link/17" styl=
 e=3D"text-decoration:none !important;text-align:left !important;"><img clas=
-s=3D"img-dark-mode" src=3D"https://example.com/link/18" alt=3D"Text 18" wid=
+s=3D"img-dark-mode" src=3D"https://example.com/link/18" alt=3D"share x" wid=
 th=3D"40" height=3D"40" style=3D"mso-hide:all; width: 40px; height: 40px;">=
 </a></td>
                               <td id=3D"tw-secondary" align=3D"left" style=
@@ -1498,8 +1498,8 @@ top-left-radius: 18px;border-top-right-radius: 18px;padding: 20px 20px 10px=
  10px;" width=3D"100%">
                             <p id=3D"campaign-from-label-id" class=3D"prima=
 ry-font-color" style=3D"text-align:left;font-size: 18px; margin: 0;margin-t=
-op: 3px;color: #333366;">FROM: <b><span id=3D"campaign-from-span-id">Text 1=
-9</span></b></p>
+op: 3px;color: #333366;">FROM: <b><span id=3D"campaign-from-span-id">Text 9=
+</span></b></p>
                            </td>
                           </tr>
                           <tr align=3D"left" class=3D"dark-mode-section">
@@ -1509,9 +1509,9 @@ tyle=3D"padding-left:10px;">
 ;text-align:left; min-height: 60px;padding-bottom:10px;" class=3D"img-conta=
 iner">
                              <a id=3D"ra-representative-href-id" href=3D"" =
-tabindex=3D"0" title=3D"Text 10" target=3D"_blank"> <img id=3D"campaign-rep=
-resentative-image-src-id" alt=3D"Text 11" src=3D"cid:image-5@example.com"><=
-/a>
+tabindex=3D"0" title=3D"Please visit this website for more info." target=3D=
+"_blank"> <img id=3D"campaign-representative-image-src-id" alt=3D"campaign"=
+ src=3D"cid:image-5@example.com"></a>
                             </div>
                            </td>
                           </tr>
@@ -1535,8 +1535,8 @@ t;">Learn more about your mail <span class=3D"primary-font-color" style=3D"=
 font-size:16px;"> =E2=9D=AF</span> </a></b></p>
                              <a id=3D"campaign-ridealong-image-href-id" hre=
 f=3D"https://example.com/link/20"><img id=3D"campaign-ridealong-image-src-i=
-d" style=3D"width: 300px;" src=3D"cid:image-6@example.com" alt=3D"Text 12">=
-</a>
+d" style=3D"width: 300px;" src=3D"cid:image-6@example.com" alt=3D"RideAlong=
+ image"></a>
                             </td>
                            </tr>
                           </tbody>
@@ -1567,8 +1567,8 @@ pacing=3D"0">
                               <td id=3D"em-img" style=3D"padding-right: 10p=
 x;"><a id=3D"link-email-image" href=3D"https://example.com/link/21" style=
 =3D"text-decoration:none !important;"> <img class=3D"img-dark-mode" src=3D"=
-https://example.com/link/12" alt=3D"Text 15" width=3D"40" height=3D"40"></a=
-></td>
+https://example.com/link/12" alt=3D"share email" width=3D"40" height=3D"40"=
+></a></td>
                               <td id=3D"em" style=3D"padding-right: 30px;">=
 <a id=3D"link-email-href-id" href=3D"https://example.com/link/21" class=3D"=
 linkable-text" style=3D"white-space: nowrap;text-decoration:none !important=
@@ -1576,8 +1576,8 @@ linkable-text" style=3D"white-space: nowrap;text-decoration:none !important=
                               <td id=3D"sms-img" style=3D"padding-right: 10=
 px;"><a id=3D"link-sms-image" href=3D"https://example.com/link/22" style=3D=
 "text-decoration:none !important;"> <img class=3D"img-dark-mode" src=3D"htt=
-ps://example.com/link/14" alt=3D"Text 16" width=3D"40" height=3D"40"></a></=
-td>
+ps://example.com/link/14" alt=3D"share text" width=3D"40" height=3D"40"></a=
+></td>
                               <td id=3D"sms" style=3D"padding-right: 30px;"=
 ><a id=3D"link-sms-href" href=3D"https://example.com/link/22" class=3D"link=
 able-text" style=3D"white-space: nowrap;text-decoration:none !important;col=
@@ -1586,7 +1586,7 @@ or:#000000;-webkit-text-fill-color: #000000;">Text</a></td>
 x;"><a id=3D"link-facebook-image" href=3D"https://example.com/link/23" styl=
 e=3D"text-decoration:none !important;"><img class=3D"img-dark-mode" src=3D"=
 https://example.com/link/16" style=3D" width: 40px; height: 40px;" width=3D=
-"40" height=3D"40" alt=3D"Text 17"></a></td>
+"40" height=3D"40" alt=3D"share facebook"></a></td>
                               <td id=3D"fb" style=3D"padding-right: 30px;">=
 <a id=3D"link-facebook-href" href=3D"https://example.com/link/23" class=3D"=
 linkable-text" style=3D"white-space: nowrap;text-decoration:none !important=
@@ -1595,7 +1595,7 @@ linkable-text" style=3D"white-space: nowrap;text-decoration:none !important=
 x;"><a id=3D"link-twitter-image" href=3D"https://example.com/link/24" style=
 =3D"text-decoration:none !important;"> <img class=3D"img-dark-mode" src=3D"=
 https://example.com/link/18" width=3D"40" height=3D"40" style=3D" width: 40=
-px; height: 40px;" alt=3D"Text 18"></a></td>
+px; height: 40px;" alt=3D"share x"></a></td>
                               <td id=3D"tw"><a id=3D"link-twitter-href" hre=
 f=3D"https://example.com/link/24" class=3D"linkable-text" style=3D"white-sp=
 ace: nowrap;text-decoration:none !important;color:#000000;-webkit-text-fill=
@@ -1629,7 +1629,7 @@ le=3D"font-size:16px;"> =E2=9D=AF</span> </a></b></p>
                              <a id=3D"campaign-ridealong-image-href-id-seco=
 ndary" href=3D"https://example.com/link/20"> <img id=3D"campaign-ridealong-=
 image-src-id-secondary" style=3D"mso-hide:all;max-width: 300px" src=3D"cid:=
-image-6@example.com" alt=3D"Text 13"> </a>
+image-6@example.com" alt=3D"RideAlong"> </a>
                             </td>
                            </tr>
                           </tbody>
@@ -1668,8 +1668,8 @@ yle=3D"mso-hide:all;padding-right: 10px; padding-left: 10px; padding-bottom=
 : 20px;text-align:left !important;"><a id=3D"link-email-image-id-secondary"=
  href=3D"https://example.com/link/21" style=3D"text-decoration:none !import=
 ant;text-align:left !important;"> <img class=3D"img-dark-mode" src=3D"https=
-://example.com/link/12" alt=3D"Text 15" width=3D"40" height=3D"40"></a></td=
->
+://example.com/link/12" alt=3D"share email" width=3D"40" height=3D"40"></a>=
+</td>
                               <td id=3D"em-secondary" align=3D"left" style=
 =3D"mso-hide:all;padding-right: 30px; padding-bottom: 20px;text-align:left =
 !important;"><a id=3D"link-email-href-id-secondary" href=3D"https://example=
@@ -1681,7 +1681,7 @@ tyle=3D"mso-hide:all;padding-right: 10px; padding-bottom: 20px;text-align:l=
 eft !important;"><a id=3D"link-sms-image-id-secondary" href=3D"https://exam=
 ple.com/link/22" style=3D"text-decoration:none !important;text-align:left !=
 important;"><img class=3D"img-dark-mode" src=3D"https://example.com/link/14=
-" alt=3D"Text 16" width=3D"40" height=3D"40"></a></td>
+" alt=3D"share text" width=3D"40" height=3D"40"></a></td>
                               <td id=3D"sms-secondary" align=3D"left" style=
 =3D"mso-hide:all;padding-right: 30px; padding-bottom: 20px;text-align:left =
 !important;"><a id=3D"link-sms-href-id-secondary" href=3D"https://example.c=
@@ -1696,8 +1696,8 @@ yle=3D"mso-hide:all;padding-right: 10px;padding-left: 10px;text-align:left =
 !important;"><a id=3D"link-facebook-image-secondary" href=3D"https://exampl=
 e.com/link/23" style=3D"text-decoration:none !important;text-align:left !im=
 portant;"><img class=3D"img-dark-mode" src=3D"https://example.com/link/16" =
-alt=3D"Text 17" width=3D"40" height=3D"40" style=3D"mso-hide:all; width: 40=
-px; height: 40px;"></a></td>
+alt=3D"share facebook" width=3D"40" height=3D"40" style=3D"mso-hide:all; wi=
+dth: 40px; height: 40px;"></a></td>
                               <td id=3D"fb-secondary" align=3D"left" style=
 =3D"mso-hide:all;padding-right: 30px;text-align:left !important;"><a id=3D"=
 link-facebook-href-secondary" href=3D"https://example.com/link/23" class=3D=
@@ -1707,7 +1707,7 @@ t;color:#000000;-webkit-text-fill-color: #000000;">Facebook</a></td>
 yle=3D"mso-hide:all;padding-right: 10px;text-align:left !important;"><a id=
 =3D"link-twitter-image-secondary" href=3D"https://example.com/link/24" styl=
 e=3D"text-decoration:none !important;text-align:left !important;"><img clas=
-s=3D"img-dark-mode" src=3D"https://example.com/link/18" alt=3D"Text 18" wid=
+s=3D"img-dark-mode" src=3D"https://example.com/link/18" alt=3D"share x" wid=
 th=3D"40" height=3D"40" style=3D"mso-hide:all; width: 40px; height: 40px;">=
 </a></td>
                               <td id=3D"tw-secondary" align=3D"left" style=
@@ -1780,7 +1780,7 @@ top-left-radius: 18px;border-top-right-radius: 18px;padding: 20px 20px 10px=
  10px;" width=3D"100%">
                             <p id=3D"campaign-from-label-id" class=3D"prima=
 ry-font-color" style=3D"text-align:left;font-size: 18px; margin: 0;margin-t=
-op: 3px;color: #333366;">FROM: <b><span id=3D"campaign-from-span-id">Text 2=
+op: 3px;color: #333366;">FROM: <b><span id=3D"campaign-from-span-id">Text 1=
 0</span></b></p>
                            </td>
                           </tr>
@@ -1791,9 +1791,9 @@ tyle=3D"padding-left:10px;">
 ;text-align:left; min-height: 60px;padding-bottom:10px;" class=3D"img-conta=
 iner">
                              <a id=3D"ra-representative-href-id" href=3D"" =
-tabindex=3D"0" title=3D"Text 10" target=3D"_blank"> <img id=3D"campaign-rep=
-resentative-image-src-id" alt=3D"Text 11" src=3D"cid:image-7@example.com"><=
-/a>
+tabindex=3D"0" title=3D"Please visit this website for more info." target=3D=
+"_blank"> <img id=3D"campaign-representative-image-src-id" alt=3D"campaign"=
+ src=3D"cid:image-7@example.com"></a>
                             </div>
                            </td>
                           </tr>
@@ -1817,8 +1817,8 @@ t;">Learn more about your mail <span class=3D"primary-font-color" style=3D"=
 font-size:16px;"> =E2=9D=AF</span> </a></b></p>
                              <a id=3D"campaign-ridealong-image-href-id" hre=
 f=3D"https://example.com/link/26"><img id=3D"campaign-ridealong-image-src-i=
-d" style=3D"width: 300px;" src=3D"cid:image-8@example.com" alt=3D"Text 12">=
-</a>
+d" style=3D"width: 300px;" src=3D"cid:image-8@example.com" alt=3D"RideAlong=
+ image"></a>
                             </td>
                            </tr>
                           </tbody>
@@ -1849,8 +1849,8 @@ pacing=3D"0">
                               <td id=3D"em-img" style=3D"padding-right: 10p=
 x;"><a id=3D"link-email-image" href=3D"https://example.com/link/27" style=
 =3D"text-decoration:none !important;"> <img class=3D"img-dark-mode" src=3D"=
-https://example.com/link/12" alt=3D"Text 15" width=3D"40" height=3D"40"></a=
-></td>
+https://example.com/link/12" alt=3D"share email" width=3D"40" height=3D"40"=
+></a></td>
                               <td id=3D"em" style=3D"padding-right: 30px;">=
 <a id=3D"link-email-href-id" href=3D"https://example.com/link/27" class=3D"=
 linkable-text" style=3D"white-space: nowrap;text-decoration:none !important=
@@ -1858,8 +1858,8 @@ linkable-text" style=3D"white-space: nowrap;text-decoration:none !important=
                               <td id=3D"sms-img" style=3D"padding-right: 10=
 px;"><a id=3D"link-sms-image" href=3D"https://example.com/link/28" style=3D=
 "text-decoration:none !important;"> <img class=3D"img-dark-mode" src=3D"htt=
-ps://example.com/link/14" alt=3D"Text 16" width=3D"40" height=3D"40"></a></=
-td>
+ps://example.com/link/14" alt=3D"share text" width=3D"40" height=3D"40"></a=
+></td>
                               <td id=3D"sms" style=3D"padding-right: 30px;"=
 ><a id=3D"link-sms-href" href=3D"https://example.com/link/28" class=3D"link=
 able-text" style=3D"white-space: nowrap;text-decoration:none !important;col=
@@ -1868,7 +1868,7 @@ or:#000000;-webkit-text-fill-color: #000000;">Text</a></td>
 x;"><a id=3D"link-facebook-image" href=3D"https://example.com/link/29" styl=
 e=3D"text-decoration:none !important;"><img class=3D"img-dark-mode" src=3D"=
 https://example.com/link/16" style=3D" width: 40px; height: 40px;" width=3D=
-"40" height=3D"40" alt=3D"Text 17"></a></td>
+"40" height=3D"40" alt=3D"share facebook"></a></td>
                               <td id=3D"fb" style=3D"padding-right: 30px;">=
 <a id=3D"link-facebook-href" href=3D"https://example.com/link/29" class=3D"=
 linkable-text" style=3D"white-space: nowrap;text-decoration:none !important=
@@ -1877,7 +1877,7 @@ linkable-text" style=3D"white-space: nowrap;text-decoration:none !important=
 x;"><a id=3D"link-twitter-image" href=3D"https://example.com/link/30" style=
 =3D"text-decoration:none !important;"> <img class=3D"img-dark-mode" src=3D"=
 https://example.com/link/18" width=3D"40" height=3D"40" style=3D" width: 40=
-px; height: 40px;" alt=3D"Text 18"></a></td>
+px; height: 40px;" alt=3D"share x"></a></td>
                               <td id=3D"tw"><a id=3D"link-twitter-href" hre=
 f=3D"https://example.com/link/30" class=3D"linkable-text" style=3D"white-sp=
 ace: nowrap;text-decoration:none !important;color:#000000;-webkit-text-fill=
@@ -1911,7 +1911,7 @@ le=3D"font-size:16px;"> =E2=9D=AF</span> </a></b></p>
                              <a id=3D"campaign-ridealong-image-href-id-seco=
 ndary" href=3D"https://example.com/link/26"> <img id=3D"campaign-ridealong-=
 image-src-id-secondary" style=3D"mso-hide:all;max-width: 300px" src=3D"cid:=
-image-8@example.com" alt=3D"Text 13"> </a>
+image-8@example.com" alt=3D"RideAlong"> </a>
                             </td>
                            </tr>
                           </tbody>
@@ -1950,8 +1950,8 @@ yle=3D"mso-hide:all;padding-right: 10px; padding-left: 10px; padding-bottom=
 : 20px;text-align:left !important;"><a id=3D"link-email-image-id-secondary"=
  href=3D"https://example.com/link/27" style=3D"text-decoration:none !import=
 ant;text-align:left !important;"> <img class=3D"img-dark-mode" src=3D"https=
-://example.com/link/12" alt=3D"Text 15" width=3D"40" height=3D"40"></a></td=
->
+://example.com/link/12" alt=3D"share email" width=3D"40" height=3D"40"></a>=
+</td>
                               <td id=3D"em-secondary" align=3D"left" style=
 =3D"mso-hide:all;padding-right: 30px; padding-bottom: 20px;text-align:left =
 !important;"><a id=3D"link-email-href-id-secondary" href=3D"https://example=
@@ -1963,7 +1963,7 @@ tyle=3D"mso-hide:all;padding-right: 10px; padding-bottom: 20px;text-align:l=
 eft !important;"><a id=3D"link-sms-image-id-secondary" href=3D"https://exam=
 ple.com/link/28" style=3D"text-decoration:none !important;text-align:left !=
 important;"><img class=3D"img-dark-mode" src=3D"https://example.com/link/14=
-" alt=3D"Text 16" width=3D"40" height=3D"40"></a></td>
+" alt=3D"share text" width=3D"40" height=3D"40"></a></td>
                               <td id=3D"sms-secondary" align=3D"left" style=
 =3D"mso-hide:all;padding-right: 30px; padding-bottom: 20px;text-align:left =
 !important;"><a id=3D"link-sms-href-id-secondary" href=3D"https://example.c=
@@ -1978,8 +1978,8 @@ yle=3D"mso-hide:all;padding-right: 10px;padding-left: 10px;text-align:left =
 !important;"><a id=3D"link-facebook-image-secondary" href=3D"https://exampl=
 e.com/link/29" style=3D"text-decoration:none !important;text-align:left !im=
 portant;"><img class=3D"img-dark-mode" src=3D"https://example.com/link/16" =
-alt=3D"Text 17" width=3D"40" height=3D"40" style=3D"mso-hide:all; width: 40=
-px; height: 40px;"></a></td>
+alt=3D"share facebook" width=3D"40" height=3D"40" style=3D"mso-hide:all; wi=
+dth: 40px; height: 40px;"></a></td>
                               <td id=3D"fb-secondary" align=3D"left" style=
 =3D"mso-hide:all;padding-right: 30px;text-align:left !important;"><a id=3D"=
 link-facebook-href-secondary" href=3D"https://example.com/link/29" class=3D=
@@ -1989,7 +1989,7 @@ t;color:#000000;-webkit-text-fill-color: #000000;">Facebook</a></td>
 yle=3D"mso-hide:all;padding-right: 10px;text-align:left !important;"><a id=
 =3D"link-twitter-image-secondary" href=3D"https://example.com/link/30" styl=
 e=3D"text-decoration:none !important;text-align:left !important;"><img clas=
-s=3D"img-dark-mode" src=3D"https://example.com/link/18" alt=3D"Text 18" wid=
+s=3D"img-dark-mode" src=3D"https://example.com/link/18" alt=3D"share x" wid=
 th=3D"40" height=3D"40" style=3D"mso-hide:all; width: 40px; height: 40px;">=
 </a></td>
                               <td id=3D"tw-secondary" align=3D"left" style=
@@ -2078,7 +2078,7 @@ tyle=3D"padding-left:10px;">
 ;text-align:left; min-height: 60px;padding-top:15px;padding-bottom:10px;" c=
 lass=3D"img-container">
                              <img id=3D"mailpiece-image-src-id" style=3D"pa=
-dding-top:15px;" src=3D"cid:image-9@example.com" alt=3D"Text 21">
+dding-top:15px;" src=3D"cid:image-9@example.com" alt=3D"Mailpiece Image">
                             </div>
                            </td>
                           </tr>
@@ -2139,7 +2139,7 @@ dding-top:15px;" src=3D"cid:image-9@example.com" alt=3D"Text 21">
                             font-size: 22px;
                             vertical-align: middle;
                             display: inline;
-                          ">Text 22</h2>
+                          ">Text 11</h2>
             </td>
             <td align=3D"right" class=3D"secondary-background-color" style=
 =3D"
@@ -2237,7 +2237,7 @@ left-radius: 18px;border-top-right-radius: 18px;padding: 20px 20px 10px 10p=
 x;" width=3D"100%">
                         <p id=3D"campaign-from-label-id" class=3D"primary-f=
 ont-color" style=3D"text-align:left;font-size: 18px; margin: 0;margin-top: =
-3px;color: #333366;">FROM: <b><span id=3D"campaign-from-span-id">Text 23</s=
+3px;color: #333366;">FROM: <b><span id=3D"campaign-from-span-id">Text 12</s=
 pan></b></p>
                        </td>
                       </tr>
@@ -2248,8 +2248,9 @@ pan></b></p>
 t-align:left; min-height: 60px;padding-bottom:10px;" class=3D"img-container=
 ">
                          <a id=3D"ra-representative-href-id" href=3D"" tabi=
-ndex=3D"0" title=3D"Text 10" target=3D"_blank"> <img src=3D"cid:image-10@ex=
-ample.com" id=3D"campaign-representative-image-src-id" alt=3D"Text 11"></a>
+ndex=3D"0" title=3D"Please visit this website for more info." target=3D"_bl=
+ank"> <img src=3D"cid:image-10@example.com" id=3D"campaign-representative-i=
+mage-src-id" alt=3D"campaign"></a>
                         </div>
                        </td>
                       </tr>
@@ -2272,8 +2273,8 @@ t your mail <span class=3D"primary-font-color" style=3D"font-size:16px;"> =
 =E2=9D=AF</span> </a></b></p>
                          <a id=3D"campaign-ridealong-image-href-id" href=3D=
 "https://example.com/link/32"><img id=3D"campaign-ridealong-image-src-id" s=
-tyle=3D"width: 300px;" src=3D"cid:image-11@example.com" alt=3D"Text 13"></a=
->
+tyle=3D"width: 300px;" src=3D"cid:image-11@example.com" alt=3D"RideAlong"><=
+/a>
                         </td>
                        </tr>
                       </tbody>
@@ -2300,7 +2301,7 @@ r" style=3D"font-size:16px;"> =E2=9D=AF</span> </picture></a></b></p>
                          <a id=3D"campaign-ridealong-image-href-id-secondar=
 y" href=3D"https://example.com/link/32"> <img id=3D"campaign-ridealong-imag=
 e-src-id-secondary" style=3D"mso-hide:all;max-width: 300px" src=3D"cid:imag=
-e-11@example.com" alt=3D"Text 13"> </a>
+e-11@example.com" alt=3D"RideAlong"> </a>
                         </td>
                        </tr>
                       </tbody>
@@ -2357,8 +2358,8 @@ ackground-color" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=
 rtant;
                             width: 46px !important;
                             max-width: 46px;
-                          " alt=3D"Text 24" width=3D"46" height=3D"36"> </a=
-></td>
+                          " alt=3D"Package Icon" width=3D"46" height=3D"36"=
+> </a></td>
            <td class=3D"primary-background-color" style=3D"
                         background-color: #333366;
                         vertical-align: middle;
@@ -2514,7 +2515,7 @@ bgcolor=3D""></td>
           <tr>
            <td align=3D"center" style=3D"margin: 0 auto"><img id=3D"footer-=
 banner-img-id" style=3D"width: 100%" src=3D"https://example.com/link/36" al=
-t=3D"Text 25"></td>
+t=3D"footer banner"></td>
           </tr>
           <tr>
            <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content" =
