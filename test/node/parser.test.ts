@@ -3,9 +3,11 @@
 
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { elementById } from "../../src/parsers/html.ts";
 import { parseMessage, parseRaw, readMessage } from "../../src/parsers/registry.ts";
 import {
   digestDate,
+  PACKAGE_SECTIONS,
   REQUIRED_ANCHORS,
   SIGNATURE,
   trackingUrl,
@@ -81,24 +83,27 @@ describe("usps-informed-delivery parser, one test per fixture", () => {
   });
 
   it("ride-along: scans shown in ride-along blocks are pieces, with the sender caption", async () => {
-    const digest = await digestOf("ride-along");
-    expect(digest.date).toBe("2026-11-13");
-    expect(digest.packages).toEqual([]);
-    expect(digest.mailpieces.map((m) => [m.image?.contentId, m.senderText])).toEqual([
-      ["image-1@example.com", "Text 9"],
-      ["image-3@example.com", "Text 14"],
-      ["image-5@example.com", "Text 19"],
-      ["image-7@example.com", "Text 20"],
-      ["image-9@example.com", undefined],
-      ["image-10@example.com", "Text 23"],
-    ]);
-    // The advertisement images (the even ids) are not pieces.
-    expect(digest.mailpieces.every((m) => m.image?.bytes.length === 141)).toBe(true);
+    // The advertisement images (the even ids up to 8) are not pieces.
+    expect(await digestOf("ride-along")).toEqual({
+      date: "2026-11-13",
+      mailpieces: [
+        piece(1, "Text 7"),
+        piece(3, "Text 8"),
+        piece(5, "Text 9"),
+        piece(7, "Text 10"),
+        piece(9),
+        piece(10, "Text 12"),
+      ],
+      packages: [],
+    });
   });
 
   it("ten-or-more-pieces: keeps all 12, in order", async () => {
-    const digest = await digestOf("ten-or-more-pieces");
-    expect(digest.mailpieces).toEqual(Array.from({ length: 12 }, (_, i) => piece(i + 1)));
+    expect(await digestOf("ten-or-more-pieces")).toEqual({
+      date: "2026-06-06",
+      mailpieces: Array.from({ length: 12 }, (_, i) => piece(i + 1)),
+      packages: [],
+    });
   });
 
   it("no-image-piece: marks the piece, keeps the others", async () => {
@@ -153,6 +158,17 @@ describe("guards against drift and bad input", () => {
     }
   });
 
+  it("requires every package section when there are packages, so no status is wrong", async () => {
+    for (const { id } of PACKAGE_SECTIONS) {
+      const rename = (h: string) => h.replaceAll(`id="${id}"`, 'id="renamed"');
+      expect(uspsInformedDelivery.parse(await message("packages-only", rename))).toEqual({
+        kind: "unrecognized",
+        reason: `missing anchor: ${id}`,
+      });
+      expect(uspsInformedDelivery.parse(await message("ordinary-day", rename)).kind).toBe("digest");
+    }
+  });
+
   it("refuses a digest whose piece count disagrees with the one USPS states", async () => {
     const m = await message("ordinary-day", (h) =>
       h.replace(/(id="bg-total-mailpieces"[^>]*>\s*)3/, "$14"),
@@ -186,7 +202,10 @@ describe("guards against drift and bad input", () => {
   it("reads an expected date and a section's status for a package", async () => {
     const m = await message("packages-only", (h) =>
       h
+        // Swap the two sections, so the package sits in "soon" and all four are present.
+        .replace('id="soon-package-div"', 'id="swap"')
         .replace('id="awaiting-sender-package-div"', 'id="soon-package-div"')
+        .replace('id="swap"', 'id="awaiting-sender-package-div"')
         .replace(
           /(id="pra-tracking-number-id"[\s\S]*?<\/p>)/,
           '$1<p id="pra-expected-delivery-date">Monday, May 25</p>',
@@ -219,6 +238,15 @@ describe("guards against drift and bad input", () => {
       const { result } = await parseRaw(raw);
       expect(result.kind).toBe("unrecognized");
     }
+  });
+});
+
+describe("elementById", () => {
+  it("ends a void element at its own tag", () => {
+    const html = '<p><img id="a" src="x"><img id="b"></p><img>';
+    const found = elementById(html, "a");
+    expect(found?.inner).toBe("");
+    expect(html.slice(found?.end)).toBe('<img id="b"></p><img>');
   });
 });
 

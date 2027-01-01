@@ -47,8 +47,14 @@ function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+/** Elements that never have a closing tag, so there is nothing to look for. */
+const VOID = new Set(
+  "area base br col embed hr img input link meta param source track wbr".split(" "),
+);
+
 /** The element at a given opening tag, closed by matching tags of the same name. */
 function elementAt(html: string, tag: string, start: number, open: string): Element {
+  if (VOID.has(tag)) return { tag, open, inner: "", start, end: start + open.length };
   const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, "gi");
   re.lastIndex = start + open.length;
   let depth = 1;

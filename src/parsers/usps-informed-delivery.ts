@@ -29,11 +29,16 @@ export const REQUIRED_ANCHORS = [
   "mailpiece-div-id",
 ] as const;
 
-/** Package sections, in the order the digest shows them, and the status each one means. */
-const PACKAGE_SECTIONS = [
+/**
+ * Package sections, in the order the digest shows them, and the status each one means. A
+ * digest with packages must have them all: a package is read as belonging to the nearest
+ * section before it, so a missing one would give its packages the wrong status.
+ */
+export const PACKAGE_SECTIONS = [
   { id: "today-package-div", status: "Expected today" },
   { id: "soon-package-div", status: "Expected in 1-2 days" },
   { id: "awaiting-sender-package-div", status: "Awaiting delivery" },
+  { id: "outbound-package-div", status: "Outbound" },
 ] as const;
 
 const TEMPLATE_MARKER = "custom-email-doc";
@@ -126,8 +131,10 @@ export function trackingUrl(tracking: string): string {
 function parsePackages(html: string): Package[] {
   // The package sections are not reliably nested or closed, so each tracking number belongs
   // to the section that opens nearest before it.
-  const sections = [...PACKAGE_SECTIONS, { id: "outbound-package-div", status: "Outbound" }]
-    .map((section) => ({ ...section, at: elementById(html, section.id)?.start ?? -1 }))
+  const sections = PACKAGE_SECTIONS.map((section) => ({
+    ...section,
+    at: elementById(html, section.id)?.start ?? -1,
+  }))
     .filter((section) => section.at >= 0)
     .sort((x, y) => x.at - y.at);
   // One package per tracking number; the template repeats each for desktop and mobile under
@@ -199,6 +206,13 @@ export const uspsInformedDelivery: Parser = {
     };
     if (stated.pieces === undefined || stated.packages === undefined) {
       return { kind: "unrecognized", reason: "unreadable item counts" };
+    }
+    if (stated.packages > 0) {
+      for (const { id } of PACKAGE_SECTIONS) {
+        if (elementById(html, id) === undefined) {
+          return { kind: "unrecognized", reason: `missing anchor: ${id}` };
+        }
+      }
     }
 
     const used = new Set<string>();

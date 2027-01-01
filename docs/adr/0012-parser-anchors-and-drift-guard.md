@@ -44,7 +44,10 @@ this is the safe reading.
 not read) is a package. Its status comes from the section that opens nearest before it:
 `today-package-div` is "Expected today", `soon-package-div` "Expected in 1-2 days",
 `awaiting-sender-package-div` "Awaiting delivery" and `outbound-package-div` "Outbound". The
-sections are not reliably nested, so position decides, not containment. The expected date is
+sections are not reliably nested, so position decides, not containment. When USPS states any
+packages, all four sections must be present, or the result is `unrecognized` with the missing
+one: without that, a renamed section's packages would take the status of the section before
+it. A digest with no packages doesn't need them. The expected date is
 `pra-expected-delivery-date` after the tracking number, when present. The tracking link is
 built by the parser as a direct USPS tracking URL; the digest's own links, which go through
 click tracking, are never used.
